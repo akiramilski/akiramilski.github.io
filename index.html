@@ -362,7 +362,7 @@
 
     .nasa-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 1.75fr 1.25fr;
       gap: 12px;
     }
 
@@ -398,6 +398,19 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 12px;
+    }
+
+    .feed-json-box {
+      width: 100%;
+      min-height: 128px;
+      background: #010502;
+      border: 1px solid var(--phosphor-dim);
+      color: var(--phosphor);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px;
+      margin-top: 4px;
+      resize: vertical;
     }
 
     /* DIRECTORY 02: LITERARY AWARDS & FORMAL CALCULUS */
@@ -457,7 +470,7 @@
 
     .calc-matrix {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
@@ -658,7 +671,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div id="paper-detail-panel" class="detail-box" style="display:none;"></div>
         </section>
 
-        <!-- 02 / LITERARY AWARDS & FORMAL CALCULUS (HÁJEK, SOFT COMPUTING 2019, Łn IJAR 2023 / TACL 2024, AiML 2024) -->
+        <!-- 02 / LITERARY AWARDS & FORMAL CALCULUS -->
         <section id="sec-02" class="section-view">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
             <div>
@@ -669,17 +682,15 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           </div>
 
           <div class="lab-grid">
-            <!-- LEFT: LITERARY AWARDS & PUBLICATIONS -->
             <div class="lab-card">
               <strong class="cyan">[A] LITERARY AWARDS, ANTHOLOGIES &amp; VERIFIED LINKS</strong>
               <div id="literary-list" class="literary-scroll"></div>
             </div>
 
-            <!-- RIGHT: CALCULUS ENGINE FROM HÁJEK / SOFT COMPUTING 2019 / Łn (IJAR 2023; TACL 2024) / AiML 2024 -->
             <div class="lab-card">
               <strong class="cyan">[B] POSSIBILISTIC ŁUKASIEWICZ, Łn &amp; AiML MODAL CALCULUS</strong>
               <p class="dim" style="font-size:11px; margin:4px 0 8px;">
-                Cálculos sobre cadena finita <span class="amber">Ł_n</span> (n worlds/levels: <span class="amber">k/(n-1)</span>), pseudomonadic MV law <span class="amber">∃(x⊙x)</span> vs <span class="amber">(∃x)⊙(∃x)</span>, realized-jump residual, and AiML 2024 modal bounds.
+                Cálculos sobre cadena finita <span class="amber">Ł_n</span>, álgebras pseudomonádicas (Soft Computing 2019), residuo y salto realizado, y cotas modales de <span class="amber">AiML 2024</span>.
               </p>
 
               <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-bottom:8px;">
@@ -705,7 +716,6 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
             </div>
           </div>
 
-          <!-- FULL COMPUTATION TABLE ACROSS ALL 7 ZENODO PAPERS + HÁJEK / Łn / AiML -->
           <div class="lab-card" style="margin-top:12px;">
             <strong class="amber">[C] COMPUTATIONAL TRACE ACROSS ARCHIVE PAPERS &amp; HÁJEK / Łn / AiML FRAMEWORKS</strong>
             <table class="dos-table">
@@ -747,7 +757,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div id="echomail-list" style="margin-top:10px; display:flex; flex-direction:column; gap:10px;"></div>
         </section>
 
-        <!-- 04 / ARCHIVE EXPORT (CLEANED WITHOUT ZMODEM BATCH TRANSFER PROTOCOL) -->
+        <!-- 04 / ARCHIVE EXPORT -->
         <section id="sec-04" class="section-view">
           <strong class="amber">ARCHIVE EXPORT · BIBLIOGRAPHY &amp; DATASET PACKAGES</strong>
           <p class="dim">Descarga directa de bibliografía consolidada en BibTeX, ficha JSON del nodo o enlaces a Zenodo.</p>
@@ -771,12 +781,12 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div id="export-status" class="detail-box" style="display:none; border-color:var(--amber);"></div>
         </section>
 
-        <!-- 05 / GLOBAL NODES (NASA MERCURY / MS-DOS TELEMETRY MAP) -->
+        <!-- 05 / GLOBAL NODES (NASA MERCURY / MS-DOS TELEMETRY MAP + EMBEDDED JSON FEED) -->
         <section id="sec-05" class="section-view">
           <div class="nasa-console">
             <div class="nasa-header-strip">
               <span class="glow"><strong>MERCURY / MS-DOS NETWORK TRACKING DISPLAY</strong> · STATION: BUENOS AIRES (NODE 24519696)</span>
-              <span class="amber" id="nasa-link-status">LINK: REAL-TIME CLIENT TELEMETRY ACTIVE</span>
+              <span class="amber" id="nasa-link-status">LINK: EMBEDDED JSON + LIVE CLIENT TELEMETRY</span>
             </div>
 
             <div class="nasa-grid">
@@ -822,26 +832,28 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
               <div class="telemetry-sidebar">
                 <div>
                   <strong class="amber">[TRACKING STATION TELEMETRY]</strong>
-                  <div style="margin-top:6px; border-top:1px dashed var(--phosphor-dim); padding-top:6px;">
+                  <div style="margin-top:4px; border-top:1px dashed var(--phosphor-dim); padding-top:4px;">
                     <div><span class="dim">HOST NODE:</span> BUENOS AIRES, AR</div>
                     <div><span class="dim">COORDS:</span> 34.6037° S, 58.3816° W</div>
                     <div><span class="dim">FIDONET ADDR:</span> 4:901/245.0</div>
                   </div>
 
-                  <div style="margin-top:8px; border-top:1px dashed var(--phosphor-dim); padding-top:6px;">
+                  <div style="margin-top:6px; border-top:1px dashed var(--phosphor-dim); padding-top:4px;">
                     <strong class="cyan">[CURRENT INCOMING SESSION]</strong>
-                    <div id="visitor-telemetry-box" style="margin-top:4px;"></div>
+                    <div id="visitor-telemetry-box" style="margin-top:3px;"></div>
                   </div>
                 </div>
 
-                <div style="border-top:1px solid var(--phosphor-dim); padding-top:8px;">
-                  <strong class="amber">[EXTERNAL ANALYTICS FEED]</strong>
-                  <p class="dim" style="font-size:11px; margin:3px 0 6px;">
-                    Sin visitantes ficticios. Conecta un JSON real de Cloudflare / GoatCounter / Plausible en GitHub Pages:
+                <div style="border-top:1px solid var(--phosphor-dim); padding-top:6px;">
+                  <strong class="amber">[EXTERNAL ANALYTICS FEED · EMBEDDED JSON]</strong>
+                  <p class="dim" style="font-size:11px; margin:2px 0 4px;">
+                    Sin visitantes ficticios. JSON embebido o URL externa (Cloudflare / GoatCounter / Plausible):
                   </p>
-                  <input type="text" id="analytics-url" class="dos-input" style="width:100%; font-size:11px;" value="./analytics/nodes.json" />
-                  <div style="display:flex; gap:4px; margin-top:6px;">
-                    <button class="dos-btn" style="flex:1;" onclick="loadExternalAnalytics()">SYNC FEED</button>
+                  <input type="text" id="analytics-url" class="dos-input" style="width:100%; font-size:11px; margin-bottom:4px;" value="./analytics/nodes.json" />
+                  <textarea id="embedded-analytics-json" class="feed-json-box" spellcheck="false"></textarea>
+                  <div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
+                    <button class="dos-btn amber-btn" style="flex:1;" onclick="applyEmbeddedAnalyticsJSON()">APPLY JSON</button>
+                    <button class="dos-btn" style="flex:1;" onclick="loadExternalAnalytics()">FETCH URL</button>
                     <button class="dos-btn" onclick="detectVisitorGeo(true)">REFRESH SELF</button>
                   </div>
                 </div>
@@ -924,6 +936,24 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       </div>
     </footer>
   </div>
+
+  <!-- EMBEDDED ANALYTICS JSON PAYLOAD (EDITABLE DIRECTLY IN THE UI OR FILE) -->
+  <script id="embedded-analytics-payload" type="application/json">
+{
+  "provider": "CLOUDFLARE / GOATCOUNTER / PLAUSIBLE READY",
+  "nodes": [
+    {
+      "callsign": "NODE-AR-01",
+      "city": "Córdoba",
+      "country": "Argentina",
+      "lat": -31.4201,
+      "lon": -64.1888,
+      "source": "EMBEDDED JSON",
+      "status": "CONFIGURED NODE"
+    }
+  ]
+}
+  </script>
 
   <script>
     /* =========================================================================
@@ -1010,7 +1040,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     ];
 
     /* =========================================================================
-       1B. VERIFIED LITERARY AWARDS & PUBLICATIONS (MOVED TO DIRECTORY 02)
+       1B. VERIFIED LITERARY AWARDS & PUBLICATIONS (DIRECTORY 02)
        ========================================================================= */
     const LITERARY_RECORDS = [
       {
@@ -1148,8 +1178,6 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
 
     /* =========================================================================
        1C. MATHEMATICAL CALCULUS ENGINE FOR SECTION 02
-       Inspired by Hájek, Soft Computing (2019), Łn (IJAR 2023; TACL 2024),
-       van den Berg & Metcalfe (AiML 2024), and all 7 Zenodo works.
        ========================================================================= */
     function runPaperCalculus() {
       const n = Math.max(2, Math.min(50, parseInt(document.getElementById("calc-n").value, 10) || 6));
@@ -1157,40 +1185,30 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       const y = Math.min(1, Math.max(0, parseFloat(document.getElementById("calc-y").value) || 0));
       const pi = Math.min(1, Math.max(0, parseFloat(document.getElementById("calc-pi").value) || 0));
 
-      // Łn chain step & nearest Łn grid snaps
       const stepLn = 1 / (n - 1);
       const xLn = Math.round(x * (n - 1)) / (n - 1);
       const yLn = Math.round(y * (n - 1)) / (n - 1);
 
-      // Łukasiewicz operators on [0,1]
       const lukMul = Math.max(0, x + y - 1);
       const lukAdd = Math.min(1, x + y);
       const lukNegX = 1 - x;
       const lukImpXY = Math.min(1, 1 - x + y);
 
-      // Pseudomonadic MV-algebra (Soft Computing 2019) & Realized-Jump Law (LS)
       const existsX = Math.min(1, x * pi + 0.1 * (1 - pi));
       const existsXX = Math.min(1, lukMul * pi);
       const existsX_sq = Math.pow(existsX, 2);
       const gJump = Math.min(1, lukAdd * (1 - existsX));
       const jumpTarget = Math.min(1, lukAdd * Math.min(1, 1 - gJump + Math.max(0, lukAdd + lukNegX - 1)));
 
-      // AiML 2024 / modal possibilistic necessity & possibility bounds
       const necBox = Math.max(0, 1 - (1 - y) * pi);
       const posDiamond = Math.min(1, x * pi);
       const aimlGap = Math.abs(posDiamond - necBox);
+      const maxWorlds = 4;
 
-      // Finite model bound (≤ m + 2 worlds for m modal atoms)
-      const maxWorlds = 2 + 2; // m = 2 modal parameters -> ≤ 4 worlds
-
-      // Van Meegeren Fractal (DOI 24287859) scaling metric
       const fractalIndex = (1.18 + 0.62 * x + 0.12 * (1 - y)).toFixed(4);
-
-      // BL / KD45 BB84 (DOIs 24183382 & 23050369)
       const qber = (0.25 * y).toFixed(4);
       const kd45Viol = (0.5 * Math.pow(1 - 2 * (0.25 * y), 2)).toFixed(4);
 
-      // Agentic / Coercion / M1sat0 informational entropy & honey-ratio (DOIs 23194207, 23088995, 23068988)
       const pSafe = Math.max(1e-6, Math.min(1 - 1e-6, x * (1 - 0.5 * y)));
       const shannonH = (-pSafe * Math.log2(pSafe) - (1 - pSafe) * Math.log2(1 - pSafe)).toFixed(4);
       const honeyCapacity = ((1 - lukMul) * pi).toFixed(4);
@@ -1271,7 +1289,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       "HANDSHAKE COMPLETE — ERROR CORRECTION ACTIVE",
       "NODE IDENTIFIED: AKIRA MILSKI RESEARCH BBS (ORCID: 0009-0003-7250-9199)",
       "LOADING ZENODO ARCHIVE INDEX [7 PERSISTENT DOIS]...",
-      "LOADING DIRECTORY 02 [LITERARY AWARDS & Łn / AiML CALCULUS]...",
+      "LOADING EMBEDDED ANALYTICS JSON PAYLOAD...",
       "INITIALIZING NASA/MS-DOS WORLD TELEMETRY DISPLAY...",
       "WELCOME, RESEARCHER."
     ];
@@ -1551,7 +1569,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     }
 
     /* =========================================================================
-       6. SECTION 05: NASA / MS-DOS WORLD TRACKING MAP (ZERO FAKE DATA)
+       6. SECTION 05: NASA / MS-DOS WORLD TRACKING MAP (EMBEDDED JSON + LIVE)
        ========================================================================= */
     const HOST_STATION = {
       callsign: "NODE-24519696 [HOST]",
@@ -1563,7 +1581,14 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       status: "ONLINE · PRIMARY ARCHIVE"
     };
 
-    let trackedNodes = [HOST_STATION];
+    let embeddedNodes = [];
+    let liveCallerNode = null;
+
+    function rebuildTrackedNodes() {
+      const combined = [HOST_STATION, ...embeddedNodes];
+      if (liveCallerNode) combined.push(liveCallerNode);
+      return combined;
+    }
 
     function latLonToSVG(lat, lon) {
       const x = ((lon + 180) / 360) * 800;
@@ -1572,6 +1597,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     }
 
     function renderNasaMap() {
+      const trackedNodes = rebuildTrackedNodes();
       const layer = document.getElementById("map-dynamic-layer");
       const tbody = document.getElementById("nodes-tbody");
       layer.innerHTML = "";
@@ -1619,19 +1645,43 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         label.setAttribute("fill", color);
         label.setAttribute("font-family", "monospace");
         label.setAttribute("font-size", "10");
-        label.textContent = `${node.city.toUpperCase()} (${node.country.toUpperCase()})`;
+        label.textContent = `${(node.city || "NODE").toUpperCase()} (${(node.country || "").toUpperCase()})`;
         layer.appendChild(label);
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td class="${isHost ? 'amber' : 'cyan'}"><strong>${node.callsign}</strong></td>
-          <td>${node.city}, ${node.country}</td>
-          <td>${node.lat.toFixed(2)}°, ${node.lon.toFixed(2)}°</td>
-          <td>${node.source}</td>
-          <td>${node.status}</td>
+          <td class="${isHost ? 'amber' : 'cyan'}"><strong>${node.callsign || "NODE"}</strong></td>
+          <td>${node.city || "N/A"}, ${node.country || "N/A"}</td>
+          <td>${Number(node.lat).toFixed(2)}°, ${Number(node.lon).toFixed(2)}°</td>
+          <td>${node.source || "JSON FEED"}</td>
+          <td>${node.status || "ACTIVE"}</td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    function initEmbeddedAnalyticsJSON() {
+      const scriptTag = document.getElementById("embedded-analytics-payload");
+      const editor = document.getElementById("embedded-analytics-json");
+      if (!scriptTag || !editor) return;
+      editor.value = scriptTag.textContent.trim();
+      applyEmbeddedAnalyticsJSON(true);
+    }
+
+    function applyEmbeddedAnalyticsJSON(silent = false) {
+      const editor = document.getElementById("embedded-analytics-json");
+      const statusEl = document.getElementById("nasa-link-status");
+      try {
+        const parsed = JSON.parse(editor.value);
+        const list = Array.isArray(parsed.nodes) ? parsed.nodes : [];
+        embeddedNodes = list.filter(n => typeof n.lat === "number" && typeof n.lon === "number");
+        renderNasaMap();
+        statusEl.textContent = `LINK: EMBEDDED JSON ACTIVE (${embeddedNodes.length} NODES)`;
+        if (!silent) logCLI(`APPLIED EMBEDDED ANALYTICS JSON (${embeddedNodes.length} NODES).`);
+      } catch (err) {
+        statusEl.textContent = "LINK: INVALID JSON IN EMBEDDED EDITOR";
+        if (!silent) logCLI(`JSON PARSE ERROR: ${err.message}`);
+      }
     }
 
     async function detectVisitorGeo(manual = false) {
@@ -1652,7 +1702,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         if (!res.ok) throw new Error("Geo endpoint blocked");
         const data = await res.json();
         if (data && typeof data.latitude === "number" && typeof data.longitude === "number") {
-          const visitorNode = {
+          liveCallerNode = {
             callsign: "CALLER-ACTIVE [LIVE]",
             city: data.city || "Detected Station",
             country: data.country_name || data.country || "Unknown",
@@ -1661,26 +1711,25 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
             source: "REAL IP TELEMETRY",
             status: `ACTIVE SESSION · ${tz}`
           };
-          trackedNodes = [HOST_STATION, visitorNode];
-          headerLoc.textContent = `${visitorNode.city.toUpperCase()}, ${visitorNode.country.toUpperCase()}`;
+          headerLoc.textContent = `${liveCallerNode.city.toUpperCase()}, ${liveCallerNode.country.toUpperCase()}`;
           box.innerHTML = `
-            <div><span class="dim">ORIGIN:</span> <strong class="cyan">${visitorNode.city}, ${visitorNode.country}</strong></div>
-            <div><span class="dim">COORDS:</span> ${visitorNode.lat.toFixed(2)}°, ${visitorNode.lon.toFixed(2)}°</div>
+            <div><span class="dim">ORIGIN:</span> <strong class="cyan">${liveCallerNode.city}, ${liveCallerNode.country}</strong></div>
+            <div><span class="dim">COORDS:</span> ${liveCallerNode.lat.toFixed(2)}°, ${liveCallerNode.lon.toFixed(2)}°</div>
             <div><span class="dim">TIMEZONE:</span> ${tz} (${lang})</div>
           `;
           renderNasaMap();
-          if (manual) logCLI(`TELEMETRY LOCKED: ${visitorNode.city}, ${visitorNode.country}`);
+          if (manual) logCLI(`TELEMETRY LOCKED: ${liveCallerNode.city}, ${liveCallerNode.country}`);
           return;
         }
         throw new Error("Incomplete geo payload");
       } catch (err) {
+        liveCallerNode = null;
         headerLoc.textContent = `LOCAL SESSION (${tz})`;
         box.innerHTML = `
           <div><span class="dim">TIMEZONE:</span> ${tz}</div>
           <div><span class="dim">LOCALE / RES:</span> ${lang} · ${screenRes}</div>
           <div class="amber">IP GEO BLOCKED BY CLIENT/PRIVACY SHIELD — NO FAKE COORDS GENERATED.</div>
         `;
-        trackedNodes = [HOST_STATION];
         renderNasaMap();
       }
     }
@@ -1688,6 +1737,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     async function loadExternalAnalytics() {
       const url = document.getElementById("analytics-url").value.trim();
       const statusEl = document.getElementById("nasa-link-status");
+      const editor = document.getElementById("embedded-analytics-json");
       if (!url) return;
 
       statusEl.textContent = "LINK: FETCHING EXTERNAL ANALYTICS JSON...";
@@ -1696,16 +1746,16 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
         if (Array.isArray(json.nodes)) {
-          const external = json.nodes.filter(n => typeof n.lat === "number" && typeof n.lon === "number");
-          trackedNodes = [HOST_STATION, ...external];
+          editor.value = JSON.stringify(json, null, 2);
+          embeddedNodes = json.nodes.filter(n => typeof n.lat === "number" && typeof n.lon === "number");
           renderNasaMap();
-          statusEl.textContent = `LINK: SYNCED ${external.length} REAL ANALYTICS NODES`;
-          logCLI(`SYNCED ${external.length} EXTERNAL ANALYTICS NODES FROM ${url}`);
+          statusEl.textContent = `LINK: SYNCED ${embeddedNodes.length} EXTERNAL ANALYTICS NODES`;
+          logCLI(`SYNCED ${embeddedNodes.length} EXTERNAL ANALYTICS NODES FROM ${url}`);
         } else {
           throw new Error("Expected { nodes: [...] } schema");
         }
       } catch (e) {
-        statusEl.textContent = "LINK: NO EXTERNAL JSON FOUND (SHOWING LIVE SESSION ONLY)";
+        statusEl.textContent = "LINK: USING EMBEDDED JSON (NO EXTERNAL FILE AT URL)";
         logCLI(`ANALYTICS FEED NOTICE: ${e.message}`);
       }
     }
@@ -1771,7 +1821,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       renderLiteraryRecord();
       runPaperCalculus();
       renderEchoMails();
-      renderNasaMap();
+      initEmbeddedAnalyticsJSON();
       detectVisitorGeo(false);
       runBootSequence();
     });
