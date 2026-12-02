@@ -234,7 +234,7 @@
     /* DIRECTORY NAVIGATION GRID */
     .dir-nav {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(8, 1fr);
       gap: 8px;
     }
 
@@ -408,7 +408,7 @@
       font-size: 12px;
     }
 
-    /* LITERARY & CALCULUS LAYOUTS */
+    /* LITERARY, BLOG & CALCULUS LAYOUTS */
     .lab-card {
       border: var(--border-main);
       background: var(--bg-void);
@@ -454,6 +454,24 @@
       flex-wrap: wrap;
       gap: 8px;
       font-size: 11px;
+    }
+
+    .blog-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .blog-post {
+      border: 1px solid var(--phosphor-dim);
+      background: #020804;
+      padding: 10px 12px;
+    }
+
+    .blog-post:hover {
+      border-color: var(--cyan);
+      background: var(--bg-highlight);
     }
 
     .calc-matrix {
@@ -518,7 +536,7 @@
       outline: none;
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1200px) {
       .dir-nav { grid-template-columns: repeat(4, 1fr); }
     }
 
@@ -570,7 +588,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div class="telemetry-row"><span class="dim">CARRIER STATUS:</span><span class="glow">ONLINE · 14400 BPS V.32bis</span></div>
           <div class="telemetry-row"><span class="dim">SYSOP:</span><span>AKIRA MILSKI (BUENOS AIRES, AR)</span></div>
           <div class="telemetry-row"><span class="dim">UTC CLOCK:</span><span id="utc-clock">--:--:-- UTC</span></div>
-          <div class="telemetry-row"><span class="dim">ARCHIVE INDEX:</span><span>7 ZENODO DOIS · 25 LITERARY RECORDS</span></div>
+          <div class="telemetry-row"><span class="dim">ARCHIVE INDEX:</span><span>7 ZENODO DOIS · 26 LITERARY RECORDS</span></div>
           <div class="telemetry-row"><span class="dim">TELEMETRY STATE:</span><span id="header-caller-loc" class="amber">AWAITING VERIFIED TELEMETRY</span></div>
         </div>
       </div>
@@ -582,12 +600,12 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <button class="dos-btn" onclick="toggleCRT()">CRT SCANLINES</button>
         </div>
         <div class="dim" style="font-size: 12px;">
-          TIP: USE DIRECTORY TABS OR TYPE COMMANDS BELOW (<span class="amber">HELP</span>, <span class="amber">DIR</span>, <span class="amber">LITERATURE</span>, <span class="amber">CALCULUS</span>, <span class="amber">MAP</span>)
+          TIP: USE DIRECTORY TABS OR TYPE COMMANDS BELOW (<span class="amber">HELP</span>, <span class="amber">DIR</span>, <span class="amber">LITERATURE</span>, <span class="amber">BLOG</span>, <span class="amber">CALCULUS</span>, <span class="amber">MAP</span>)
         </div>
       </div>
     </header>
 
-    <!-- 7 DIRECTORY MODULES -->
+    <!-- 8 DIRECTORY MODULES -->
     <nav class="dir-nav" aria-label="BBS Directories">
       <button class="dir-card active" data-target="sec-01" onclick="openSection('sec-01')">
         <span class="dir-num">01 / DIRECTORY</span>
@@ -597,7 +615,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       <button class="dir-card" data-target="sec-02" onclick="openSection('sec-02')">
         <span class="dir-num">02 / DIRECTORY</span>
         <span class="dir-name">LITERARY AWARDS</span>
-        <span class="dir-sub">25 Awards · Anthologies</span>
+        <span class="dir-sub">26 Awards · Anthologies</span>
       </button>
       <button class="dir-card" data-target="sec-03" onclick="openSection('sec-03')">
         <span class="dir-num">03 / DIRECTORY</span>
@@ -623,6 +641,11 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         <span class="dir-num">07 / DIRECTORY</span>
         <span class="dir-name">Łn CALCULUS</span>
         <span class="dir-sub">Łukasiewicz · Hájek · AiML</span>
+      </button>
+      <button class="dir-card" data-target="sec-08" onclick="openSection('sec-08')">
+        <span class="dir-num">08 / DIRECTORY</span>
+        <span class="dir-name">BLOG</span>
+        <span class="dir-sub">Essays · Notes · Dispatches</span>
       </button>
     </nav>
 
@@ -718,6 +741,17 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
               <span class="dim">Archivo BibTeX completo con las 7 publicaciones verificadas en ORCID / Zenodo.</span>
             </div>
             <button class="dos-btn amber-btn" onclick="downloadAllBibtex()">DOWNLOAD .BIB</button>
+          </div>
+
+          <div class="detail-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong class="cyan">AKIRA_MILSKI_LITERARY_WORKS_2026.BIB / .JSON</strong><br />
+              <span class="dim">Exportación de los 26 registros literarios (certámenes, antologías, revistas, catálogos y archivos).</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="dos-btn amber-btn" onclick="downloadLiteraryBibtex()">DOWNLOAD LITERARY .BIB</button>
+              <button class="dos-btn" onclick="downloadLiteraryJSON()">DOWNLOAD LITERARY .JSON</button>
+            </div>
           </div>
 
           <div class="detail-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -918,6 +952,49 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           </div>
         </section>
 
+        <!-- 08 / BLOG -->
+        <section id="sec-08" class="section-view">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div>
+              <strong class="amber">08 / SYSOP BLOG — ESSAYS, FIELD NOTES &amp; DISPATCHES</strong><br />
+              <span class="dim">Bitácora de lectura, notas sobre lógica difusa, certámenes literarios y edición independiente.</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input type="text" id="blog-search" class="dos-input" placeholder="Buscar en entradas..." oninput="renderBlogPosts()" />
+              <select id="blog-tag" class="dos-select" onchange="renderBlogPosts()">
+                <option value="ALL">TAG: ALL</option>
+                <option value="LOGIC">LOGIC</option>
+                <option value="LITERATURE">LITERATURE</option>
+                <option value="PUBLISHING">PUBLISHING</option>
+                <option value="QUANTUM">QUANTUM</option>
+              </select>
+              <button class="dos-btn amber-btn" onclick="toggleBlogForm()">+ NEW POST</button>
+            </div>
+          </div>
+
+          <div id="blog-form" class="detail-box" style="display:none;">
+            <strong class="cyan">NEW BLOG DISPATCH (SAVED LOCALLY IN BROWSER NODE)</strong>
+            <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px; margin-top:8px;">
+              <input type="text" id="blog-title" class="dos-input" placeholder="Post title..." />
+              <select id="blog-new-tag" class="dos-select">
+                <option value="LOGIC">LOGIC</option>
+                <option value="LITERATURE">LITERATURE</option>
+                <option value="PUBLISHING">PUBLISHING</option>
+                <option value="QUANTUM">QUANTUM</option>
+              </select>
+            </div>
+            <input type="text" id="blog-summary" class="dos-input" style="width:100%; margin-top:8px;" placeholder="Short summary / lead..." />
+            <textarea id="blog-content" class="dos-textarea" rows="4" style="width:100%; margin-top:8px;" placeholder="Write post body..."></textarea>
+            <div style="margin-top:8px; display:flex; gap:8px;">
+              <button class="dos-btn" onclick="publishBlogPost()">PUBLISH TO NODE</button>
+              <button class="dos-btn" onclick="toggleBlogForm()">CANCEL</button>
+            </div>
+          </div>
+
+          <div id="blog-reader-panel" class="detail-box" style="display:none;"></div>
+          <div id="blog-posts-list" class="blog-list"></div>
+        </section>
+
       </div>
     </main>
 
@@ -926,7 +1003,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       <div class="cli-output" id="cli-output">AKIRA MILSKI BBS OS v4.26 [READY] — TYPE 'HELP' FOR AVAILABLE COMMANDS.</div>
       <div class="cli-input-row">
         <span class="amber">NODE24519696&gt;</span>
-        <input type="text" id="cli-input" autocomplete="off" placeholder="HELP | DIR | OPEN 01..07 | LITERATURE | CALCULUS | MAP | ORCID | CLEAR" onkeydown="handleCLI(event)" />
+        <input type="text" id="cli-input" autocomplete="off" placeholder="HELP | DIR | OPEN 01..08 | LITERATURE | BLOG | CALCULUS | MAP | ORCID | CLEAR" onkeydown="handleCLI(event)" />
       </div>
     </footer>
   </div>
@@ -986,7 +1063,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         type: "Preprint",
         lang: "Spanish",
         title: "El eje del dolor y la conversión: replicando estructuras de coerción humana (interrogatorio, radicalización ideológica, culto de personalidad) mediante intervención de activaciones en un modelo de lenguaje local",
-        doi: "10.5281/ZENODO.23088995",
+        doi: "10.5281/zenodo.23088995",
         url: "https://zenodo.org/doi/10.5281/zenodo.23088995",
         authors: "Milski, Akira",
         description: "Interpretabilidad mecanicista en CPU replicando estructuras informacionales de coerción (KUBARK, radicalización, BITE) mediante intervención de activaciones en un LLM local."
@@ -1020,6 +1097,18 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
        1B. VERIFIED LITERARY AWARDS & PUBLICATIONS (DIRECTORY 02)
        ========================================================================= */
     const LITERARY_RECORDS = [
+      {
+        date: "2024/2025",
+        title: "Mención · Certamen Literario Nacional «Osvaldo Bayer»",
+        issuer: "ATE Cultura · Jurado: Felipe Pigna y Nina Ferrari",
+        detail: "Mención en el Certamen Literario Nacional «Osvaldo Bayer», organizado por ATE Cultura, en su edición 2024/2025. El certamen contó con más de 1000 trabajos presentados y tuvo como jurado a Felipe Pigna y Nina Ferrari. El reconocimiento fue acreditado mediante diploma firmado por los integrantes del jurado.",
+        links: [
+          {
+            label: "Diploma acreditativo (Jurado)",
+            url: "https://media.licdn.com/dms/image/v2/D4D22AQHsgkTyZjv27A/feedshare-image-high-res/B4DaBZsONiIEAU-/0/1788211160129?e=2147483647&v=beta&t=TJMT3vKTWFFC2eSOsrBWKZ_WbZkS5_8aahYvl8MwqHA"
+          }
+        ]
+      },
       {
         date: "Nov 2026",
         title: "Finalista del Concurso Literario «Relatos breves sobre Belgrano Campeón 2026»",
@@ -1161,10 +1250,13 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       },
       {
         date: "Catálogo",
-        title: "Autor: Editorial Inquietantes",
-        issuer: "Editorial Inquietantes",
-        detail: "Incorporación al catálogo de autores de Editorial Inquietantes con ficha de autor bajo el nombre de Akira Milski y registro de participación en Caramelitos venenosos, antología vinculada al Primer Concurso Literario Inquietantes.",
-        links: [{ label: "Catálogo Inquietantes · Ficha 000023", url: "https://inquietantes.com.ar/catalogo.php?tabla=autor&id=000023" }]
+        title: "Akira Damian Mirco Milski — Editorial Inquietantes (Autor #000023)",
+        issuer: "Editorial Inquietantes · Paul Calvetti Costa",
+        detail: "Ficha de autor en el catálogo de Editorial Inquietantes (id=000023): escritura que combina lo macabro con emociones profundas y obra vinculada a «Caramelitos venenosos» (Cuentos ganadores del Primer concurso literario Inquietantes; nueve historias de terror y suspenso).",
+        links: [
+          { label: "Abrir ficha de autor (id=000023)", url: "https://www.inquietantes.com.ar/catalogo.php?tabla=autor&id=000023" },
+          { label: "Caramelitos venenosos (id=000028)", url: "https://www.inquietantes.com.ar/catalogo.php?tabla=libros&id=000028" }
+        ]
       },
       {
         date: "Catálogo",
@@ -1334,6 +1426,123 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     }
 
     /* =========================================================================
+       1D. BLOG POSTS (DIRECTORY 08)
+       ========================================================================= */
+    const DEFAULT_BLOG_POSTS = [
+      {
+        id: "BLOG-003",
+        date: "2026-11-28",
+        tag: "PUBLISHING",
+        title: "Catalogar certámenes, antologías y preprints en un mismo nodo",
+        summary: "Cómo organizar un archivo personal donde conviven demostraciones formales, premios literarios y enlaces verificables.",
+        body: "Tener reunidos los preprints de Zenodo, los enlaces a revistas y los certámenes —como el Certamen Literario Nacional «Osvaldo Bayer» o Viña Joven— en un mismo índice permite exportar bibliografía en BibTeX y JSON sin perder el contexto documental de cada registro."
+      },
+      {
+        id: "BLOG-002",
+        date: "2026-11-24",
+        tag: "LOGIC",
+        title: "Del salto realizado en Łukasiewicz a la verificación en Lean 4",
+        summary: "Notas sobre la axiomatización posicional sobre [0,1], las cadenas finitas Ł_n y el control de contramodelos con Z3.",
+        body: "Al pasar de las intuiciones algebraicas sobre MV-álgebras a una axiomatización explícita sin constantes de verdad, el contraste entre modelos finitos acotados y pruebas formales ayuda a aislar qué condiciones garantizan decidibilidad y completitud."
+      },
+      {
+        id: "BLOG-001",
+        date: "2026-11-18",
+        tag: "LITERATURE",
+        title: "El taller, la revista y el archivo: notas de escritura en Buenos Aires",
+        summary: "Observaciones sobre circulación de cuentos, poesía y ensayos entre convocatorias locales e internacionales.",
+        body: "Cada envío literario deja un rastro distinto: un diploma firmado, una antología compartida o una nota de revista. Registrar fechas, editoriales y convocatorias evita que el trabajo cotidiano se diluya entre carpetas sueltas."
+      }
+    ];
+
+    function getBlogPosts() {
+      const saved = JSON.parse(localStorage.getItem("akira_bbs_blog_posts") || "[]");
+      return [...saved, ...DEFAULT_BLOG_POSTS];
+    }
+
+    function renderBlogPosts() {
+      const list = document.getElementById("blog-posts-list");
+      const query = (document.getElementById("blog-search")?.value || "").toLowerCase();
+      const tag = document.getElementById("blog-tag")?.value || "ALL";
+      const posts = getBlogPosts().filter(p => {
+        const matchTag = tag === "ALL" || p.tag === tag;
+        const matchText =
+          p.title.toLowerCase().includes(query) ||
+          p.summary.toLowerCase().includes(query) ||
+          p.body.toLowerCase().includes(query);
+        return matchTag && matchText;
+      });
+
+      if (posts.length === 0) {
+        list.innerHTML = `<div class="detail-box amber">No blog entries match the current filter.</div>`;
+        return;
+      }
+
+      list.innerHTML = posts.map(p => `
+        <article class="blog-post">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:12px;">
+            <span><strong class="amber">[${p.id}]</strong> · <span class="cyan">#${p.tag}</span></span>
+            <span class="dim">${p.date}</span>
+          </div>
+          <h3 style="margin:5px 0; color:var(--phosphor); font-size:15px;">${p.title}</h3>
+          <p class="dim" style="font-size:12.5px; margin-bottom:8px;">${p.summary}</p>
+          <button class="dos-btn" onclick="readBlogPost('${p.id}')">READ ENTRY &gt;&gt;</button>
+        </article>
+      `).join("");
+    }
+
+    function readBlogPost(id) {
+      const post = getBlogPosts().find(p => p.id === id);
+      if (!post) return;
+      const panel = document.getElementById("blog-reader-panel");
+      panel.style.display = "block";
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <span class="amber">[${post.id} · ${post.date} · #${post.tag}]</span>
+            <h3 style="margin:4px 0; color:var(--cyan);">${post.title}</h3>
+          </div>
+          <button class="dos-btn" onclick="document.getElementById('blog-reader-panel').style.display='none'">[X] CLOSE</button>
+        </div>
+        <p class="dim" style="font-size:12px; margin-bottom:8px;">${post.summary}</p>
+        <p style="font-size:13.5px; line-height:1.55;">${post.body}</p>
+      `;
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function toggleBlogForm() {
+      const f = document.getElementById("blog-form");
+      f.style.display = f.style.display === "none" ? "block" : "none";
+    }
+
+    function publishBlogPost() {
+      const title = document.getElementById("blog-title").value.trim();
+      const tag = document.getElementById("blog-new-tag").value;
+      const summary = document.getElementById("blog-summary").value.trim();
+      const body = document.getElementById("blog-content").value.trim();
+      if (!title || !body) return;
+
+      const saved = JSON.parse(localStorage.getItem("akira_bbs_blog_posts") || "[]");
+      const newPost = {
+        id: "BLOG-L" + (saved.length + 1),
+        date: new Date().toISOString().substring(0, 10),
+        tag,
+        title,
+        summary: summary || body.slice(0, 110) + (body.length > 110 ? "..." : ""),
+        body
+      };
+      saved.unshift(newPost);
+      localStorage.setItem("akira_bbs_blog_posts", JSON.stringify(saved));
+
+      document.getElementById("blog-title").value = "";
+      document.getElementById("blog-summary").value = "";
+      document.getElementById("blog-content").value = "";
+      toggleBlogForm();
+      renderBlogPosts();
+      logCLI(`PUBLISHED BLOG ENTRY: ${newPost.id} (${newPost.title})`);
+    }
+
+    /* =========================================================================
        2. BOOT HANDSHAKE SEQUENCE
        ========================================================================= */
     const BOOT_LINES = [
@@ -1395,7 +1604,8 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       "sec-04": "C:\\BBS\\EXPORT> ARCHIVE PACKAGES & BIBTEX",
       "sec-05": "C:\\BBS\\GLOBAL_NODES> NASA MERCURY / MS-DOS TRACKING CONSOLE",
       "sec-06": "C:\\BBS\\SYSOP> TYPE AKIRA_MILSKI_ORCID.NFO",
-      "sec-07": "C:\\BBS\\LN_CALCULUS> ŁUKASIEWICZ · HÁJEK · AiML ENGINE"
+      "sec-07": "C:\\BBS\\LN_CALCULUS> ŁUKASIEWICZ · HÁJEK · AiML ENGINE",
+      "sec-08": "C:\\BBS\\BLOG> TYPE DISPATCHES & ESSAYS"
     };
 
     function openSection(secId) {
@@ -1426,8 +1636,16 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     updateClock();
 
     /* =========================================================================
-       4. SECTION 01: RESEARCH FILES & BIBTEX
+       4. SECTION 01 & 04: RESEARCH FILES, LITERARY EXPORT & BIBTEX
        ========================================================================= */
+    function escapeBibtex(str = "") {
+      return String(str)
+        .replace(/\\/g, "\\\\")
+        .replace(/[{}]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     function makeBibtex(work) {
       const key = "milski" + work.date.slice(0, 4) + "_" + work.id.split("-")[1];
       return `@misc{${key},
@@ -1439,6 +1657,35 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
   doi          = {${work.doi}},
   url          = {${work.url}}
 }`;
+    }
+
+    function makeLiteraryBibtex(item, index) {
+      const yearMatch = (item.date || "").match(/\b(19|20)\d{2}\b/);
+      const year = yearMatch ? yearMatch[0] : "2026";
+      const key = `milski_lit_${year}_${String(index + 1).padStart(2, "0")}`;
+      const primaryUrl = item.links && item.links.length > 0 ? item.links[0].url : "";
+      const noteParts = [escapeBibtex(item.detail)];
+      if (item.date && !yearMatch) noteParts.push(`Registro: ${escapeBibtex(item.date)}`);
+      if (item.links && item.links.length > 1) {
+        noteParts.push(`Enlaces adicionales: ${item.links.slice(1).map(l => l.url).join(" ; ")}`);
+      }
+
+      const lines = [
+        `@misc{${key},`,
+        `  author       = {Milski, Akira},`,
+        `  title        = {{${escapeBibtex(item.title)}}},`,
+        `  year         = {${year}},`,
+        `  howpublished = {${escapeBibtex(item.issuer)}},`,
+        `  note         = {${noteParts.join(" — ")}}`
+      ];
+
+      if (primaryUrl) {
+        lines[lines.length - 1] += ",";
+        lines.push(`  url          = {${primaryUrl}}`);
+      }
+
+      lines.push("}");
+      return lines.join("\n");
     }
 
     function renderPapers() {
@@ -1540,6 +1787,32 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       triggerDownload("AKIRA_MILSKI_ALL_WORKS_2026.bib", all);
     }
 
+    function downloadLiteraryBibtex() {
+      const bibContent = LITERARY_RECORDS
+        .map((item, idx) => makeLiteraryBibtex(item, idx))
+        .join("\n\n");
+      const status = document.getElementById("export-status");
+      status.style.display = "block";
+      status.innerHTML = `<span class="amber">EXPORT COMPLETE:</span> AKIRA_MILSKI_LITERARY_WORKS_2026.BIB (${LITERARY_RECORDS.length} RECORDS)`;
+      triggerDownload("AKIRA_MILSKI_LITERARY_WORKS_2026.bib", bibContent);
+      logCLI(`EXPORTED: AKIRA_MILSKI_LITERARY_WORKS_2026.bib (${LITERARY_RECORDS.length} ITEMS)`);
+    }
+
+    function downloadLiteraryJSON() {
+      const payload = {
+        node: "24519696",
+        author: "Akira Milski",
+        orcid: "https://orcid.org/0009-0003-7250-9199",
+        total_records: LITERARY_RECORDS.length,
+        literary_records: LITERARY_RECORDS
+      };
+      const status = document.getElementById("export-status");
+      status.style.display = "block";
+      status.innerHTML = `<span class="amber">EXPORT COMPLETE:</span> AKIRA_MILSKI_LITERARY_WORKS_2026.JSON (${LITERARY_RECORDS.length} RECORDS)`;
+      triggerDownload("AKIRA_MILSKI_LITERARY_WORKS_2026.json", JSON.stringify(payload, null, 2), "application/json");
+      logCLI(`EXPORTED: AKIRA_MILSKI_LITERARY_WORKS_2026.json (${LITERARY_RECORDS.length} ITEMS)`);
+    }
+
     function downloadNodeJSON() {
       const payload = {
         node: "24519696",
@@ -1552,7 +1825,8 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         },
         location: "Buenos Aires, Argentina",
         scientific_works: RESEARCH_WORKS,
-        literary_awards_and_publications: LITERARY_RECORDS
+        literary_awards_and_publications: LITERARY_RECORDS,
+        blog_posts: getBlogPosts()
       };
       const status = document.getElementById("export-status");
       status.style.display = "block";
@@ -1851,21 +2125,23 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       logCLI(raw);
 
       if (cmd === "HELP") {
-        logCLI("COMMANDS: DIR | OPEN 01..07 | LITERATURE | CALCULUS | MAP | ZENODO | ORCID | BIB | THEME | CRT | CLEAR");
+        logCLI("COMMANDS: DIR | OPEN 01..08 | LITERATURE | BLOG | CALCULUS | MAP | ZENODO | ORCID | BIB | LITBIB | THEME | CRT | CLEAR");
       } else if (cmd === "DIR") {
-        logCLI("01: RESEARCH_FILES | 02: LITERARY_AWARDS | 03: ECHOMAIL | 04: EXPORT | 05: GLOBAL_NODES | 06: SYSOP | 07: LN_CALCULUS");
+        logCLI("01: RESEARCH_FILES | 02: LITERARY_AWARDS | 03: ECHOMAIL | 04: EXPORT | 05: GLOBAL_NODES | 06: SYSOP | 07: LN_CALCULUS | 08: BLOG");
       } else if (cmd.startsWith("OPEN ")) {
         const num = cmd.replace("OPEN ", "").padStart(2, "0");
-        if (["01", "02", "03", "04", "05", "06", "07"].includes(num)) {
+        if (["01", "02", "03", "04", "05", "06", "07", "08"].includes(num)) {
           openSection("sec-" + num);
-          logCLI(`SWITCHED DIRECTORY TO 0${parseInt(num, 10)}`);
+          logCLI(`SWITCHED DIRECTORY TO ${num}`);
         } else {
-          logCLI("INVALID DIRECTORY. USE 01 THROUGH 07.");
+          logCLI("INVALID DIRECTORY. USE 01 THROUGH 08.");
         }
       } else if (cmd === "AWARDS" || cmd === "LITERATURE") {
         openSection("sec-02");
       } else if (cmd === "CALCULUS" || cmd === "LUKASIEWICZ" || cmd === "LN") {
         openSection("sec-07");
+      } else if (cmd === "BLOG") {
+        openSection("sec-08");
       } else if (cmd === "MAP" || cmd === "NASA") {
         openSection("sec-05");
       } else if (cmd === "ZENODO") {
@@ -1875,6 +2151,8 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         logCLI("ORCID: https://orcid.org/0009-0003-7250-9199");
       } else if (cmd === "BIB") {
         downloadAllBibtex();
+      } else if (cmd === "LITBIB") {
+        downloadLiteraryBibtex();
       } else if (cmd === "THEME") {
         toggleTheme();
       } else if (cmd === "CRT") {
@@ -1893,6 +2171,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       renderPapers();
       renderLiteraryRecord();
       runPaperCalculus();
+      renderBlogPosts();
       renderEchoMails();
       renderNasaMap();
       runBootSequence();
