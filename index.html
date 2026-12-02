@@ -234,7 +234,7 @@
     /* DIRECTORY NAVIGATION GRID */
     .dir-nav {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 8px;
     }
 
@@ -260,7 +260,7 @@
     }
     .dir-name {
       font-weight: bold;
-      font-size: 13px;
+      font-size: 12.5px;
       display: block;
       margin: 2px 0;
     }
@@ -408,14 +408,7 @@
       font-size: 12px;
     }
 
-    /* DIRECTORY 02: LITERARY AWARDS & FORMAL CALCULUS */
-    .lab-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
+    /* LITERARY & CALCULUS LAYOUTS */
     .lab-card {
       border: var(--border-main);
       background: var(--bg-void);
@@ -433,13 +426,13 @@
       white-space: pre;
     }
 
-    .literary-scroll {
-      max-height: 360px;
+    .literary-grid {
+      max-height: 520px;
       overflow-y: auto;
       padding-right: 4px;
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
@@ -525,8 +518,12 @@
       outline: none;
     }
 
+    @media (max-width: 1100px) {
+      .dir-nav { grid-template-columns: repeat(4, 1fr); }
+    }
+
     @media (max-width: 980px) {
-      .header-grid, .nasa-grid, .lab-grid, .sysop-grid {
+      .header-grid, .nasa-grid, .literary-grid, .sysop-grid {
         grid-template-columns: 1fr;
       }
       .dir-nav { grid-template-columns: repeat(2, 1fr); }
@@ -585,12 +582,12 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <button class="dos-btn" onclick="toggleCRT()">CRT SCANLINES</button>
         </div>
         <div class="dim" style="font-size: 12px;">
-          TIP: USE DIRECTORY TABS OR TYPE COMMANDS BELOW (<span class="amber">HELP</span>, <span class="amber">DIR</span>, <span class="amber">MAP</span>, <span class="amber">LITERATURE</span>)
+          TIP: USE DIRECTORY TABS OR TYPE COMMANDS BELOW (<span class="amber">HELP</span>, <span class="amber">DIR</span>, <span class="amber">LITERATURE</span>, <span class="amber">CALCULUS</span>, <span class="amber">MAP</span>)
         </div>
       </div>
     </header>
 
-    <!-- 6 DIRECTORY MODULES -->
+    <!-- 7 DIRECTORY MODULES -->
     <nav class="dir-nav" aria-label="BBS Directories">
       <button class="dir-card active" data-target="sec-01" onclick="openSection('sec-01')">
         <span class="dir-num">01 / DIRECTORY</span>
@@ -600,7 +597,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       <button class="dir-card" data-target="sec-02" onclick="openSection('sec-02')">
         <span class="dir-num">02 / DIRECTORY</span>
         <span class="dir-name">LITERARY AWARDS</span>
-        <span class="dir-sub">Awards · Links · Łn / AiML / BL</span>
+        <span class="dir-sub">25 Awards · Anthologies</span>
       </button>
       <button class="dir-card" data-target="sec-03" onclick="openSection('sec-03')">
         <span class="dir-num">03 / DIRECTORY</span>
@@ -621,6 +618,11 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         <span class="dir-num">06 / DIRECTORY</span>
         <span class="dir-name">SYSOP PROFILE</span>
         <span class="dir-sub">ORCID · Bio · Projects</span>
+      </button>
+      <button class="dir-card" data-target="sec-07" onclick="openSection('sec-07')">
+        <span class="dir-num">07 / DIRECTORY</span>
+        <span class="dir-name">Łn CALCULUS</span>
+        <span class="dir-sub">Łukasiewicz · Hájek · AiML</span>
       </button>
     </nav>
 
@@ -666,64 +668,17 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div id="paper-detail-panel" class="detail-box" style="display:none;"></div>
         </section>
 
-        <!-- 02 / LITERARY AWARDS & FORMAL CALCULUS -->
+        <!-- 02 / LITERARY AWARDS -->
         <section id="sec-02" class="section-view">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
             <div>
-              <strong class="amber">02 / LITERARY AWARDS &amp; POSSIBILISTIC / ŁUKASIEWICZ CALCULUS ENGINE</strong><br />
-              <span class="dim">Certámenes, publicaciones literarias y cálculos formales inspirados en Hájek, Soft Computing (2019), Łn (IJAR 2023; TACL 2024) y van den Berg &amp; Metcalfe (AiML 2024).</span>
+              <strong class="amber">02 / LITERARY AWARDS, ANTHOLOGIES &amp; PUBLICATIONS</strong><br />
+              <span class="dim">Certámenes, antologías, revistas, catálogos y enlaces verificados de trayectoria literaria.</span>
             </div>
             <input type="text" id="lit-search" class="dos-input" placeholder="Filtrar premio, revista, obra..." oninput="renderLiteraryRecord()" />
           </div>
 
-          <div class="lab-grid">
-            <div class="lab-card">
-              <strong class="cyan">[A] LITERARY AWARDS, ANTHOLOGIES &amp; VERIFIED LINKS</strong>
-              <div id="literary-list" class="literary-scroll"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong class="cyan">[B] POSSIBILISTIC ŁUKASIEWICZ, Łn &amp; AiML MODAL CALCULUS</strong>
-              <p class="dim" style="font-size:11px; margin:4px 0 8px;">
-                Cálculos sobre cadena finita <span class="amber">Ł_n</span>, álgebras pseudomonádicas (Soft Computing 2019), residuo y salto realizado, y cotas modales de <span class="amber">AiML 2024</span>.
-              </p>
-
-              <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-bottom:8px;">
-                <div>
-                  <label class="dim" style="font-size:10px;">CHAIN ORDER n (Ł_n)</label>
-                  <input type="number" id="calc-n" class="dos-input" style="width:100%;" min="2" max="50" step="1" value="6" oninput="runPaperCalculus()" />
-                </div>
-                <div>
-                  <label class="dim" style="font-size:10px;">x ∈ [0,1]</label>
-                  <input type="number" id="calc-x" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.80" oninput="runPaperCalculus()" />
-                </div>
-                <div>
-                  <label class="dim" style="font-size:10px;">y ∈ [0,1]</label>
-                  <input type="number" id="calc-y" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.60" oninput="runPaperCalculus()" />
-                </div>
-                <div>
-                  <label class="dim" style="font-size:10px;">POSSIBILITY π(w*)</label>
-                  <input type="number" id="calc-pi" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.75" oninput="runPaperCalculus()" />
-                </div>
-              </div>
-
-              <div id="paper-calculus-output" class="calc-matrix"></div>
-            </div>
-          </div>
-
-          <div class="lab-card" style="margin-top:12px;">
-            <strong class="amber">[C] COMPUTATIONAL TRACE ACROSS ARCHIVE PAPERS &amp; HÁJEK / Łn / AiML FRAMEWORKS</strong>
-            <table class="dos-table">
-              <thead>
-                <tr>
-                  <th>PAPER / FRAMEWORK</th>
-                  <th>FORMAL EXPRESSION</th>
-                  <th>EVALUATED NUMERICAL &amp; ALGEBRAIC OUTPUT</th>
-                </tr>
-              </thead>
-              <tbody id="paper-calc-tbody"></tbody>
-            </table>
-          </div>
+          <div id="literary-list" class="literary-grid"></div>
         </section>
 
         <!-- 03 / ECHOMAIL -->
@@ -871,10 +826,12 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
               <strong class="amber">SYSOP DOSSIER: AKIRA MILSKI</strong><br />
               <span class="dim">Independent Researcher &amp; Writer · Buenos Aires, Argentina</span>
 
-              <div style="margin:8px 0; padding:6px; border:1px dashed var(--phosphor-dim); font-size:12px;">
+              <div style="margin:8px 0; padding:8px; border:1px dashed var(--phosphor-dim); font-size:12px;">
                 <div><strong>ORCID:</strong> <a href="https://orcid.org/0009-0003-7250-9199" target="_blank" rel="noopener">https://orcid.org/0009-0003-7250-9199</a></div>
-                <div><strong>REPOSITORIES:</strong> <a href="https://zenodo.org/search?q=Akira%20Milski" target="_blank" rel="noopener">Zenodo (7 DOIs)</a> · <a href="https://ar.linkedin.com/in/akiramilski" target="_blank" rel="noopener">LinkedIn</a></div>
-                <div><strong>AUTHOR PROFILES:</strong> <a href="https://registrodeescritores.com.ar/project/akira-damian-mirco-milski/" target="_blank" rel="noopener">Registro de Escritores</a> · <a href="https://inquietantes.com.ar/catalogo.php?tabla=autor&amp;id=000023" target="_blank" rel="noopener">Editorial Inquietantes</a></div>
+                <div><strong>REPOSITORIES:</strong> <a href="https://zenodo.org/search?q=Akira%20Milski" target="_blank" rel="noopener">Zenodo (7 DOIs)</a> · <a href="https://aqora.io/papers/W7223723912" target="_blank" rel="noopener">Aqora</a> · <a href="https://ar.linkedin.com/in/akiramilski" target="_blank" rel="noopener">LinkedIn</a></div>
+                <div class="dim" style="margin-top:4px; font-size:11px;">
+                  <strong>Aclaración de enlaces:</strong> <a href="https://aqora.io/papers/W7223723912" target="_blank" rel="noopener">Aqora (W7223723912)</a> corresponde a la ficha del trabajo <em>Geometría difusa KD45 de la probabilidad de transición cuántica</em> (asociado al DOI <a href="https://zenodo.org/doi/10.5281/zenodo.23050369" target="_blank" rel="noopener">10.5281/zenodo.23050369</a>), y <a href="https://ar.linkedin.com/in/akiramilski" target="_blank" rel="noopener">https://ar.linkedin.com/in/akiramilski</a> es el perfil profesional en LinkedIn.
+                </div>
               </div>
 
               <p style="font-size:13px; margin-bottom:8px;">
@@ -914,6 +871,53 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           </div>
         </section>
 
+        <!-- 07 / Łn CALCULUS -->
+        <section id="sec-07" class="section-view">
+          <div class="lab-card">
+            <strong class="amber">ŁUKASIEWICZ CALCULUS ENGINE</strong><br />
+            <span class="dim">Cálculos formales inspirados en Hájek, Soft Computing (2019), Łn (IJAR 2023; TACL 2024) y van den Berg &amp; Metcalfe (AiML 2024).</span>
+
+            <p class="dim" style="font-size:11px; margin:8px 0;">
+              Evaluación sobre cadena finita <span class="amber">Ł_n</span>, álgebras pseudomonádicas (Soft Computing 2019), residuo y salto realizado, y cotas modales de <span class="amber">AiML 2024</span>.
+            </p>
+
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:8px;">
+              <div>
+                <label class="dim" style="font-size:11px;">CHAIN ORDER n (Ł_n)</label>
+                <input type="number" id="calc-n" class="dos-input" style="width:100%;" min="2" max="50" step="1" value="6" oninput="runPaperCalculus()" />
+              </div>
+              <div>
+                <label class="dim" style="font-size:11px;">x ∈ [0,1]</label>
+                <input type="number" id="calc-x" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.80" oninput="runPaperCalculus()" />
+              </div>
+              <div>
+                <label class="dim" style="font-size:11px;">y ∈ [0,1]</label>
+                <input type="number" id="calc-y" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.60" oninput="runPaperCalculus()" />
+              </div>
+              <div>
+                <label class="dim" style="font-size:11px;">POSSIBILITY π(w*)</label>
+                <input type="number" id="calc-pi" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.75" oninput="runPaperCalculus()" />
+              </div>
+            </div>
+
+            <div id="paper-calculus-output" class="calc-matrix"></div>
+          </div>
+
+          <div class="lab-card" style="margin-top:12px;">
+            <strong class="amber">COMPUTATIONAL TRACE ACROSS ARCHIVE PAPERS &amp; HÁJEK / Łn / AiML FRAMEWORKS</strong>
+            <table class="dos-table">
+              <thead>
+                <tr>
+                  <th>PAPER / FRAMEWORK</th>
+                  <th>FORMAL EXPRESSION</th>
+                  <th>EVALUATED NUMERICAL &amp; ALGEBRAIC OUTPUT</th>
+                </tr>
+              </thead>
+              <tbody id="paper-calc-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
       </div>
     </main>
 
@@ -922,7 +926,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       <div class="cli-output" id="cli-output">AKIRA MILSKI BBS OS v4.26 [READY] — TYPE 'HELP' FOR AVAILABLE COMMANDS.</div>
       <div class="cli-input-row">
         <span class="amber">NODE24519696&gt;</span>
-        <input type="text" id="cli-input" autocomplete="off" placeholder="HELP | DIR | OPEN 01..06 | AWARDS | MAP | ORCID | CLEAR" onkeydown="handleCLI(event)" />
+        <input type="text" id="cli-input" autocomplete="off" placeholder="HELP | DIR | OPEN 01..07 | LITERATURE | CALCULUS | MAP | ORCID | CLEAR" onkeydown="handleCLI(event)" />
       </div>
     </footer>
   </div>
@@ -1227,7 +1231,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     }
 
     /* =========================================================================
-       1C. MATHEMATICAL CALCULUS ENGINE FOR SECTION 02
+       1C. MATHEMATICAL CALCULUS ENGINE FOR SECTION 07
        ========================================================================= */
     function runPaperCalculus() {
       const n = Math.max(2, Math.min(50, parseInt(document.getElementById("calc-n").value, 10) || 6));
@@ -1383,11 +1387,12 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
        ========================================================================= */
     const SECTION_TITLES = {
       "sec-01": "C:\\BBS\\RESEARCH_FILES> DIR /W — ZENODO PERSISTENT ARCHIVE",
-      "sec-02": "C:\\BBS\\LITERARY_AWARDS> AWARDS & POSSIBILISTIC Łn / AiML CALCULUS",
+      "sec-02": "C:\\BBS\\LITERARY_AWARDS> AWARDS, ANTHOLOGIES & PUBLICATIONS",
       "sec-03": "C:\\BBS\\ECHOMAIL> FIDONET AREA: LOGIC.FUZZY.AR",
       "sec-04": "C:\\BBS\\EXPORT> ARCHIVE PACKAGES & BIBTEX",
       "sec-05": "C:\\BBS\\GLOBAL_NODES> NASA MERCURY / MS-DOS TRACKING CONSOLE",
-      "sec-06": "C:\\BBS\\SYSOP> TYPE AKIRA_MILSKI_ORCID.NFO"
+      "sec-06": "C:\\BBS\\SYSOP> TYPE AKIRA_MILSKI_ORCID.NFO",
+      "sec-07": "C:\\BBS\\LN_CALCULUS> ŁUKASIEWICZ · HÁJEK · AiML ENGINE"
     };
 
     function openSection(secId) {
@@ -1451,7 +1456,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       filtered.forEach((w) => {
         const tr = document.createElement("tr");
         const aqoraLink = w.aqoraUrl
-          ? ` · <a href="${w.aqoraUrl}" target="_blank" rel="noopener">Aqora W7223723912</a>`
+          ? ` · <a href="${w.aqoraUrl}" target="_blank" rel="noopener">Aqora (W7223723912)</a>`
           : "";
         tr.innerHTML = `
           <td>${w.date}</td>
@@ -1537,7 +1542,11 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         node: "24519696",
         sysop: "Akira Milski",
         orcid: "https://orcid.org/0009-0003-7250-9199",
-        linkedin: "https://ar.linkedin.com/in/akiramilski",
+        repositories: {
+          zenodo: "https://zenodo.org/search?q=Akira%20Milski",
+          aqora: "https://aqora.io/papers/W7223723912",
+          linkedin: "https://ar.linkedin.com/in/akiramilski"
+        },
         location: "Buenos Aires, Argentina",
         scientific_works: RESEARCH_WORKS,
         literary_awards_and_publications: LITERARY_RECORDS
@@ -1839,19 +1848,21 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       logCLI(raw);
 
       if (cmd === "HELP") {
-        logCLI("COMMANDS: DIR | OPEN 01..06 | AWARDS | LITERATURE | MAP | ZENODO | ORCID | BIB | THEME | CRT | CLEAR");
+        logCLI("COMMANDS: DIR | OPEN 01..07 | LITERATURE | CALCULUS | MAP | ZENODO | ORCID | BIB | THEME | CRT | CLEAR");
       } else if (cmd === "DIR") {
-        logCLI("01: RESEARCH_FILES | 02: LITERARY_AWARDS | 03: ECHOMAIL | 04: EXPORT | 05: GLOBAL_NODES | 06: SYSOP");
+        logCLI("01: RESEARCH_FILES | 02: LITERARY_AWARDS | 03: ECHOMAIL | 04: EXPORT | 05: GLOBAL_NODES | 06: SYSOP | 07: LN_CALCULUS");
       } else if (cmd.startsWith("OPEN ")) {
         const num = cmd.replace("OPEN ", "").padStart(2, "0");
-        if (["01", "02", "03", "04", "05", "06"].includes(num)) {
+        if (["01", "02", "03", "04", "05", "06", "07"].includes(num)) {
           openSection("sec-" + num);
           logCLI(`SWITCHED DIRECTORY TO 0${parseInt(num, 10)}`);
         } else {
-          logCLI("INVALID DIRECTORY. USE 01 THROUGH 06.");
+          logCLI("INVALID DIRECTORY. USE 01 THROUGH 07.");
         }
       } else if (cmd === "AWARDS" || cmd === "LITERATURE") {
         openSection("sec-02");
+      } else if (cmd === "CALCULUS" || cmd === "LUKASIEWICZ" || cmd === "LN") {
+        openSection("sec-07");
       } else if (cmd === "MAP" || cmd === "NASA") {
         openSection("sec-05");
       } else if (cmd === "ZENODO") {
