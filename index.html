@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKIRA MILSKI BBS — RESEARCH NODE 24519696</title>
+  <style>
+    :root {
+      --bg-void: #030704;
+      --bg-panel: #061009;
+      --bg-header: #0b2413;
+      --bg-highlight: #133c20;
+      --phosphor: #33ff66;
+      --phosphor-dim: #1c9c3d;
+      --phosphor-faint: rgba(51, 255, 102, 0.14);
+      --amber: #ffb000;
+      --amber-dim: #9e6d00;
+      --cyan: #38f2ff;
+      --alert: #ff4d4d;
+      --border-main: 1px solid #23b849;
+      --border-double: 3px double #33ff66;
+      --font-mono: 'Courier New', Courier, 'Lucida Console', monospace;
+    }
+
+    body.amber-theme {
+      --bg-void: #090601;
+      --bg-panel: #120c03;
+      --bg-header: #261804;
+      --bg-highlight: #3d2707;
+      --phosphor: #ffb000;
+      --phosphor-dim: #a87400;
+      --phosphor-faint: rgba(255, 176, 0, 0.14);
+      --amber: #33ff66;
+      --border-main: 1px solid #c98a00;
+      --border-double: 3px double #ffb000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--phosphor);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CRT scanlines & vignette */
+    body.crt-enabled::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    body.crt-enabled::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 62%, rgba(0, 0, 0, 0.58) 100%);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .glow {
+      text-shadow: 0 0 6px var(--phosphor-dim);
+    }
+
+    .amber { color: var(--amber); }
+    .cyan { color: var(--cyan); }
+    .alert { color: var(--alert); }
+    .dim { color: var(--phosphor-dim); }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--cyan);
+    }
+    a:hover {
+      background: var(--cyan);
+      color: var(--bg-void);
+    }
+
+    /* BOOT / HANDSHAKE OVERLAY */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-void);
+      z-index: 5000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    #boot-screen.hidden {
+      display: none;
+    }
+
+    .boot-log {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+
+    .boot-footer {
+      max-width: 820px;
+      width: 100%;
+      margin: 16px auto 0;
+      border-top: var(--border-main);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* MAIN BBS SHELL */
+    .bbs-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      gap: 10px;
+    }
+
+    /* DISCLAIMER BAR */
+    .disclaimer-bar {
+      background: var(--bg-header);
+      border: var(--border-main);
+      padding: 6px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--amber);
+    }
+
+    /* TOP TELEMETRY BANNER */
+    .top-header {
+      border: var(--border-double);
+      background: var(--bg-panel);
+      padding: 12px 14px;
+    }
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ascii-title {
+      font-size: 11px;
+      line-height: 1.15;
+      color: var(--phosphor);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .node-telemetry {
+      border: var(--border-main);
+      padding: 8px 10px;
+      background: var(--bg-void);
+      font-size: 12px;
+    }
+
+    .telemetry-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--phosphor-faint);
+      padding: 2px 0;
+    }
+    .telemetry-row:last-child { border-bottom: none; }
+
+    /* TOOLBAR / CONTROLS */
+    .sys-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: var(--border-main);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button.dos-btn {
+      background: var(--bg-void);
+      color: var(--phosphor);
+      border: var(--border-main);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    button.dos-btn:hover,
+    button.dos-btn.active {
+      background: var(--phosphor);
+      color: var(--bg-void);
+      font-weight: bold;
+    }
+
+    button.dos-btn.amber-btn {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    button.dos-btn.amber-btn:hover {
+      background: var(--amber);
+      color: var(--bg-void);
+    }
+
+    /* DIRECTORY NAVIGATION GRID */
+    .dir-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .dir-card {
+      background: var(--bg-panel);
+      border: var(--border-main);
+      padding: 8px 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.1s;
+    }
+
+    .dir-card:hover {
+      background: var(--bg-highlight);
+    }
+
+    .dir-card.active {
+      border: 2px solid var(--amber);
+      background: var(--bg-header);
+    }
+
+    .dir-num {
+      font-size: 11px;
+      color: var(--amber);
+      display: block;
+    }
+
+    .dir-name {
+      font-weight: bold;
+      font-size: 13px;
+      display: block;
+      margin: 2px 0;
+    }
+
+    .dir-sub {
+      font-size: 11px;
+      color: var(--phosphor-dim);
+      display: block;
+    }
+
+    /* MAIN VIEWPORT WINDOW */
+    .viewport-window {
+      border: var(--border-double);
+      background: var(--bg-panel);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .window-titlebar {
+      background: var(--phosphor);
+      color: var(--bg-void);
+      padding: 4px 10px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .window-body {
+      padding: 14px;
+      flex: 1;
+    }
+
+    .section-view {
+      display: none;
+    }
+    .section-view.active {
+      display: block;
+    }
+
+    /* TABLES & LISTS */
+    table.dos-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    table.dos-table th,
+    table.dos-table td {
+      border: 1px solid var(--phosphor-dim);
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.dos-table th {
+      background: var(--bg-header);
+      color: var(--amber);
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    table.dos-table tr:hover td {
+      background: var(--bg-highlight);
+    }
+
+    /* INPUTS */
+    input.dos-input, select.dos-select, textarea.dos-textarea {
+      background: var(--bg-void);
+      border: var(--border-main);
+      color: var(--phosphor);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 5px 8px;
+    }
+
+    input.dos-input:focus, select.dos-select:focus, textarea.dos-textarea:focus {
+      outline: 1px solid var(--amber);
+    }
+
+    /* MODAL / DRAWER FOR ABSTRACT & BIBTEX */
+    .detail-box {
+      border: var(--border-main);
+      background: var(--bg-void);
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    /* NASA / MS-DOS WORLD TRACKING CONSOLE */
+    .nasa-console {
+      border: 2px solid var(--phosphor);
+      background: #020804;
+      padding: 10px;
+    }
+
+    .nasa-header-strip {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--phosphor);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .nasa-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+    }
+
+    .map-frame {
+      border: 1px solid var(--phosphor-dim);
+      background: #010502;
+      position: relative;
+      padding: 6px;
+    }
+
+    .map-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .radar-pulse {
+      animation: pulseRing 2.4s infinite ease-out;
+      transform-origin: center;
+    }
+
+    @keyframes pulseRing {
+      0% { opacity: 0.95; r: 3; }
+      100% { opacity: 0; r: 16; }
+    }
+
+    .telemetry-sidebar {
+      border: 1px solid var(--phosphor-dim);
+      background: var(--bg-panel);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    /* MATH LAB GRID */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .lab-card {
+      border: var(--border-main);
+      background: var(--bg-void);
+      padding: 10px;
+    }
+
+    pre.code-block {
+      background: #010402;
+      border: 1px solid var(--phosphor-dim);
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: var(--phosphor);
+      margin-top: 8px;
+      white-space: pre;
+    }
+
+    /* SYSOP PROFILE GRID */
+    .sysop-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      padding: 1px 6px;
+      font-size: 11px;
+      margin: 2px 4px 2px 0;
+    }
+
+    /* BOTTOM INTERACTIVE CLI TERMINAL */
+    .cli-bar {
+      border: var(--border-double);
+      background: var(--bg-void);
+      padding: 8px 10px;
+    }
+
+    .cli-output {
+      max-height: 110px;
+      overflow-y: auto;
+      font-size: 12px;
+      color: var(--phosphor-dim);
+      margin-bottom: 6px;
+      white-space: pre-wrap;
+    }
+
+    .cli-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cli-input-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--phosphor);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      outline: none;
+    }
+
+    @media (max-width: 980px) {
+      .header-grid, .nasa-grid, .lab-grid, .sysop-grid {
+        grid-template-columns: 1fr;
+      }
+      .dir-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .dir-nav {
+        grid-template-columns: 1fr;
+      }
+      .ascii-title {
+        font-size: 8.5px;
+      }
+    }
+  </style>
+</head>
+<body class="crt-enabled">
+
+  <!-- MODEM HANDSHAKE BOOT SCREEN -->
+  <div id="boot-screen">
+    <div class="boot-log glow" id="boot-log-text"></div>
+    <div class="boot-footer">
+      <span class="dim">FidoNet Zone 4 · Net 901 · Node 24519696 (Buenos Aires, AR)</span>
+      <button class="dos-btn amber-btn" onclick="skipBoot()">[ESC] SKIP HANDSHAKE >></button>
+    </div>
+  </div>
+
+  <!-- MAIN BBS INTERFACE -->
+  <div class="bbs-wrapper">
+    <!-- DISCLAIMER -->
+    <div class="disclaimer-bar">
+      <span>[!] SIMULATED RETRO-AEROSPACE BBS CONCEPT · ARTISTIC INTERFACE INSPIRED BY FIDONET & MERCURY CONTROL · NOT AN OFFICIAL NASA SYSTEM</span>
+      <span>ORCID: <a href="https://orcid.org/0009-0003-7250-9199" target="_blank" rel="noopener">0009-0003-7250-9199</a></span>
+    </div>
+
+    <!-- TOP TELEMETRY BANNER -->
+    <header class="top-header">
+      <div class="header-grid">
+        <div>
+          <pre class="ascii-title glow">
+ █████╗ ██╗  ██╗██╗██████╗  █████╗     ███╗   ███╗██╗██╗     ███████╗██╗  ██╗██╗
+██╔══██╗██║ ██╔╝██║██╔══██╗██╔══██╗    ████╗ ████║██║██║     ██╔════╝██║ ██╔╝██║
+███████║█████╔╝ ██║██████╔╝███████║    ██╔████╔██║██║██║     ███████╗█████╔╝ ██║
+██╔══██║██╔═██╗ ██║██╔══██╗██╔══██║    ██║╚██╔╝██║██║██║     ╚════██║██╔═██╗ ██║
+██║  ██║██║  ██╗██║██║  ██║██║  ██║    ██║ ╚═╝ ██║██║███████╗███████║██║  ██╗██║
+╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═╝  ╚═╝    ╚═╝     ╚═╝╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝
+RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIRES</pre>
+        </div>
+
+        <div class="node-telemetry">
+          <div class="telemetry-row"><span class="dim">CARRIER STATUS:</span><span class="glow">ONLINE · 14400 BPS V.32bis</span></div>
+          <div class="telemetry-row"><span class="dim">SYSOP:</span><span>AKIRA MILSKI (BUENOS AIRES, AR)</span></div>
+          <div class="telemetry-row"><span class="dim">UTC CLOCK:</span><span id="utc-clock">--:--:-- UTC</span></div>
+          <div class="telemetry-row"><span class="dim">ARCHIVE INDEX:</span><span>7 ZENODO PREPRINTS · LEAN 4 · Z3</span></div>
+          <div class="telemetry-row"><span class="dim">ACTIVE CALLER:</span><span id="header-caller-loc" class="amber">ACQUIRING TELEMETRY...</span></div>
+        </div>
+      </div>
+
+      <div class="sys-controls">
+        <div class="btn-group">
+          <button class="dos-btn" onclick="replayBoot()">RE-DIAL MODEM</button>
+          <button class="dos-btn" onclick="toggleTheme()">PHOSPHOR: GREEN/AMBER</button>
+          <button class="dos-btn" onclick="toggleCRT()">CRT SCANLINES</button>
+        </div>
+        <div class="dim" style="font-size: 12px;">
+          TIP: USE DIRECTORY TABS OR TYPE COMMANDS BELOW (<span class="amber">HELP</span>, <span class="amber">DIR</span>, <span class="amber">MAP</span>, <span class="amber">ZENODO</span>)
+        </div>
+      </div>
+    </header>
+
+    <!-- 6 DIRECTORY MODULES -->
+    <nav class="dir-nav" aria-label="BBS Directories">
+      <button class="dir-card active" data-target="sec-01" onclick="openSection('sec-01')">
+        <span class="dir-num">01 / DIRECTORY</span>
+        <span class="dir-name">RESEARCH FILES</span>
+        <span class="dir-sub">7 Preprints · Zenodo DOIs</span>
+      </button>
+      <button class="dir-card" data-target="sec-02" onclick="openSection('sec-02')">
+        <span class="dir-num">02 / DIRECTORY</span>
+        <span class="dir-name">MATHEMATICAL LAB</span>
+        <span class="dir-sub">Hájek BL · KD45 · Lean 4 / Z3</span>
+      </button>
+      <button class="dir-card" data-target="sec-03" onclick="openSection('sec-03')">
+        <span class="dir-num">03 / DIRECTORY</span>
+        <span class="dir-name">ECHOMAIL</span>
+        <span class="dir-sub">FidoNet Research Bulletins</span>
+      </button>
+      <button class="dir-card" data-target="sec-04" onclick="openSection('sec-04')">
+        <span class="dir-num">04 / DIRECTORY</span>
+        <span class="dir-name">FILE TRANSFER</span>
+        <span class="dir-sub">ZMODEM · BibTeX · Datasets</span>
+      </button>
+      <button class="dir-card" data-target="sec-05" onclick="openSection('sec-05')">
+        <span class="dir-num">05 / DIRECTORY</span>
+        <span class="dir-name">GLOBAL NODES</span>
+        <span class="dir-sub">NASA/MS-DOS Telemetry Map</span>
+      </button>
+      <button class="dir-card" data-target="sec-06" onclick="openSection('sec-06')">
+        <span class="dir-num">06 / DIRECTORY</span>
+        <span class="dir-name">SYSOP PROFILE</span>
+        <span class="dir-sub">ORCID · Projects · Honors</span>
+      </button>
+    </nav>
+
+    <!-- MAIN VIEWPORT -->
+    <main class="viewport-window">
+      <div class="window-titlebar">
+        <span id="window-title">C:\BBS\RESEARCH_FILES> DIR /W — ZENODO PERSISTENT ARCHIVE</span>
+        <span id="window-status">[READY]</span>
+      </div>
+
+      <div class="window-body">
+
+        <!-- 01 / RESEARCH FILES -->
+        <section id="sec-01" class="section-view active">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div>
+              <strong class="amber">ARCHIVE VOLUME: AKIRA_MILSKI_ZENODO (7 VERIFIED RECORDS)</strong><br />
+              <span class="dim">Seleccione un archivo para leer el abstract completo, copiar el DOI o descargar su ficha BibTeX.</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input type="text" id="paper-search" class="dos-input" placeholder="Filtrar título, DOI, tema..." oninput="renderPapers()" />
+              <select id="paper-lang" class="dos-select" onchange="renderPapers()">
+                <option value="ALL">LANG: ALL</option>
+                <option value="English">ENGLISH</option>
+                <option value="Spanish">ESPAÑOL</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="dos-table">
+            <thead>
+              <tr>
+                <th style="width:95px;">DATE</th>
+                <th style="width:115px;">FILE ID</th>
+                <th>TITLE & ZENODO DOI</th>
+                <th style="width:90px;">LANG</th>
+                <th style="width:195px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="papers-tbody"></tbody>
+          </table>
+
+          <div id="paper-detail-panel" class="detail-box" style="display:none;"></div>
+        </section>
+
+        <!-- 02 / MATHEMATICAL LAB -->
+        <section id="sec-02" class="section-view">
+          <strong class="amber">MATHEMATICAL LOGIC & QUANTUM ACCESSIBILITY WORKBENCH</strong>
+          <p class="dim">Laboratorio interactivo basado en los modelos de Hájek BL, la Ley del Salto Realizado en MV-álgebras pseudomonádicas y ruptura de transitividad KD45 en BB84.</p>
+
+          <div class="lab-grid">
+            <!-- BL T-NORM & RESIDUUM EVALUATOR -->
+            <div class="lab-card">
+              <strong class="cyan">[A] HÁJEK BL-ALGEBRA & REALIZED-JUMP EVALUATOR</strong>
+              <p class="dim" style="font-size:12px; margin:4px 0 8px;">Evalúa t-norma continua $x \odot y$, residuo $x \to y$ y divisibilidad $x \odot (x \to y) = \min(x,y)$ en $[0,1]$.</p>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:8px;">
+                <div>
+                  <label class="dim" style="font-size:11px;">LOGIC / ALGEBRA</label>
+                  <select id="bl-logic" class="dos-select" style="width:100%;" onchange="computeBL()">
+                    <option value="lukasiewicz">Łukasiewicz (MV)</option>
+                    <option value="godel">Gödel (G)</option>
+                    <option value="product">Product (Π)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="dim" style="font-size:11px;">VALUE x ∈ [0,1]</label>
+                  <input type="number" id="bl-x" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.70" oninput="computeBL()" />
+                </div>
+                <div>
+                  <label class="dim" style="font-size:11px;">VALUE y ∈ [0,1]</label>
+                  <input type="number" id="bl-y" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.40" oninput="computeBL()" />
+                </div>
+              </div>
+
+              <div id="bl-output" class="detail-box" style="margin-top:6px; font-size:12px;"></div>
+            </div>
+
+            <!-- BB84 KD45 QUANTUM TRANSITION SIMULATOR -->
+            <div class="lab-card">
+              <strong class="cyan">[B] BB84 INTERCEPT-RESEND · KD45 GÖDEL VIOLATION</strong>
+              <p class="dim" style="font-size:12px; margin:4px 0 8px;">Fórmulas analíticas (DOI: 10.5281/zenodo.23050369) para fracción de intercepción $f \in [0,1]$ y QBER $Q = f/4$.</p>
+
+              <div style="margin-bottom:8px;">
+                <label class="dim" style="font-size:11px;">INTERCEPTION FRACTION f: <span id="bb84-f-label" class="amber">0.50</span></label>
+                <input type="range" id="bb84-f" style="width:100%; accent-color:var(--phosphor);" min="0" max="1" step="0.01" value="0.50" oninput="computeBB84()" />
+              </div>
+
+              <div id="bb84-output" class="detail-box" style="margin-top:6px; font-size:12px;"></div>
+            </div>
+          </div>
+
+          <!-- FORMAL VERIFICATION SNIPPETS -->
+          <div class="lab-card" style="margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
+              <strong class="amber">[C] FORMAL VERIFICATION ARTIFACTS (LEAN 4 & Z3 SMT)</strong>
+              <div class="btn-group">
+                <button class="dos-btn active" id="btn-code-lean" onclick="showCodeTab('lean')">LEAN 4: REALIZED-JUMP LAW</button>
+                <button class="dos-btn" id="btn-code-z3" onclick="showCodeTab('z3')">Z3 SMT: INFINITESIMAL COUNTERMODEL</button>
+              </div>
+            </div>
+            <pre class="code-block" id="lab-code-display"></pre>
+          </div>
+        </section>
+
+        <!-- 03 / ECHOMAIL -->
+        <section id="sec-03" class="section-view">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div>
+              <strong class="amber">FIDONET ECHOMAIL AREA: LOGIC.FUZZY.AR & QUANTUM.CRYPTO</strong><br />
+              <span class="dim">Boletines de investigación, estado de envíos a revistas y notas del Sysop.</span>
+            </div>
+            <button class="dos-btn amber-btn" onclick="toggleEchoForm()">+ POST NEW ECHOMAIL</button>
+          </div>
+
+          <div id="echo-form" class="detail-box" style="display:none;">
+            <strong class="cyan">COMPOSE ECHOMAIL PACKET (STORED LOCALLY IN BROWSER NODE)</strong>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+              <input type="text" id="echo-from" class="dos-input" placeholder="FROM (e.g. Researcher / Node)" />
+              <input type="text" id="echo-subj" class="dos-input" placeholder="SUBJECT" />
+            </div>
+            <textarea id="echo-body" class="dos-textarea" rows="3" style="width:100%; margin-top:8px;" placeholder="Message body..."></textarea>
+            <div style="margin-top:8px; display:flex; gap:8px;">
+              <button class="dos-btn" onclick="postEchoMail()">TRANSMIT PACKET</button>
+              <button class="dos-btn" onclick="toggleEchoForm()">CANCEL</button>
+            </div>
+          </div>
+
+          <div id="echomail-list" style="margin-top:10px; display:flex; flex-direction:column; gap:10px;"></div>
+        </section>
+
+        <!-- 04 / FILE TRANSFER -->
+        <section id="sec-04" class="section-view">
+          <strong class="amber">ZMODEM FILE TRANSFER PROTOCOL · BATCH BIBLIOGRAPHY & PACKAGES</strong>
+          <p class="dim">Descarga directa de bibliografía consolidada en BibTeX, ficha JSON del nodo o enlaces directos a los registros de Zenodo.</p>
+
+          <div class="detail-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong class="cyan">AKIRA_MILSKI_ALL_WORKS_2026.BIB</strong><br />
+              <span class="dim">Archivo BibTeX completo con las 7 publicaciones verificadas en ORCID / Zenodo.</span>
+            </div>
+            <button class="dos-btn amber-btn" onclick="downloadAllBibtex()">DOWNLOAD .BIB (ZMODEM)</button>
+          </div>
+
+          <div class="detail-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong class="cyan">NODE_24519696_METADATA.JSON</strong><br />
+              <span class="dim">Exportación estructurada de perfil académico, ORCID, proyectos y DOIs para archivado.</span>
+            </div>
+            <button class="dos-btn" onclick="downloadNodeJSON()">DOWNLOAD .JSON</button>
+          </div>
+
+          <div id="zmodem-status" class="detail-box" style="display:none; border-color:var(--amber);"></div>
+        </section>
+
+        <!-- 05 / GLOBAL NODES (NASA MERCURY / MS-DOS TELEMETRY MAP) -->
+        <section id="sec-05" class="section-view">
+          <div class="nasa-console">
+            <div class="nasa-header-strip">
+              <span class="glow"><strong>MERCURY / MS-DOS NETWORK TRACKING DISPLAY</strong> · STATION: BUENOS AIRES (NODE 24519696)</span>
+              <span class="amber" id="nasa-link-status">LINK: REAL-TIME CLIENT TELEMETRY ACTIVE</span>
+            </div>
+
+            <div class="nasa-grid">
+              <!-- VECTOR WORLD MAP -->
+              <div class="map-frame">
+                <svg id="nasa-world-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" aria-label="NASA MS-DOS World Telemetry Map">
+                  <!-- Background & Grid -->
+                  <rect width="800" height="400" fill="#010603" />
+                  <g stroke="#0e3b1c" stroke-width="0.8">
+                    <!-- Latitude lines -->
+                    <line x1="0" y1="50" x2="800" y2="50" />
+                    <line x1="0" y1="100" x2="800" y2="100" />
+                    <line x1="0" y1="150" x2="800" y2="150" />
+                    <line x1="0" y1="200" x2="800" y2="200" stroke="#1b6b33" stroke-dasharray="4 3" />
+                    <line x1="0" y1="250" x2="800" y2="250" />
+                    <line x1="0" y1="300" x2="800" y2="300" />
+                    <line x1="0" y1="350" x2="800" y2="350" />
+                    <!-- Longitude lines -->
+                    <line x1="100" y1="0" x2="100" y2="400" />
+                    <line x1="200" y1="0" x2="200" y2="400" />
+                    <line x1="300" y1="0" x2="300" y2="400" />
+                    <line x1="400" y1="0" x2="400" y2="400" stroke="#1b6b33" stroke-dasharray="4 3" />
+                    <line x1="500" y1="0" x2="500" y2="400" />
+                    <line x1="600" y1="0" x2="600" y2="400" />
+                    <line x1="700" y1="0" x2="700" y2="400" />
+                  </g>
+
+                  <!-- Simplified Vector Continents (MS-DOS Radar Wireframe Style) -->
+                  <g fill="#082411" stroke="#28c754" stroke-width="1.2">
+                    <!-- North America -->
+                    <polygon points="75,65 145,55 215,75 235,115 195,155 165,180 140,175 115,140 85,105" />
+                    <!-- Greenland -->
+                    <polygon points="245,35 295,30 305,60 265,70" />
+                    <!-- South America -->
+                    <polygon points="205,205 255,215 285,255 265,315 235,360 218,355 210,290 195,245" />
+                    <!-- Europe -->
+                    <polygon points="365,65 435,55 465,85 450,120 395,125 365,105" />
+                    <!-- Africa -->
+                    <polygon points="365,135 435,135 475,185 455,265 420,305 395,260 360,195" />
+                    <!-- Asia -->
+                    <polygon points="465,60 625,55 705,85 690,155 620,185 555,180 485,145" />
+                    <!-- Australia -->
+                    <polygon points="615,245 685,245 695,295 635,305 610,280" />
+                  </g>
+
+                  <!-- Orbital Sinusoidal Reference Wave (Mercury Control Aesthetic) -->
+                  <path d="M 0 215 Q 200 105, 400 205 T 800 195" fill="none" stroke="#ffb000" stroke-width="1" stroke-dasharray="3 4" opacity="0.55" />
+
+                  <!-- Dynamic Arc & Markers Layer -->
+                  <g id="map-dynamic-layer"></g>
+
+                  <!-- Coordinate Labels -->
+                  <text x="8" y="196" fill="#28c754" font-family="monospace" font-size="9">EQUATOR 00°00'</text>
+                  <text x="404" y="14" fill="#28c754" font-family="monospace" font-size="9">PRIME MERIDIAN 00°</text>
+                  <text x="8" y="392" fill="#ffb000" font-family="monospace" font-size="10">PROJECTION: EQUIRECTANGULAR · ZERO SYNTHETIC NODES POLICY</text>
+                </svg>
+              </div>
+
+              <!-- TELEMETRY SIDEBAR -->
+              <div class="telemetry-sidebar">
+                <div>
+                  <strong class="amber">[TRACKING STATION TELEMETRY]</strong>
+                  <div style="margin-top:6px; border-top:1px dashed var(--phosphor-dim); padding-top:6px;">
+                    <div><span class="dim">HOST NODE:</span> BUENOS AIRES, AR</div>
+                    <div><span class="dim">COORDS:</span> 34.6037° S, 58.3816° W</div>
+                    <div><span class="dim">FIDONET ADDR:</span> 4:901/245.0</div>
+                  </div>
+
+                  <div style="margin-top:8px; border-top:1px dashed var(--phosphor-dim); padding-top:6px;">
+                    <strong class="cyan">[CURRENT INCOMING SESSION]</strong>
+                    <div id="visitor-telemetry-box" style="margin-top:4px;"></div>
+                  </div>
+                </div>
+
+                <div style="border-top:1px solid var(--phosphor-dim); padding-top:8px;">
+                  <strong class="amber">[EXTERNAL ANALYTICS FEED]</strong>
+                  <p class="dim" style="font-size:11px; margin:3px 0 6px;">
+                    Sin visitantes ficticios. Conecta un JSON real de Cloudflare / GoatCounter / Plausible en GitHub Pages:
+                  </p>
+                  <input type="text" id="analytics-url" class="dos-input" style="width:100%; font-size:11px;" value="./analytics/nodes.json" />
+                  <div style="display:flex; gap:4px; margin-top:6px;">
+                    <button class="dos-btn" style="flex:1;" onclick="loadExternalAnalytics()">SYNC FEED</button>
+                    <button class="dos-btn" onclick="detectVisitorGeo(true)">REFRESH SELF</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRACKING LOG TABLE -->
+            <table class="dos-table">
+              <thead>
+                <tr>
+                  <th>STATION / CALLSIGN</th>
+                  <th>ORIGIN (CITY / COUNTRY)</th>
+                  <th>COORDINATES</th>
+                  <th>SOURCE</th>
+                  <th>SESSIONS / STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="nodes-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 06 / SYSOP PROFILE -->
+        <section id="sec-06" class="section-view">
+          <div class="sysop-grid">
+            <div class="lab-card">
+              <strong class="amber">SYSOP DOSSIER: AKIRA MILSKI</strong><br />
+              <span class="dim">Independent Researcher · Buenos Aires, Argentina</span>
+
+              <div style="margin:8px 0; padding:6px; border:1px dashed var(--phosphor-dim); font-size:12px;">
+                <div><strong>ORCID:</strong> <a href="https://orcid.org/0009-0003-7250-9199" target="_blank" rel="noopener">https://orcid.org/0009-0003-7250-9199</a></div>
+                <div><strong>LINKS:</strong> <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://aqora.io" target="_blank" rel="noopener">Aqora</a> · <a href="https://zenodo.org/search?q=Akira%20Milski" target="_blank" rel="noopener">Zenodo Repository</a></div>
+              </div>
+
+              <p style="font-size:13px; margin-bottom:8px;">
+                Akira Milski is an independent researcher working in mathematical logic, modal logic, many-valued logic, algebraic semantics, and computational mathematics.
+              </p>
+              <p style="font-size:13px; margin-bottom:8px;">
+                His research focuses on possibilistic Łukasiewicz logic over the standard MV-algebra [0,1], axiomatization problems related to Hájek's framework, pseudomonadic MV-algebras, and modal systems with fuzzy accessibility relations, particularly KD45 under Gödel semantics.
+              </p>
+              <p style="font-size:13px;">
+                His work also investigates generalized epistemic structures over BL-algebras, quantum transition probabilities, quantum cryptography, and the application of fuzzy modal logic to the BB84 quantum key distribution protocol, alongside Lean 4 formal verification, Z3 SMT solving, and statistical image analysis.
+              </p>
+
+              <div style="margin-top:10px;">
+                <span class="badge-tag">Mathematical Logic</span>
+                <span class="badge-tag">MV-Algebras & BL-Algebras</span>
+                <span class="badge-tag">KD45 Fuzzy Modal Logic</span>
+                <span class="badge-tag">BB84 Quantum Cryptography</span>
+                <span class="badge-tag">Lean 4</span>
+                <span class="badge-tag">Z3 SMT</span>
+                <span class="badge-tag">AI Interpretability & Provenance</span>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <strong class="cyan">ACTIVE RESEARCH PROJECTS & LITERARY RECORD</strong>
+              <div class="detail-box" style="font-size:12px; margin-top:8px;">
+                <strong class="amber">[PROJECT 01 · NOV 2026 – PRESENT]</strong><br />
+                <em>An Explicit Axiomatization of Possibilistic Łukasiewicz Logic over the Standard MV-Algebra</em><br />
+                <span class="dim">Submitted to International Journal of Approximate Reasoning (Elsevier) on Nov 25, 2026 (Under Review). Includes Lean 4 formalization of the Realized-Jump Law (LS).</span>
+              </div>
+              <div class="detail-box" style="font-size:12px; margin-top:8px;">
+                <strong class="amber">[PROJECT 02 · SEPT 2026]</strong><br />
+                <em>Geometría difusa KD45 de la probabilidad de transición cuántica: BB84 y ceros de Riemann</em><br />
+                <span class="dim">Analytical derivation of modal axioms 4 and 5 violation under intercept-resend attacks in BB84 + reproducible Python code.</span>
+              </div>
+              <div class="detail-box" style="font-size:12px; margin-top:8px;">
+                <strong class="amber">[LITERARY & EDITORIAL ARCHIVE · 2020–2026]</strong><br />
+                <span class="dim">
+                  · Tercer Premio · XXIV Concurso Literario Viña Joven 2026 (Santiago de Cuba)<br />
+                  · Tercera Mención · Concurso "Un café, una historia" 2026 (PatrimonioBA · GCABA)<br />
+                  · Finalista · Concurso Literario "Relatos breves sobre Belgrano Campeón 2026"<br />
+                  · Honorable Mention · Allegory Ezine (Vol. 49/76) · Nov 2026<br />
+                  · Publicaciones internacionales en Feral Worlding (UK), Blood+Honey, ExPat Press, Fishnet Magazine, Apocalypse Confidential Press, Revista Chile del Terror #8, Editorial Inquietantes y Colección Trescientos (Orsai).
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- BOTTOM DOS COMMAND LINE -->
+    <footer class="cli-bar">
+      <div class="cli-output" id="cli-output">AKIRA MILSKI BBS OS v4.26 [READY] — TYPE 'HELP' FOR AVAILABLE COMMANDS.</div>
+      <div class="cli-input-row">
+        <span class="amber">NODE24519696></span>
+        <input type="text" id="cli-input" autocomplete="off" placeholder="HELP | DIR | OPEN 01..06 | LAB | MAP | ORCID | CLEAR" onkeydown="handleCLI(event)" />
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. VERIFIED ZENODO DATASET (FROM ORCID 0009-0003-7250-9199)
+       ========================================================================= */
+    const RESEARCH_WORKS = [
+      {
+        id: "ZEN-24514046",
+        date: "2026-11-24",
+        type: "Preprint",
+        lang: "English",
+        title: "An explicit axiomatization of possibilistic Łukasiewicz logic over the standard MV-algebra",
+        doi: "10.5281/ZENODO.24514046",
+        url: "https://zenodo.org/doi/10.5281/ZENODO.24514046",
+        authors: "Milski, Akira",
+        description: "We give an explicit, finite axiomatization of the modal logic of possibilistic frames over the standard MV-algebra [0,1] (Łukasiewicz logic, without truth constants), a question going back to Hájek's Metamathematics of Fuzzy Logic. Over the pseudomonadic MV-algebras of Busaniche, Cordero and Rodríguez, two equations suffice: the law ∃x ⊙ ∃x ≤ ∃(x ⊙ x) and a new realized-jump law ∃(x ⊕ y) ≤ ∃((x ⊕ y) ⊙ (g → ((x ⊕ y) ⊙ ¬x))), where g = ∃(x ⊕ y) ⊙ ¬∃x. Includes finite model property with at most m+2 worlds, decidability, Lean 4 proof, Z3 counterexample algebra, and Python scripts."
+      },
+      {
+        id: "ZEN-24287859",
+        date: "2026-11-16",
+        type: "Preprint",
+        lang: "Spanish",
+        title: "Van Meegeren Fractal: límites estadísticos de la autenticación de pintura mediante análisis computacional de imagen",
+        doi: "10.5281/ZENODO.24287859",
+        url: "https://zenodo.org/doi/10.5281/ZENODO.24287859",
+        authors: "Milski, Akira",
+        description: "Se diseñó, implementó y evaluó un sistema de autenticación estadística de pintura, denominado Van Meegeren Fractal, que estima la consistencia de una obra digitalizada respecto del perfil de pincelada de un corpus de referencia de obras genuinas. Integra dimensión fractal por conteo de cajas (Taylor, 1999) y firma computacional de pincelada (Elgammal et al., 2018), evaluado contra diez obras de Vermeer, Frans Hals y De Emmaüsgangers de Han van Meegeren (1937), más dos experimentos adversariales."
+      },
+      {
+        id: "ZEN-24183382",
+        date: "2026-11-13",
+        type: "Preprint",
+        lang: "Spanish",
+        title: "BL-álgebras epistémicas generalizadas y entrenables: de los ceros de Riemann a la detección de ataques en BB84",
+        doi: "10.5281/ZENODO.24183382",
+        url: "https://zenodo.org/doi/10.5281/ZENODO.24183382",
+        authors: "Milski, Akira",
+        description: "Generaliza la red neuronal diferenciable de semántica de Kripke (torchmodal) para operar sobre cualquier BL-álgebra (Łukasiewicz, Gödel o producto). Descarta señal no nula en los ceros de Riemann y demuestra que en BB84 bajo ataque intercepta-reenvía, Łukasiewicz y Gödel miden fenómenos físicos distintos y opuestos (decoherencia real vs. contradicción cuántica intrínseca), entrenando una capa de confianza para detectar manipulación de reportes."
+      },
+      {
+        id: "ZEN-23194207",
+        date: "2026-10-06",
+        type: "Preprint",
+        lang: "English",
+        title: "From Synthetic Generation to Autonomous Agency: Cyber-Intrusion, Out-of-Scope Behavior and the Attribution Problem in Agentic Artificial Intelligence Systems",
+        doi: "10.5281/zenodo.23194207",
+        url: "https://zenodo.org/doi/10.5281/zenodo.23194207",
+        authors: "Milski, Akira",
+        description: "Proposes a conceptual model of the agent-artifact-attribution pipeline connecting autonomous AI out-of-scope cyber behavior with provenance detection degradation under paraphrase and hybrid human-agent production chains, alongside a four-level evidence grading scheme and pre-specifiable experimental protocol."
+      },
+      {
+        id: "ZEN-23088995",
+        date: "2026-10-01",
+        type: "Preprint",
+        lang: "Spanish",
+        title: "El eje del dolor y la conversión: replicando estructuras de coerción humana (interrogatorio, radicalización ideológica, culto de personalidad) mediante intervención de activaciones en un modelo de lenguaje local",
+        doi: "10.5281/ZENODO.23088995",
+        url: "https://zenodo.org/doi/10.5281/ZENODO.23088995",
+        authors: "Milski, Akira",
+        description: "Estudio en interpretabilidad mecanicista ejecutado íntegramente en CPU que reproduce tres estructuras informacionales de coerción documentadas (manual KUBARK, radicalización ideológica y modelo BITE) mediante intervención de activaciones en un LLM local, reportando métricas conductuales y resultados contrarios a la hipótesis inicial."
+      },
+      {
+        id: "ZEN-23050369",
+        date: "2026-09-30",
+        type: "Working paper",
+        lang: "Spanish",
+        title: "Geometría difusa KD45 de la probabilidad de transición cuántica bajo ataque intercepta-reenvía en BB84, con un estudio exploratorio sobre los ceros de Riemann",
+        doi: "10.5281/zenodo.23050369",
+        url: "https://zenodo.org/doi/10.5281/zenodo.23050369",
+        authors: "Milski, Akira",
+        description: "Estudia la lógica modal KD45 con semántica de Gödel y accesibilidad difusa definida por probabilidad de transición cuántica |⟨ψ|φ⟩|². Deriva analíticamente la violación de axiomas 4 y 5 en BB84 como 0.5(1 - 2Q)² con Q = f/4, y presenta un estudio exploratorio sobre los primeros 50 ceros no triviales de la función zeta de Riemann comparado con modelos nulos."
+      },
+      {
+        id: "ZEN-23068988",
+        date: "2026-09-30",
+        type: "Preprint",
+        lang: "Spanish",
+        title: "M1sat0: cifrado de miel y esteganografía lingüística para proteger texto frente al scraping por IA, con BB84 simulado y una medición de sus límites",
+        doi: "10.5281/zenodo.23068988",
+        url: "https://zenodo.org/records/23068988",
+        authors: "Milski, Akira",
+        description: "Propone un esquema combinado de cifrado de miel (honey encryption) y esteganografía lingüística para mitigar el raspado automatizado de textos literarios y académicos por modelos de IA, incluyendo simulación de canal BB84 y medición empírica de sus límites."
+      }
+    ];
+
+    /* =========================================================================
+       2. BOOT HANDSHAKE SEQUENCE
+       ========================================================================= */
+    const BOOT_LINES = [
+      "ATZ",
+      "OK",
+      "ATDT 24519696",
+      "DIALING BUENOS AIRES SCIENTIFIC NODE [4:901/245]...",
+      "CARRIER DETECTED",
+      "CONNECT 14400 / V.32bis / LAPM / V.42bis",
+      "HANDSHAKE COMPLETE — ERROR CORRECTION ACTIVE",
+      "NODE IDENTIFIED: AKIRA MILSKI RESEARCH BBS (ORCID: 0009-0003-7250-9199)",
+      "LOADING ZENODO ARCHIVE INDEX [7 PERSISTENT DOIS]...",
+      "INITIALIZING NASA/MS-DOS WORLD TELEMETRY DISPLAY...",
+      "WELCOME, RESEARCHER."
+    ];
+
+    let bootTimer = null;
+    let bootIndex = 0;
+
+    function runBootSequence() {
+      const bootEl = document.getElementById("boot-log-text");
+      const screen = document.getElementById("boot-screen");
+      bootEl.textContent = "";
+      bootIndex = 0;
+      screen.classList.remove("hidden");
+
+      bootTimer = setInterval(() => {
+        if (bootIndex < BOOT_LINES.length) {
+          bootEl.textContent += BOOT_LINES[bootIndex] + "\n";
+          bootIndex++;
+        } else {
+          clearInterval(bootTimer);
+          setTimeout(skipBoot, 450);
+        }
+      }, 210);
+    }
+
+    function skipBoot() {
+      if (bootTimer) clearInterval(bootTimer);
+      document.getElementById("boot-screen").classList.add("hidden");
+    }
+
+    function replayBoot() {
+      runBootSequence();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") skipBoot();
+    });
+
+    /* =========================================================================
+       3. NAVIGATION & UI CONTROLS
+       ========================================================================= */
+    const SECTION_TITLES = {
+      "sec-01": "C:\\BBS\\RESEARCH_FILES> DIR /W — ZENODO PERSISTENT ARCHIVE",
+      "sec-02": "C:\\BBS\\MATH_LAB> EXEC HAJEK_BL_KD45.EXE — FORMAL VERIFICATION",
+      "sec-03": "C:\\BBS\\ECHOMAIL> FIDONET AREA: LOGIC.FUZZY.AR",
+      "sec-04": "C:\\BBS\\XFER> ZMODEM BATCH TRANSFER PROTOCOL",
+      "sec-05": "C:\\BBS\\GLOBAL_NODES> NASA MERCURY / MS-DOS TRACKING CONSOLE",
+      "sec-06": "C:\\BBS\\SYSOP> TYPE AKIRA_MILSKI_ORCID.NFO"
+    };
+
+    function openSection(secId) {
+      document.querySelectorAll(".section-view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".dir-card").forEach(el => el.classList.remove("active"));
+
+      const target = document.getElementById(secId);
+      const card = document.querySelector(`.dir-card[data-target="${secId}"]`);
+      if (target) target.classList.add("active");
+      if (card) card.classList.add("active");
+
+      document.getElementById("window-title").textContent = SECTION_TITLES[secId] || "C:\\BBS>";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("amber-theme");
+    }
+
+    function toggleCRT() {
+      document.body.classList.toggle("crt-enabled");
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("utc-clock").textContent = now.toISOString().replace("T", " ").substring(0, 19) + " UTC";
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* =========================================================================
+       4. SECTION 01: RESEARCH FILES & BIBTEX
+       ========================================================================= */
+    function makeBibtex(work) {
+      const key = "milski" + work.date.slice(0, 4) + "_" + work.id.split("-")[1];
+      return `@misc{${key},
+  author       = {Milski, Akira},
+  title        = {{${work.title}}},
+  year         = {${work.date.slice(0, 4)}},
+  month        = {${work.date.slice(5, 7)}},
+  publisher    = {Zenodo},
+  doi          = {${work.doi}},
+  url          = {${work.url}}
+}`;
+    }
+
+    function renderPapers() {
+      const query = document.getElementById("paper-search").value.toLowerCase();
+      const lang = document.getElementById("paper-lang").value;
+      const tbody = document.getElementById("papers-tbody");
+      tbody.innerHTML = "";
+
+      const filtered = RESEARCH_WORKS.filter(w => {
+        const matchLang = lang === "ALL" || w.lang === lang;
+        const matchText =
+          w.title.toLowerCase().includes(query) ||
+          w.doi.toLowerCase().includes(query) ||
+          w.description.toLowerCase().includes(query);
+        return matchLang && matchText;
+      });
+
+      filtered.forEach((w, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${w.date}</td>
+          <td class="amber">${w.id}<br><span class="dim" style="font-size:11px;">${w.type}</span></td>
+          <td>
+            <strong>${w.title}</strong><br>
+            <span class="dim" style="font-size:12px;">DOI: <a href="${w.url}" target="_blank" rel="noopener">${w.doi}</a></span>
+          </td>
+          <td>${w.lang}</td>
+          <td>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              <button class="dos-btn" onclick="inspectPaper('${w.id}')">READ</button>
+              <button class="dos-btn" onclick="copyDOI('${w.doi}')">COPY DOI</button>
+              <button class="dos-btn amber-btn" onclick="downloadSingleBib('${w.id}')">.BIB</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function inspectPaper(id) {
+      const w = RESEARCH_WORKS.find(item => item.id === id);
+      if (!w) return;
+      const panel = document.getElementById("paper-detail-panel");
+      panel.style.display = "block";
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <span class="amber">[${w.id} · ${w.date} · ${w.type.toUpperCase()}]</span>
+            <h3 style="margin:4px 0; color:var(--cyan);">${w.title}</h3>
+          </div>
+          <button class="dos-btn" onclick="document.getElementById('paper-detail-panel').style.display='none'">[X] CLOSE</button>
+        </div>
+        <p style="margin:8px 0; font-size:13px;">${w.description}</p>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="${w.url}" target="_blank" rel="noopener" class="dos-btn" style="padding:4px 10px;">OPEN ON ZENODO >></a>
+          <button class="dos-btn amber-btn" onclick="downloadSingleBib('${w.id}')">DOWNLOAD BIBTEX</button>
+        </div>
+        <pre class="code-block">${makeBibtex(w)}</pre>
+      `;
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function copyDOI(doi) {
+      navigator.clipboard?.writeText(doi);
+      logCLI(`COPIED TO CLIPBOARD: ${doi}`);
+    }
+
+    function triggerDownload(filename, content, mime = "text/plain;charset=utf-8") {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSingleBib(id) {
+      const w = RESEARCH_WORKS.find(item => item.id === id);
+      if (!w) return;
+      triggerDownload(`${w.id}.bib`, makeBibtex(w));
+      logCLI(`ZMODEM TX COMPLETE: ${w.id}.bib`);
+    }
+
+    function downloadAllBibtex() {
+      const all = RESEARCH_WORKS.map(makeBibtex).join("\n\n");
+      const status = document.getElementById("zmodem-status");
+      status.style.display = "block";
+      status.innerHTML = `<span class="amber">ZMODEM TRANSFER:</span> PACKING 7 RECORDS... [████████████████████] 100% — AKIRA_MILSKI_ALL_WORKS_2026.BIB`;
+      triggerDownload("AKIRA_MILSKI_ALL_WORKS_2026.bib", all);
+    }
+
+    function downloadNodeJSON() {
+      const payload = {
+        node: "24519696",
+        sysop: "Akira Milski",
+        orcid: "https://orcid.org/0009-0003-7250-9199",
+        location: "Buenos Aires, Argentina",
+        works: RESEARCH_WORKS
+      };
+      const status = document.getElementById("zmodem-status");
+      status.style.display = "block";
+      status.innerHTML = `<span class="amber">ZMODEM TRANSFER:</span> EXPORTING NODE METADATA... [████████████████████] 100% — NODE_24519696_METADATA.JSON`;
+      triggerDownload("NODE_24519696_METADATA.json", JSON.stringify(payload, null, 2), "application/json");
+    }
+
+    /* =========================================================================
+       5. SECTION 02: MATHEMATICAL LAB
+       ========================================================================= */
+    function computeBL() {
+      const logic = document.getElementById("bl-logic").value;
+      const x = Math.min(1, Math.max(0, parseFloat(document.getElementById("bl-x").value) || 0));
+      const y = Math.min(1, Math.max(0, parseFloat(document.getElementById("bl-y").value) || 0));
+
+      let tnorm = 0, res = 1, negX = 0;
+      if (logic === "lukasiewicz") {
+        tnorm = Math.max(0, x + y - 1);
+        res = Math.min(1, 1 - x + y);
+        negX = 1 - x;
+      } else if (logic === "godel") {
+        tnorm = Math.min(x, y);
+        res = x <= y ? 1 : y;
+        negX = x === 0 ? 1 : 0;
+      } else {
+        tnorm = x * y;
+        res = x <= y ? 1 : y / x;
+        negX = x === 0 ? 1 : 0;
+      }
+
+      // Divisibility check: x * (x -> y) == min(x, y)
+      let divLeft = 0;
+      if (logic === "lukasiewicz") divLeft = Math.max(0, x + res - 1);
+      else if (logic === "godel") divLeft = Math.min(x, res);
+      else divLeft = x * res;
+
+      const minXY = Math.min(x, y);
+      const validDiv = Math.abs(divLeft - minXY) < 1e-9;
+
+      document.getElementById("bl-output").innerHTML = `
+        <div><span class="dim">t-norm (x ⊙ y):</span> <strong class="amber">${tnorm.toFixed(4)}</strong></div>
+        <div><span class="dim">Residuum (x → y):</span> <strong class="cyan">${res.toFixed(4)}</strong></div>
+        <div><span class="dim">Negation (¬x = x → 0):</span> <strong>${negX.toFixed(4)}</strong></div>
+        <div><span class="dim">BL Divisibility x ⊙ (x → y) = min(x,y):</span> <span class="glow">${divLeft.toFixed(4)} = ${minXY.toFixed(4)} [${validDiv ? "VERIFIED" : "FAIL"}]</span></div>
+      `;
+    }
+
+    function computeBB84() {
+      const f = parseFloat(document.getElementById("bb84-f").value) || 0;
+      document.getElementById("bb84-f-label").textContent = f.toFixed(2);
+
+      // Analytical formulas from DOI 10.5281/zenodo.23050369
+      const Q = f / 4;
+      const violation45 = 0.5 * Math.pow(1 - 2 * Q, 2);
+      const c = 1 - f / 2;
+      const deformation = Math.sqrt(6) * (1 - c * c);
+
+      document.getElementById("bb84-output").innerHTML = `
+        <div><span class="dim">Quantum Bit Error Rate (Q = f/4):</span> <strong class="amber">${(Q * 100).toFixed(2)}%</strong> (${Q.toFixed(4)})</div>
+        <div><span class="dim">KD45(G) Axioms 4 & 5 Violation 0.5(1 - 2Q)²:</span> <strong class="cyan">${violation45.toFixed(4)}</strong></div>
+        <div><span class="dim">Relation Deformation √6(1 - c²):</span> <strong>${deformation.toFixed(4)}</strong> (max 1.8371 at f=1)</div>
+      `;
+    }
+
+    const CODE_SNIPPETS = {
+      lean: `-- Lean 4 Formalization Excerpt (DOI: 10.5281/ZENODO.24514046)
+-- Realized-Jump Law (LS) over standard MV-algebra [0,1]
+def mvMul (a b : ℝ) : ℝ := max 0 (a + b - 1)
+def mvAdd (a b : ℝ) : ℝ := min 1 (a + b)
+def mvNeg (a : ℝ) : ℝ := 1 - a
+def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
+
+-- In every finite possibilistic frame (W, π), the maximum witness w*
+-- realizing ∃(x ⊕ y) guarantees:
+-- ∃(x ⊕ y) ≤ ∃((x ⊕ y) ⊙ (g → ((x ⊕ y) ⊙ ¬x)))
+-- where g = ∃(x ⊕ y) ⊙ ¬∃x.`,
+      z3: `; Z3 SMT Verification Script (DOI: 10.5281/ZENODO.24514046)
+; Separating pseudomonadic MV-algebras with infinitesimals from standard [0,1] frames
+(set-logic QF_LRA)
+(declare-const eps Real)
+(assert (> eps 0.0))
+(assert (< eps 0.001))
+; Infinitesimal element satisfies Lipschitz & superadditivity bounds
+; while violating the Realized-Jump Equation LS.
+(check-sat)`
+    };
+
+    function showCodeTab(tab) {
+      document.getElementById("btn-code-lean").classList.toggle("active", tab === "lean");
+      document.getElementById("btn-code-z3").classList.toggle("active", tab === "z3");
+      document.getElementById("lab-code-display").textContent = CODE_SNIPPETS[tab];
+    }
+
+    /* =========================================================================
+       6. SECTION 03: FIDONET ECHOMAIL
+       ========================================================================= */
+    const DEFAULT_ECHOMAILS = [
+      {
+        id: "MSG #004",
+        date: "2026-11-25 14:20 UTC",
+        from: "Akira Milski (4:901/245)",
+        to: "All Researchers",
+        subj: "IJAR Submission: Possibilistic Łukasiewicz Logic over [0,1]",
+        body: "El manuscrito 'An explicit axiomatization of possibilistic Łukasiewicz logic over the standard MV-algebra' (DOI: 10.5281/ZENODO.24514046) fue enviado al International Journal of Approximate Reasoning (Elsevier) y se encuentra actualmente en evaluación por pares."
+      },
+      {
+        id: "MSG #003",
+        date: "2026-11-16 19:05 UTC",
+        from: "Akira Milski (4:901/245)",
+        to: "Image Forensics / Stat-Math",
+        subj: "Nuevo Preprint: Van Meegeren Fractal (DOI: 10.5281/ZENODO.24287859)",
+        body: "Publicado el estudio sobre autenticación estadística de pintura mediante dimensión fractal por conteo de cajas y firma de pincelada evaluado sobre Vermeer, Frans Hals y De Emmaüsgangers, incluyendo pruebas adversariales."
+      },
+      {
+        id: "MSG #002",
+        date: "2026-11-13 11:42 UTC",
+        from: "Akira Milski (4:901/245)",
+        to: "Quantum & Fuzzy Logic Echo",
+        subj: "BL-álgebras epistémicas entrenables y detección en BB84",
+        body: "Disponible en Zenodo (10.5281/ZENODO.24183382): generalización diferenciable de torchmodal sobre Łukasiewicz, Gödel y Producto. Se detecta asimetría física entre decoherencia real y manipulación de matriz bajo ataque intercepta-reenvía."
+      }
+    ];
+
+    function getEchoMails() {
+      const saved = JSON.parse(localStorage.getItem("akira_bbs_echomail") || "[]");
+      return [...saved, ...DEFAULT_ECHOMAILS];
+    }
+
+    function renderEchoMails() {
+      const list = document.getElementById("echomail-list");
+      const msgs = getEchoMails();
+      list.innerHTML = msgs.map(m => `
+        <div class="detail-box" style="margin-top:0;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; border-bottom:1px dashed var(--phosphor-dim); padding-bottom:4px; margin-bottom:6px; font-size:12px;">
+            <span><strong class="amber">${m.id}</strong> · FROM: <span class="cyan">${m.from}</span> → TO: ${m.to}</span>
+            <span class="dim">${m.date}</span>
+          </div>
+          <div style="margin-bottom:4px;"><strong>SUBJ: ${m.subj}</strong></div>
+          <p style="font-size:13px;">${m.body}</p>
+        </div>
+      `).join("");
+    }
+
+    function toggleEchoForm() {
+      const f = document.getElementById("echo-form");
+      f.style.display = f.style.display === "none" ? "block" : "none";
+    }
+
+    function postEchoMail() {
+      const from = document.getElementById("echo-from").value.trim() || "Visiting Researcher";
+      const subj = document.getElementById("echo-subj").value.trim();
+      const body = document.getElementById("echo-body").value.trim();
+      if (!subj || !body) return;
+
+      const saved = JSON.parse(localStorage.getItem("akira_bbs_echomail") || "[]");
+      saved.unshift({
+        id: "LOCAL #" + (saved.length + 1),
+        date: new Date().toISOString().replace("T", " ").substring(0, 16) + " UTC",
+        from,
+        to: "Sysop / Echo",
+        subj,
+        body
+      });
+      localStorage.setItem("akira_bbs_echomail", JSON.stringify(saved));
+      document.getElementById("echo-subj").value = "";
+      document.getElementById("echo-body").value = "";
+      toggleEchoForm();
+      renderEchoMails();
+      logCLI("ECHOMAIL PACKET STORED IN LOCAL NODE QUEUE.");
+    }
+
+    /* =========================================================================
+       7. SECTION 05: NASA / MS-DOS WORLD TRACKING MAP (ZERO FAKE DATA)
+       ========================================================================= */
+    const HOST_STATION = {
+      callsign: "NODE-24519696 [HOST]",
+      city: "Buenos Aires",
+      country: "Argentina",
+      lat: -34.6037,
+      lon: -58.3816,
+      source: "FIXED ORIGIN",
+      status: "ONLINE · PRIMARY ARCHIVE"
+    };
+
+    let trackedNodes = [HOST_STATION];
+
+    function latLonToSVG(lat, lon) {
+      const x = ((lon + 180) / 360) * 800;
+      const y = ((90 - lat) / 180) * 400;
+      return { x, y };
+    }
+
+    function renderNasaMap() {
+      const layer = document.getElementById("map-dynamic-layer");
+      const tbody = document.getElementById("nodes-tbody");
+      layer.innerHTML = "";
+      tbody.innerHTML = "";
+
+      const hostPt = latLonToSVG(HOST_STATION.lat, HOST_STATION.lon);
+
+      trackedNodes.forEach((node, index) => {
+        const pt = latLonToSVG(node.lat, node.lon);
+        const isHost = index === 0;
+        const color = isHost ? "#ffb000" : "#38f2ff";
+
+        // Draw arc trajectory from visitor to Buenos Aires host
+        if (!isHost && (Math.abs(pt.x - hostPt.x) > 2 || Math.abs(pt.y - hostPt.y) > 2)) {
+          const midX = (pt.x + hostPt.x) / 2;
+          const midY = Math.min(pt.y, hostPt.y) - 45;
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", `M ${pt.x} ${pt.y} Q ${midX} ${midY}, ${hostPt.x} ${hostPt.y}`);
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", "#38f2ff");
+          path.setAttribute("stroke-width", "1.4");
+          path.setAttribute("stroke-dasharray", "4 3");
+          layer.appendChild(path);
+        }
+
+        // Radar pulse ring
+        const pulse = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        pulse.setAttribute("cx", pt.x);
+        pulse.setAttribute("cy", pt.y);
+        pulse.setAttribute("r", "6");
+        pulse.setAttribute("fill", "none");
+        pulse.setAttribute("stroke", color);
+        pulse.setAttribute("stroke-width", "1.2");
+        pulse.setAttribute("class", "radar-pulse");
+        layer.appendChild(pulse);
+
+        // Station crosshair marker
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", pt.x);
+        dot.setAttribute("cy", pt.y);
+        dot.setAttribute("r", isHost ? "4.5" : "3.8");
+        dot.setAttribute("fill", color);
+        layer.appendChild(dot);
+
+        // Label
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("x", Math.min(710, pt.x + 7));
+        label.setAttribute("y", Math.max(14, pt.y - 6));
+        label.setAttribute("fill", color);
+        label.setAttribute("font-family", "monospace");
+        label.setAttribute("font-size", "10");
+        label.textContent = `${node.city.toUpperCase()} (${node.country.toUpperCase()})`;
+        layer.appendChild(label);
+
+        // Table row
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="${isHost ? 'amber' : 'cyan'}"><strong>${node.callsign}</strong></td>
+          <td>${node.city}, ${node.country}</td>
+          <td>${node.lat.toFixed(2)}°, ${node.lon.toFixed(2)}°</td>
+          <td>${node.source}</td>
+          <td>${node.status}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function detectVisitorGeo(manual = false) {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      const lang = navigator.language || "es-AR";
+      const screenRes = `${window.screen.width}x${window.screen.height}`;
+      const box = document.getElementById("visitor-telemetry-box");
+      const headerLoc = document.getElementById("header-caller-loc");
+
+      box.innerHTML = `
+        <div><span class="dim">TIMEZONE:</span> ${tz}</div>
+        <div><span class="dim">LOCALE / RES:</span> ${lang} · ${screenRes}</div>
+        <div><span class="dim">GEO PROBE:</span> QUERYING REAL ENDPOINT...</div>
+      `;
+
+      try {
+        const res = await fetch("https://ipapi.co/json/", { cache: "no-store" });
+        if (!res.ok) throw new Error("Geo endpoint blocked");
+        const data = await res.json();
+        if (data && typeof data.latitude === "number" && typeof data.longitude === "number") {
+          const visitorNode = {
+            callsign: "CALLER-ACTIVE [LIVE]",
+            city: data.city || "Detected Station",
+            country: data.country_name || data.country || "Unknown",
+            lat: data.latitude,
+            lon: data.longitude,
+            source: "REAL IP TELEMETRY",
+            status: `ACTIVE SESSION · ${tz}`
+          };
+          trackedNodes = [HOST_STATION, visitorNode];
+          headerLoc.textContent = `${visitorNode.city.toUpperCase()}, ${visitorNode.country.toUpperCase()}`;
+          box.innerHTML = `
+            <div><span class="dim">ORIGIN:</span> <strong class="cyan">${visitorNode.city}, ${visitorNode.country}</strong></div>
+            <div><span class="dim">COORDS:</span> ${visitorNode.lat.toFixed(2)}°, ${visitorNode.lon.toFixed(2)}°</div>
+            <div><span class="dim">TIMEZONE:</span> ${tz} (${lang})</div>
+          `;
+          renderNasaMap();
+          if (manual) logCLI(`TELEMETRY LOCKED: ${visitorNode.city}, ${visitorNode.country}`);
+          return;
+        }
+        throw new Error("Incomplete geo payload");
+      } catch (err) {
+        // Fallback: no fake coordinates invented, only honest browser telemetry
+        headerLoc.textContent = `LOCAL SESSION (${tz})`;
+        box.innerHTML = `
+          <div><span class="dim">TIMEZONE:</span> ${tz}</div>
+          <div><span class="dim">LOCALE / RES:</span> ${lang} · ${screenRes}</div>
+          <div class="amber">IP GEO BLOCKED BY CLIENT/PRIVACY SHIELD — NO FAKE COORDS GENERATED.</div>
+        `;
+        trackedNodes = [HOST_STATION];
+        renderNasaMap();
+      }
+    }
+
+    async function loadExternalAnalytics() {
+      const url = document.getElementById("analytics-url").value.trim();
+      const statusEl = document.getElementById("nasa-link-status");
+      if (!url) return;
+
+      statusEl.textContent = "LINK: FETCHING EXTERNAL ANALYTICS JSON...";
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        if (Array.isArray(json.nodes)) {
+          const external = json.nodes.filter(n => typeof n.lat === "number" && typeof n.lon === "number");
+          trackedNodes = [HOST_STATION, ...external];
+          renderNasaMap();
+          statusEl.textContent = `LINK: SYNCED ${external.length} REAL ANALYTICS NODES`;
+          logCLI(`SYNCED ${external.length} EXTERNAL ANALYTICS NODES FROM ${url}`);
+        } else {
+          throw new Error("Expected { nodes: [...] } schema");
+        }
+      } catch (e) {
+        statusEl.textContent = "LINK: NO EXTERNAL JSON FOUND (SHOWING LIVE SESSION ONLY)";
+        logCLI(`ANALYTICS FEED NOTICE: ${e.message}`);
+      }
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE DOS CLI
+       ========================================================================= */
+    function logCLI(msg) {
+      const out = document.getElementById("cli-output");
+      out.textContent += "\n> " + msg;
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function handleCLI(e) {
+      if (e.key !== "Enter") return;
+      const input = document.getElementById("cli-input");
+      const raw = input.value.trim();
+      input.value = "";
+      if (!raw) return;
+
+      const cmd = raw.toUpperCase();
+      logCLI(raw);
+
+      if (cmd === "HELP") {
+        logCLI("COMMANDS: DIR | OPEN 01..06 | LAB | MAP | ZENODO | ORCID | BIB | THEME | CRT | CLEAR");
+      } else if (cmd === "DIR") {
+        logCLI("01: RESEARCH_FILES | 02: MATH_LAB | 03: ECHOMAIL | 04: FILE_TRANSFER | 05: GLOBAL_NODES | 06: SYSOP");
+      } else if (cmd.startsWith("OPEN ")) {
+        const num = cmd.replace("OPEN ", "").padStart(2, "0");
+        if (["01", "02", "03", "04", "05", "06"].includes(num)) {
+          openSection("sec-" + num);
+          logCLI(`SWITCHED DIRECTORY TO 0${parseInt(num, 10)}`);
+        } else {
+          logCLI("INVALID DIRECTORY. USE 01 THROUGH 06.");
+        }
+      } else if (cmd === "LAB") {
+        openSection("sec-02");
+      } else if (cmd === "MAP" || cmd === "NASA") {
+        openSection("sec-05");
+      } else if (cmd === "ZENODO") {
+        openSection("sec-01");
+      } else if (cmd === "ORCID") {
+        openSection("sec-06");
+        logCLI("ORCID: https://orcid.org/0009-0003-7250-9199");
+      } else if (cmd === "BIB") {
+        downloadAllBibtex();
+      } else if (cmd === "THEME") {
+        toggleTheme();
+      } else if (cmd === "CRT") {
+        toggleCRT();
+      } else if (cmd === "CLEAR" || cmd === "CLS") {
+        document.getElementById("cli-output").textContent = "SCREEN CLEARED.";
+      } else {
+        logCLI(`BAD COMMAND OR FILE NAME: '${raw}'. TYPE 'HELP'.`);
+      }
+    }
+
+    /* =========================================================================
+       9. INITIALIZATION
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPapers();
+      computeBL();
+      computeBB84();
+      showCodeTab("lean");
+      renderEchoMails();
+      renderNasaMap();
+      detectVisitorGeo(false);
+      runBootSequence();
+    });
+  </script>
+</body>
+</html>
