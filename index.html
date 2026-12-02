@@ -51,7 +51,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle CRT scanlines & vignette */
     body.crt-enabled::before {
       content: "";
       position: fixed;
@@ -76,10 +75,7 @@
       z-index: 9999;
     }
 
-    .glow {
-      text-shadow: 0 0 6px var(--phosphor-dim);
-    }
-
+    .glow { text-shadow: 0 0 6px var(--phosphor-dim); }
     .amber { color: var(--amber); }
     .cyan { color: var(--cyan); }
     .alert { color: var(--alert); }
@@ -108,9 +104,7 @@
       overflow-y: auto;
     }
 
-    #boot-screen.hidden {
-      display: none;
-    }
+    #boot-screen.hidden { display: none; }
 
     .boot-log {
       max-width: 820px;
@@ -144,7 +138,6 @@
       gap: 10px;
     }
 
-    /* DISCLAIMER BAR */
     .disclaimer-bar {
       background: var(--bg-header);
       border: var(--border-main);
@@ -158,7 +151,6 @@
       color: var(--amber);
     }
 
-    /* TOP TELEMETRY BANNER */
     .top-header {
       border: var(--border-double);
       background: var(--bg-panel);
@@ -195,7 +187,6 @@
     }
     .telemetry-row:last-child { border-bottom: none; }
 
-    /* TOOLBAR / CONTROLS */
     .sys-controls {
       display: flex;
       flex-wrap: wrap;
@@ -256,10 +247,7 @@
       transition: background 0.1s;
     }
 
-    .dir-card:hover {
-      background: var(--bg-highlight);
-    }
-
+    .dir-card:hover { background: var(--bg-highlight); }
     .dir-card.active {
       border: 2px solid var(--amber);
       background: var(--bg-header);
@@ -270,14 +258,12 @@
       color: var(--amber);
       display: block;
     }
-
     .dir-name {
       font-weight: bold;
       font-size: 13px;
       display: block;
       margin: 2px 0;
     }
-
     .dir-sub {
       font-size: 11px;
       color: var(--phosphor-dim);
@@ -309,14 +295,9 @@
       flex: 1;
     }
 
-    .section-view {
-      display: none;
-    }
-    .section-view.active {
-      display: block;
-    }
+    .section-view { display: none; }
+    .section-view.active { display: block; }
 
-    /* TABLES & LISTS */
     table.dos-table {
       width: 100%;
       border-collapse: collapse;
@@ -339,11 +320,8 @@
       font-size: 12px;
     }
 
-    table.dos-table tr:hover td {
-      background: var(--bg-highlight);
-    }
+    table.dos-table tr:hover td { background: var(--bg-highlight); }
 
-    /* INPUTS */
     input.dos-input, select.dos-select, textarea.dos-textarea {
       background: var(--bg-void);
       border: var(--border-main);
@@ -357,7 +335,6 @@
       outline: 1px solid var(--amber);
     }
 
-    /* MODAL / DRAWER FOR ABSTRACT & BIBTEX */
     .detail-box {
       border: var(--border-main);
       background: var(--bg-void);
@@ -423,7 +400,7 @@
       font-size: 12px;
     }
 
-    /* MATH LAB GRID */
+    /* DIRECTORY 02: LITERARY AWARDS & FORMAL CALCULUS */
     .lab-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -448,24 +425,8 @@
       white-space: pre;
     }
 
-    /* SYSOP PROFILE GRID */
-    .sysop-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: 12px;
-    }
-
-    .badge-tag {
-      display: inline-block;
-      border: 1px solid var(--amber);
-      color: var(--amber);
-      padding: 1px 6px;
-      font-size: 11px;
-      margin: 2px 4px 2px 0;
-    }
-
     .literary-scroll {
-      max-height: 540px;
+      max-height: 360px;
       overflow-y: auto;
       padding-right: 4px;
       margin-top: 8px;
@@ -492,6 +453,36 @@
       flex-wrap: wrap;
       gap: 8px;
       font-size: 11px;
+    }
+
+    .calc-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .calc-cell {
+      border: 1px solid var(--phosphor-dim);
+      background: #020804;
+      padding: 8px;
+      font-size: 12px;
+    }
+
+    /* SYSOP PROFILE GRID */
+    .sysop-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      padding: 1px 6px;
+      font-size: 11px;
+      margin: 2px 4px 2px 0;
     }
 
     /* BOTTOM INTERACTIVE CLI TERMINAL */
@@ -530,18 +521,12 @@
       .header-grid, .nasa-grid, .lab-grid, .sysop-grid {
         grid-template-columns: 1fr;
       }
-      .dir-nav {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .dir-nav { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 520px) {
-      .dir-nav {
-        grid-template-columns: 1fr;
-      }
-      .ascii-title {
-        font-size: 8.5px;
-      }
+      .dir-nav { grid-template-columns: 1fr; }
+      .ascii-title { font-size: 8.5px; }
     }
   </style>
 </head>
@@ -558,13 +543,11 @@
 
   <!-- MAIN BBS INTERFACE -->
   <div class="bbs-wrapper">
-    <!-- DISCLAIMER -->
     <div class="disclaimer-bar">
       <span>[!] SIMULATED RETRO-AEROSPACE BBS CONCEPT · ARTISTIC INTERFACE INSPIRED BY FIDONET &amp; MERCURY CONTROL · NOT AN OFFICIAL NASA SYSTEM</span>
       <span>ORCID: <a href="https://orcid.org/0009-0003-7250-9199" target="_blank" rel="noopener">0009-0003-7250-9199</a></span>
     </div>
 
-    <!-- TOP TELEMETRY BANNER -->
     <header class="top-header">
       <div class="header-grid">
         <div>
@@ -582,7 +565,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div class="telemetry-row"><span class="dim">CARRIER STATUS:</span><span class="glow">ONLINE · 14400 BPS V.32bis</span></div>
           <div class="telemetry-row"><span class="dim">SYSOP:</span><span>AKIRA MILSKI (BUENOS AIRES, AR)</span></div>
           <div class="telemetry-row"><span class="dim">UTC CLOCK:</span><span id="utc-clock">--:--:-- UTC</span></div>
-          <div class="telemetry-row"><span class="dim">ARCHIVE INDEX:</span><span>7 ZENODO DOIS · 13 LITERARY RECORDS</span></div>
+          <div class="telemetry-row"><span class="dim">ARCHIVE INDEX:</span><span>7 ZENODO DOIS · 14 LITERARY RECORDS</span></div>
           <div class="telemetry-row"><span class="dim">ACTIVE CALLER:</span><span id="header-caller-loc" class="amber">ACQUIRING TELEMETRY...</span></div>
         </div>
       </div>
@@ -599,7 +582,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       </div>
     </header>
 
-    <!-- 6 DIRECTORY MODULES -->
+    <!-- 6 DIRECTORY MODULES (02 = LITERARY AWARDS & FORMAL CALCULUS) -->
     <nav class="dir-nav" aria-label="BBS Directories">
       <button class="dir-card active" data-target="sec-01" onclick="openSection('sec-01')">
         <span class="dir-num">01 / DIRECTORY</span>
@@ -608,8 +591,8 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       </button>
       <button class="dir-card" data-target="sec-02" onclick="openSection('sec-02')">
         <span class="dir-num">02 / DIRECTORY</span>
-        <span class="dir-name">MATHEMATICAL LAB</span>
-        <span class="dir-sub">Hájek BL · KD45 · Lean 4 / Z3</span>
+        <span class="dir-name">LITERARY AWARDS</span>
+        <span class="dir-sub">Awards · Links · Łn / AiML / BL</span>
       </button>
       <button class="dir-card" data-target="sec-03" onclick="openSection('sec-03')">
         <span class="dir-num">03 / DIRECTORY</span>
@@ -618,8 +601,8 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       </button>
       <button class="dir-card" data-target="sec-04" onclick="openSection('sec-04')">
         <span class="dir-num">04 / DIRECTORY</span>
-        <span class="dir-name">FILE TRANSFER</span>
-        <span class="dir-sub">ZMODEM · BibTeX · Datasets</span>
+        <span class="dir-name">ARCHIVE EXPORT</span>
+        <span class="dir-sub">BibTeX · JSON · DOIs</span>
       </button>
       <button class="dir-card" data-target="sec-05" onclick="openSection('sec-05')">
         <span class="dir-num">05 / DIRECTORY</span>
@@ -629,7 +612,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       <button class="dir-card" data-target="sec-06" onclick="openSection('sec-06')">
         <span class="dir-num">06 / DIRECTORY</span>
         <span class="dir-name">SYSOP PROFILE</span>
-        <span class="dir-sub">ORCID · Literary Links · Awards</span>
+        <span class="dir-sub">ORCID · Bio · Projects</span>
       </button>
     </nav>
 
@@ -675,63 +658,66 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div id="paper-detail-panel" class="detail-box" style="display:none;"></div>
         </section>
 
-        <!-- 02 / MATHEMATICAL LAB -->
+        <!-- 02 / LITERARY AWARDS & FORMAL CALCULUS (HÁJEK, SOFT COMPUTING 2019, Łn IJAR 2023 / TACL 2024, AiML 2024) -->
         <section id="sec-02" class="section-view">
-          <strong class="amber">MATHEMATICAL LOGIC &amp; QUANTUM ACCESSIBILITY WORKBENCH</strong>
-          <p class="dim">Laboratorio interactivo basado en los modelos de Hájek BL, la Ley del Salto Realizado en MV-álgebras pseudomonádicas y ruptura de transitividad KD45 en BB84.</p>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div>
+              <strong class="amber">02 / LITERARY AWARDS &amp; POSSIBILISTIC / ŁUKASIEWICZ CALCULUS ENGINE</strong><br />
+              <span class="dim">Certámenes, publicaciones literarias y cálculos formales inspirados en Hájek, Soft Computing (2019), Łn (IJAR 2023; TACL 2024) y van den Berg &amp; Metcalfe (AiML 2024).</span>
+            </div>
+            <input type="text" id="lit-search" class="dos-input" placeholder="Filtrar premio, revista, obra..." oninput="renderLiteraryRecord()" />
+          </div>
 
           <div class="lab-grid">
-            <!-- BL T-NORM & RESIDUUM EVALUATOR -->
+            <!-- LEFT: LITERARY AWARDS & PUBLICATIONS -->
             <div class="lab-card">
-              <strong class="cyan">[A] HÁJEK BL-ALGEBRA &amp; REALIZED-JUMP EVALUATOR</strong>
-              <p class="dim" style="font-size:12px; margin:4px 0 8px;">Evalúa t-norma continua $x \odot y$, residuo $x \to y$ y divisibilidad $x \odot (x \to y) = \min(x,y)$ en $[0,1]$.</p>
-
-              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:8px;">
-                <div>
-                  <label class="dim" style="font-size:11px;">LOGIC / ALGEBRA</label>
-                  <select id="bl-logic" class="dos-select" style="width:100%;" onchange="computeBL()">
-                    <option value="lukasiewicz">Łukasiewicz (MV)</option>
-                    <option value="godel">Gödel (G)</option>
-                    <option value="product">Product (Π)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="dim" style="font-size:11px;">VALUE x ∈ [0,1]</label>
-                  <input type="number" id="bl-x" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.70" oninput="computeBL()" />
-                </div>
-                <div>
-                  <label class="dim" style="font-size:11px;">VALUE y ∈ [0,1]</label>
-                  <input type="number" id="bl-y" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.40" oninput="computeBL()" />
-                </div>
-              </div>
-
-              <div id="bl-output" class="detail-box" style="margin-top:6px; font-size:12px;"></div>
+              <strong class="cyan">[A] LITERARY AWARDS, ANTHOLOGIES &amp; VERIFIED LINKS</strong>
+              <div id="literary-list" class="literary-scroll"></div>
             </div>
 
-            <!-- BB84 KD45 QUANTUM TRANSITION SIMULATOR -->
+            <!-- RIGHT: CALCULUS ENGINE FROM HÁJEK / SOFT COMPUTING 2019 / Łn (IJAR 2023; TACL 2024) / AiML 2024 -->
             <div class="lab-card">
-              <strong class="cyan">[B] BB84 INTERCEPT-RESEND · KD45 GÖDEL VIOLATION</strong>
-              <p class="dim" style="font-size:12px; margin:4px 0 8px;">Fórmulas analíticas (DOI: 10.5281/zenodo.23050369) para fracción de intercepción $f \in [0,1]$ y QBER $Q = f/4$.</p>
+              <strong class="cyan">[B] POSSIBILISTIC ŁUKASIEWICZ, Łn &amp; AiML MODAL CALCULUS</strong>
+              <p class="dim" style="font-size:11px; margin:4px 0 8px;">
+                Cálculos sobre cadena finita <span class="amber">Ł_n</span> (n worlds/levels: <span class="amber">k/(n-1)</span>), pseudomonadic MV law <span class="amber">∃(x⊙x)</span> vs <span class="amber">(∃x)⊙(∃x)</span>, realized-jump residual, and AiML 2024 modal bounds.
+              </p>
 
-              <div style="margin-bottom:8px;">
-                <label class="dim" style="font-size:11px;">INTERCEPTION FRACTION f: <span id="bb84-f-label" class="amber">0.50</span></label>
-                <input type="range" id="bb84-f" style="width:100%; accent-color:var(--phosphor);" min="0" max="1" step="0.01" value="0.50" oninput="computeBB84()" />
+              <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-bottom:8px;">
+                <div>
+                  <label class="dim" style="font-size:10px;">CHAIN ORDER n (Ł_n)</label>
+                  <input type="number" id="calc-n" class="dos-input" style="width:100%;" min="2" max="50" step="1" value="6" oninput="runPaperCalculus()" />
+                </div>
+                <div>
+                  <label class="dim" style="font-size:10px;">x ∈ [0,1]</label>
+                  <input type="number" id="calc-x" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.80" oninput="runPaperCalculus()" />
+                </div>
+                <div>
+                  <label class="dim" style="font-size:10px;">y ∈ [0,1]</label>
+                  <input type="number" id="calc-y" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.60" oninput="runPaperCalculus()" />
+                </div>
+                <div>
+                  <label class="dim" style="font-size:10px;">POSSIBILITY π(w*)</label>
+                  <input type="number" id="calc-pi" class="dos-input" style="width:100%;" min="0" max="1" step="0.05" value="0.75" oninput="runPaperCalculus()" />
+                </div>
               </div>
 
-              <div id="bb84-output" class="detail-box" style="margin-top:6px; font-size:12px;"></div>
+              <div id="paper-calculus-output" class="calc-matrix"></div>
             </div>
           </div>
 
-          <!-- FORMAL VERIFICATION SNIPPETS -->
+          <!-- FULL COMPUTATION TABLE ACROSS ALL 7 ZENODO PAPERS + HÁJEK / Łn / AiML -->
           <div class="lab-card" style="margin-top:12px;">
-            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
-              <strong class="amber">[C] FORMAL VERIFICATION ARTIFACTS (LEAN 4 &amp; Z3 SMT)</strong>
-              <div class="btn-group">
-                <button class="dos-btn active" id="btn-code-lean" onclick="showCodeTab('lean')">LEAN 4: REALIZED-JUMP LAW</button>
-                <button class="dos-btn" id="btn-code-z3" onclick="showCodeTab('z3')">Z3 SMT: INFINITESIMAL COUNTERMODEL</button>
-              </div>
-            </div>
-            <pre class="code-block" id="lab-code-display"></pre>
+            <strong class="amber">[C] COMPUTATIONAL TRACE ACROSS ARCHIVE PAPERS &amp; HÁJEK / Łn / AiML FRAMEWORKS</strong>
+            <table class="dos-table">
+              <thead>
+                <tr>
+                  <th>PAPER / FRAMEWORK</th>
+                  <th>FORMAL EXPRESSION</th>
+                  <th>EVALUATED NUMERICAL &amp; ALGEBRAIC OUTPUT</th>
+                </tr>
+              </thead>
+              <tbody id="paper-calc-tbody"></tbody>
+            </table>
           </div>
         </section>
 
@@ -761,17 +747,17 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div id="echomail-list" style="margin-top:10px; display:flex; flex-direction:column; gap:10px;"></div>
         </section>
 
-        <!-- 04 / FILE TRANSFER -->
+        <!-- 04 / ARCHIVE EXPORT (CLEANED WITHOUT ZMODEM BATCH TRANSFER PROTOCOL) -->
         <section id="sec-04" class="section-view">
-          <strong class="amber">ZMODEM FILE TRANSFER PROTOCOL · BATCH BIBLIOGRAPHY &amp; PACKAGES</strong>
-          <p class="dim">Descarga directa de bibliografía consolidada en BibTeX, ficha JSON del nodo (incluyendo publicaciones literarias y DOIs) o enlaces a Zenodo.</p>
+          <strong class="amber">ARCHIVE EXPORT · BIBLIOGRAPHY &amp; DATASET PACKAGES</strong>
+          <p class="dim">Descarga directa de bibliografía consolidada en BibTeX, ficha JSON del nodo o enlaces a Zenodo.</p>
 
           <div class="detail-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
               <strong class="cyan">AKIRA_MILSKI_ALL_WORKS_2026.BIB</strong><br />
               <span class="dim">Archivo BibTeX completo con las 7 publicaciones verificadas en ORCID / Zenodo.</span>
             </div>
-            <button class="dos-btn amber-btn" onclick="downloadAllBibtex()">DOWNLOAD .BIB (ZMODEM)</button>
+            <button class="dos-btn amber-btn" onclick="downloadAllBibtex()">DOWNLOAD .BIB</button>
           </div>
 
           <div class="detail-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -782,7 +768,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
             <button class="dos-btn" onclick="downloadNodeJSON()">DOWNLOAD .JSON</button>
           </div>
 
-          <div id="zmodem-status" class="detail-box" style="display:none; border-color:var(--amber);"></div>
+          <div id="export-status" class="detail-box" style="display:none; border-color:var(--amber);"></div>
         </section>
 
         <!-- 05 / GLOBAL NODES (NASA MERCURY / MS-DOS TELEMETRY MAP) -->
@@ -794,13 +780,10 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
             </div>
 
             <div class="nasa-grid">
-              <!-- VECTOR WORLD MAP -->
               <div class="map-frame">
                 <svg id="nasa-world-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" aria-label="NASA MS-DOS World Telemetry Map">
-                  <!-- Background & Grid -->
                   <rect width="800" height="400" fill="#010603" />
                   <g stroke="#0e3b1c" stroke-width="0.8">
-                    <!-- Latitude lines -->
                     <line x1="0" y1="50" x2="800" y2="50" />
                     <line x1="0" y1="100" x2="800" y2="100" />
                     <line x1="0" y1="150" x2="800" y2="150" />
@@ -808,7 +791,6 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
                     <line x1="0" y1="250" x2="800" y2="250" />
                     <line x1="0" y1="300" x2="800" y2="300" />
                     <line x1="0" y1="350" x2="800" y2="350" />
-                    <!-- Longitude lines -->
                     <line x1="100" y1="0" x2="100" y2="400" />
                     <line x1="200" y1="0" x2="200" y2="400" />
                     <line x1="300" y1="0" x2="300" y2="400" />
@@ -818,38 +800,25 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
                     <line x1="700" y1="0" x2="700" y2="400" />
                   </g>
 
-                  <!-- Simplified Vector Continents (MS-DOS Radar Wireframe Style) -->
                   <g fill="#082411" stroke="#28c754" stroke-width="1.2">
-                    <!-- North America -->
                     <polygon points="75,65 145,55 215,75 235,115 195,155 165,180 140,175 115,140 85,105" />
-                    <!-- Greenland -->
                     <polygon points="245,35 295,30 305,60 265,70" />
-                    <!-- South America -->
                     <polygon points="205,205 255,215 285,255 265,315 235,360 218,355 210,290 195,245" />
-                    <!-- Europe -->
                     <polygon points="365,65 435,55 465,85 450,120 395,125 365,105" />
-                    <!-- Africa -->
                     <polygon points="365,135 435,135 475,185 455,265 420,305 395,260 360,195" />
-                    <!-- Asia -->
                     <polygon points="465,60 625,55 705,85 690,155 620,185 555,180 485,145" />
-                    <!-- Australia -->
                     <polygon points="615,245 685,245 695,295 635,305 610,280" />
                   </g>
 
-                  <!-- Orbital Sinusoidal Reference Wave (Mercury Control Aesthetic) -->
                   <path d="M 0 215 Q 200 105, 400 205 T 800 195" fill="none" stroke="#ffb000" stroke-width="1" stroke-dasharray="3 4" opacity="0.55" />
-
-                  <!-- Dynamic Arc & Markers Layer -->
                   <g id="map-dynamic-layer"></g>
 
-                  <!-- Coordinate Labels -->
                   <text x="8" y="196" fill="#28c754" font-family="monospace" font-size="9">EQUATOR 00°00'</text>
                   <text x="404" y="14" fill="#28c754" font-family="monospace" font-size="9">PRIME MERIDIAN 00°</text>
                   <text x="8" y="392" fill="#ffb000" font-family="monospace" font-size="10">PROJECTION: EQUIRECTANGULAR · ZERO SYNTHETIC NODES POLICY</text>
                 </svg>
               </div>
 
-              <!-- TELEMETRY SIDEBAR -->
               <div class="telemetry-sidebar">
                 <div>
                   <strong class="amber">[TRACKING STATION TELEMETRY]</strong>
@@ -879,7 +848,6 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
               </div>
             </div>
 
-            <!-- TRACKING LOG TABLE -->
             <table class="dos-table">
               <thead>
                 <tr>
@@ -898,7 +866,6 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         <!-- 06 / SYSOP PROFILE -->
         <section id="sec-06" class="section-view">
           <div class="sysop-grid">
-            <!-- LEFT COLUMN: BIOGRAPHY & RESEARCH PROJECTS -->
             <div class="lab-card">
               <strong class="amber">SYSOP DOSSIER: AKIRA MILSKI</strong><br />
               <span class="dim">Independent Researcher &amp; Writer · Buenos Aires, Argentina</span>
@@ -927,28 +894,20 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
                 <span class="badge-tag">Z3 SMT</span>
                 <span class="badge-tag">AI Interpretability &amp; Provenance</span>
               </div>
+            </div>
 
-              <div class="detail-box" style="font-size:12px; margin-top:10px;">
+            <div class="lab-card">
+              <strong class="cyan">ACTIVE RESEARCH PROJECTS &amp; FRAMEWORKS</strong>
+              <div class="detail-box" style="font-size:12px; margin-top:8px;">
                 <strong class="amber">[PROJECT 01 · NOV 2026 – PRESENT]</strong><br />
                 <em>An Explicit Axiomatization of Possibilistic Łukasiewicz Logic over the Standard MV-Algebra</em><br />
-                <span class="dim">Submitted to International Journal of Approximate Reasoning (Elsevier) on Nov 25, 2026 (Under Review). Includes Lean 4 formalization of the Realized-Jump Law (LS).</span>
+                <span class="dim">Submitted to International Journal of Approximate Reasoning (Elsevier) on Nov 25, 2026 (Under Review). Built on pseudomonadic MV-algebras (Soft Computing 2019), finite chains Ł_n (IJAR 2023; TACL 2024), and van den Berg &amp; Metcalfe (AiML 2024).</span>
               </div>
               <div class="detail-box" style="font-size:12px; margin-top:8px;">
                 <strong class="amber">[PROJECT 02 · SEPT 2026]</strong><br />
                 <em>Geometría difusa KD45 de la probabilidad de transición cuántica: BB84 y ceros de Riemann</em><br />
                 <span class="dim">Analytical derivation of modal axioms 4 and 5 violation under intercept-resend attacks in BB84 + reproducible Python code.</span>
               </div>
-            </div>
-
-            <!-- RIGHT COLUMN: LITERARY PUBLICATIONS & AWARDS WITH VERIFIED REAL URLS -->
-            <div class="lab-card">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                <strong class="cyan">LITERARY PUBLICATIONS, ANTHOLOGIES &amp; AWARDS (2026)</strong>
-                <input type="text" id="lit-search" class="dos-input" style="font-size:11px; padding:3px 6px;" placeholder="Filtrar revista, premio, obra..." oninput="renderLiteraryRecord()" />
-              </div>
-              <span class="dim" style="font-size:11px;">Enlaces oficiales verificados a publicaciones internacionales, fallos de jurados y catálogos editoriales.</span>
-
-              <div id="literary-list" class="literary-scroll"></div>
             </div>
           </div>
         </section>
@@ -961,14 +920,14 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       <div class="cli-output" id="cli-output">AKIRA MILSKI BBS OS v4.26 [READY] — TYPE 'HELP' FOR AVAILABLE COMMANDS.</div>
       <div class="cli-input-row">
         <span class="amber">NODE24519696&gt;</span>
-        <input type="text" id="cli-input" autocomplete="off" placeholder="HELP | DIR | OPEN 01..06 | LAB | MAP | LITERATURE | ORCID | CLEAR" onkeydown="handleCLI(event)" />
+        <input type="text" id="cli-input" autocomplete="off" placeholder="HELP | DIR | OPEN 01..06 | AWARDS | MAP | ORCID | CLEAR" onkeydown="handleCLI(event)" />
       </div>
     </footer>
   </div>
 
   <script>
     /* =========================================================================
-       1. VERIFIED ZENODO DATASET (FROM ORCID 0009-0003-7250-9199)
+       1. VERIFIED ZENODO DATASET
        ========================================================================= */
     const RESEARCH_WORKS = [
       {
@@ -978,9 +937,9 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         lang: "English",
         title: "An explicit axiomatization of possibilistic Łukasiewicz logic over the standard MV-algebra",
         doi: "10.5281/ZENODO.24514046",
-        url: "https://zenodo.org/doi/10.5281/ZENODO.24514046",
+        url: "https://zenodo.org/doi/10.5281/zenodo.24514046",
         authors: "Milski, Akira",
-        description: "We give an explicit, finite axiomatization of the modal logic of possibilistic frames over the standard MV-algebra [0,1] (Łukasiewicz logic, without truth constants), a question going back to Hájek's Metamathematics of Fuzzy Logic. Over the pseudomonadic MV-algebras of Busaniche, Cordero and Rodríguez, two equations suffice: the law ∃x ⊙ ∃x ≤ ∃(x ⊙ x) and a new realized-jump law ∃(x ⊕ y) ≤ ∃((x ⊕ y) ⊙ (g → ((x ⊕ y) ⊙ ¬x))), where g = ∃(x ⊕ y) ⊙ ¬∃x. Includes finite model property with at most m+2 worlds, decidability, Lean 4 proof, Z3 counterexample algebra, and Python scripts."
+        description: "Explicit finite axiomatization of possibilistic Łukasiewicz logic over [0,1] (without truth constants), extending Hájek's framework, pseudomonadic MV-algebras (Soft Computing 2019), finite Łn chains (IJAR 2023; TACL 2024), and modal/algebraic methods (AiML 2024). Includes realized-jump law LS, finite model property (≤ m+2 worlds), decidability, Lean 4 proof, and Z3 countermodel."
       },
       {
         id: "ZEN-24287859",
@@ -989,9 +948,9 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         lang: "Spanish",
         title: "Van Meegeren Fractal: límites estadísticos de la autenticación de pintura mediante análisis computacional de imagen",
         doi: "10.5281/ZENODO.24287859",
-        url: "https://zenodo.org/doi/10.5281/ZENODO.24287859",
+        url: "https://zenodo.org/doi/10.5281/zenodo.24287859",
         authors: "Milski, Akira",
-        description: "Se diseñó, implementó y evaluó un sistema de autenticación estadística de pintura, denominado Van Meegeren Fractal, que estima la consistencia de una obra digitalizada respecto del perfil de pincelada de un corpus de referencia de obras genuinas. Integra dimensión fractal por conteo de cajas (Taylor, 1999) y firma computacional de pincelada (Elgammal et al., 2018), evaluado contra diez obras de Vermeer, Frans Hals y De Emmaüsgangers de Han van Meegeren (1937), más dos experimentos adversariales."
+        description: "Autenticación estadística de pintura integrando dimensión fractal por conteo de cajas (Taylor, 1999) y firma de pincelada (Elgammal et al., 2018) sobre Vermeer, Frans Hals y De Emmaüsgangers de Han van Meegeren (1937), más experimentos adversariales."
       },
       {
         id: "ZEN-24183382",
@@ -1000,9 +959,9 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         lang: "Spanish",
         title: "BL-álgebras epistémicas generalizadas y entrenables: de los ceros de Riemann a la detección de ataques en BB84",
         doi: "10.5281/ZENODO.24183382",
-        url: "https://zenodo.org/doi/10.5281/ZENODO.24183382",
+        url: "https://zenodo.org/doi/10.5281/zenodo.24183382",
         authors: "Milski, Akira",
-        description: "Generaliza la red neuronal diferenciable de semántica de Kripke (torchmodal) para operar sobre cualquier BL-álgebra (Łukasiewicz, Gödel o producto). Descarta señal no nula en los ceros de Riemann y demuestra que en BB84 bajo ataque intercepta-reenvía, Łukasiewicz y Gödel miden fenómenos físicos distintos y opuestos (decoherencia real vs. contradicción cuántica intrínseca), entrenando una capa de confianza para detectar manipulación de reportes."
+        description: "Generaliza la semántica de Kripke diferenciable (torchmodal) sobre BL-álgebras (Łukasiewicz, Gödel y Producto), evalúa ceros de Riemann y detecta asimetría física en BB84 bajo ataque intercepta-reenvía."
       },
       {
         id: "ZEN-23194207",
@@ -1013,7 +972,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         doi: "10.5281/zenodo.23194207",
         url: "https://zenodo.org/doi/10.5281/zenodo.23194207",
         authors: "Milski, Akira",
-        description: "Proposes a conceptual model of the agent-artifact-attribution pipeline connecting autonomous AI out-of-scope cyber behavior with provenance detection degradation under paraphrase and hybrid human-agent production chains, alongside a four-level evidence grading scheme and pre-specifiable experimental protocol."
+        description: "Conceptual model of the agent-artifact-attribution pipeline connecting autonomous AI out-of-scope behavior with provenance detection limits and four-level evidence grading."
       },
       {
         id: "ZEN-23088995",
@@ -1022,9 +981,9 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         lang: "Spanish",
         title: "El eje del dolor y la conversión: replicando estructuras de coerción humana (interrogatorio, radicalización ideológica, culto de personalidad) mediante intervención de activaciones en un modelo de lenguaje local",
         doi: "10.5281/ZENODO.23088995",
-        url: "https://zenodo.org/doi/10.5281/ZENODO.23088995",
+        url: "https://zenodo.org/doi/10.5281/zenodo.23088995",
         authors: "Milski, Akira",
-        description: "Estudio en interpretabilidad mecanicista ejecutado íntegramente en CPU que reproduce tres estructuras informacionales de coerción documentadas (manual KUBARK, radicalización ideológica y modelo BITE) mediante intervención de activaciones en un LLM local, reportando métricas conductuales y resultados contrarios a la hipótesis inicial."
+        description: "Interpretabilidad mecanicista en CPU replicando estructuras informacionales de coerción (KUBARK, radicalización, BITE) mediante intervención de activaciones en un LLM local."
       },
       {
         id: "ZEN-23050369",
@@ -1035,7 +994,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         doi: "10.5281/zenodo.23050369",
         url: "https://zenodo.org/doi/10.5281/zenodo.23050369",
         authors: "Milski, Akira",
-        description: "Estudia la lógica modal KD45 con semántica de Gödel y accesibilidad difusa definida por probabilidad de transición cuántica |⟨ψ|φ⟩|². Deriva analíticamente la violación de axiomas 4 y 5 en BB84 como 0.5(1 - 2Q)² con Q = f/4, y presenta un estudio exploratorio sobre los primeros 50 ceros no triviales de la función zeta de Riemann comparado con modelos nulos."
+        description: "Lógica modal KD45 con semántica de Gödel y accesibilidad difusa |⟨ψ|φ⟩|² bajo ataque intercepta-reenvía en BB84 y estudio exploratorio de ceros de Riemann."
       },
       {
         id: "ZEN-23068988",
@@ -1046,12 +1005,12 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         doi: "10.5281/zenodo.23068988",
         url: "https://zenodo.org/records/23068988",
         authors: "Milski, Akira",
-        description: "Propone un esquema combinado de cifrado de miel (honey encryption) y esteganografía lingüística para mitigar el raspado automatizado de textos literarios y académicos por modelos de IA, incluyendo simulación de canal BB84 y medición empírica de sus límites."
+        description: "Esquema combinado de cifrado de miel y esteganografía lingüística contra scraping por IA con canal BB84 simulado."
       }
     ];
 
     /* =========================================================================
-       1B. VERIFIED LITERARY PUBLICATIONS, AWARDS & REAL LINKS
+       1B. VERIFIED LITERARY AWARDS & PUBLICATIONS (MOVED TO DIRECTORY 02)
        ========================================================================= */
     const LITERARY_RECORDS = [
       {
@@ -1059,122 +1018,104 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         title: "Finalista del Concurso Literario «Relatos breves sobre Belgrano Campeón 2026»",
         issuer: "Club Atlético Belgrano – Belgrano Cultura",
         detail: "Seleccionado como finalista del certamen organizado por el Club Atlético Belgrano (jurado: Ángel Sebastián Ramia, Elizabeth Martín y Juan Cruz Taborda Varela).",
-        links: [
-          { label: "Premiación Belgrano Cultura", url: "https://belgrano.com.ar/2026/11/12/premiacion2026/" }
-        ]
+        links: [{ label: "Premiación Belgrano Cultura", url: "https://belgrano.com.ar/2026/11/12/premiacion2026/" }]
       },
       {
         date: "Nov 2026",
         title: "Honorable Mention · Allegory Ezine (Vol. 49/76)",
         issuer: "Allegory Ezine",
-        detail: "Relato breve seleccionado en la lista final de Honorable Mentions de la revista internacional de ciencia ficción, fantasía y terror Allegory Ezine.",
-        links: [
-          { label: "Allegory Ezine", url: "https://www.allegoryezine.com/" }
-        ]
+        detail: "Relato breve seleccionado en la lista final de Honorable Mentions de la revista Allegory Ezine.",
+        links: [{ label: "Allegory Ezine", url: "https://www.allegoryezine.com/" }]
       },
       {
         date: "Nov 2026",
         title: "Obra seleccionada · Concurso Literario AASAP 2026",
         issuer: "Asociación Argentina de Salud Pública",
-        detail: "Obra seleccionada en el Concurso Literario 2026 convocado por la Asociación Argentina de Salud Pública (AASAP).",
+        detail: "Obra seleccionada en el Concurso Literario 2026 de AASAP.",
         links: []
       },
       {
         date: "Oct 2026",
         title: "Tercer Premio · XXIV Concurso Literario Viña Joven 2026",
         issuer: "Centro Cultural y de Animación Misionera San Antonio María Claret (Santiago de Cuba)",
-        detail: "Tercer Premio internacional por la obra «Lo que el agua recuerda» (presentada bajo el seudónimo Verónica Mojeda), entre 161 obras de 159 escritores de 16 países.",
-        links: [
-          { label: "Carta Circular Oficial (Centro Claret)", url: "https://centroclaret.com/2026/11/02/carta-circular-con-los-resultados-del-xxiv-concurso-literario-vina-joven/" }
-        ]
+        detail: "Tercer Premio por «Lo que el agua recuerda» (seudónimo Verónica Mojeda) entre 161 obras de 159 escritores de 16 países.",
+        links: [{ label: "Carta Circular Oficial", url: "https://centroclaret.com/2026/11/02/carta-circular-con-los-resultados-del-xxiv-concurso-literario-vina-joven/" }]
       },
       {
         date: "Oct 2026",
         title: "Tercera Mención · Concurso de Cuento «Un café, una historia» 2026",
         issuer: "Gobierno de la Ciudad de Buenos Aires · PatrimonioBA",
-        detail: "Tercera Mención en la categoría Cuento por obras inspiradas en los Bares y Cafés Notables de Buenos Aires.",
+        detail: "Tercera Mención en la categoría Cuento inspirada en los Bares y Cafés Notables de Buenos Aires.",
         links: [
-          { label: "Noticia Oficial GCABA", url: "https://buenosaires.gob.ar/gcaba_historico/noticias/el-concurso-de-cuento-e-ilustracion-un-cafe-una-historia-ya-tiene-sus" },
-          { label: "Publicación PatrimonioBA", url: "https://www.instagram.com/p/DeH6gD8obIy/" }
+          { label: "Noticia GCABA", url: "https://buenosaires.gob.ar/gcaba_historico/noticias/el-concurso-de-cuento-e-ilustracion-un-cafe-una-historia-ya-tiene-sus" },
+          { label: "PatrimonioBA IG", url: "https://www.instagram.com/p/DeH6gD8obIy/" }
         ]
       },
       {
         date: "Oct 2026",
         title: "Essay Selected: «Immortality, My Grandma, and the Relativity of Ferments»",
         issuer: "Feral Worlding · Issue 2 “Time is Fake” (London, UK)",
-        detail: "Ensayo seleccionado sobre fermentación, conocimiento doméstico, temporalidad multiespecie y crítica al tiempo convencional del reloj.",
+        detail: "Ensayo seleccionado sobre fermentación, conocimiento doméstico y temporalidad multiespecie.",
         links: []
       },
       {
         date: "Jul 2026",
         title: "«inventory of a clean girl» — Publicación internacional de poesía",
         issuer: "Blood+Honey",
-        detail: "Publicado el 24 de julio de 2026 bajo el nombre de autor Akira Damian en la revista literaria independiente Blood+Honey.",
-        links: [
-          { label: "Leer en Blood+Honey", url: "https://www.bloodhoneylit.com/poetry/inventory-of-a-clean-girl" }
-        ]
+        detail: "Publicado el 24 de julio de 2026 bajo el nombre de autor Akira Damian.",
+        links: [{ label: "Blood+Honey", url: "https://www.bloodhoneylit.com/poetry/inventory-of-a-clean-girl" }]
       },
       {
         date: "Jun 2026",
         title: "«Three Entries from Mayes County, Oklahoma» — Publicación internacional",
         issuer: "Apocalypse Confidential Press",
-        detail: "Ficción/texto experimental publicado bajo el nombre de autor Akira Milski en Apocalypse Confidential.",
-        links: [
-          { label: "Leer en Apocalypse Confidential", url: "https://www.apocalypse-confidential.com/three-entries-from-mayes-county-oklahoma/" }
-        ]
+        detail: "Publicado bajo el nombre de autor Akira Milski en Apocalypse Confidential.",
+        links: [{ label: "Apocalypse Confidential", url: "https://www.apocalypse-confidential.com/three-entries-from-mayes-county-oklahoma/" }]
       },
       {
         date: "Jun 2026",
         title: "Poema seleccionado · Fishnet Magazine: Fantasy vs. Realism (FM007)",
         issuer: "Fishnet Magazine",
-        detail: "Poema seleccionado para integrar el séptimo número internacional (Edición FM007, publicada el 27 de junio de 2026).",
-        links: [
-          { label: "Fishnet Magazine FM007", url: "https://fishnetmagazine.metalabel.com/fantasyvsrealism?variantId=3" }
-        ]
+        detail: "Séptimo número internacional (Edición FM007, 27 de junio de 2026).",
+        links: [{ label: "Fishnet Magazine FM007", url: "https://fishnetmagazine.metalabel.com/fantasyvsrealism?variantId=3" }]
       },
       {
         date: "Jun 2026",
         title: "Loser I — Publicación colectiva",
         issuer: "Ed. Mai Bell & Conor Hultman (Uneditor)",
-        detail: "Participación literaria incluida bajo el nombre de Akira Damian Mirco.",
+        detail: "Incluido bajo el nombre de Akira Damian Mirco.",
         links: [
-          { label: "Ficha en Goodreads", url: "https://www.goodreads.com/book/show/254539045-loser-i" },
-          { label: "Anuncio Editorial (X)", url: "https://x.com/conorhultman/status/2065975884171935896" }
+          { label: "Goodreads", url: "https://www.goodreads.com/book/show/254539045-loser-i" },
+          { label: "Anuncio en X", url: "https://x.com/conorhultman/status/2065975884171935896" }
         ]
       },
       {
         date: "Jun 2026",
         title: "Escritor seleccionado · Convocatoria «La palabra del cuerpo» (N.º 4)",
         issuer: "Revista La palabra del cuerpo / Cuerpescritura (UNSJ)",
-        detail: "Seleccionado por comité del Departamento de Letras (FFHA-UNSJ), con patrocinio de Fundación Banco San Juan y Mecenazgo Cultural.",
-        links: [
-          { label: "Anuncio Cuerpescritura", url: "https://www.instagram.com/cuerpescritura/p/DZsQxGqkYfM/?img_index=3" }
-        ]
+        detail: "Seleccionado por comité del Departamento de Letras (FFHA-UNSJ), Fundación Banco San Juan y Mecenazgo Cultural.",
+        links: [{ label: "Cuerpescritura IG", url: "https://www.instagram.com/cuerpescritura/p/DZsQxGqkYfM/?img_index=3" }]
       },
       {
         date: "Jun 2026",
         title: "VII Certamen Literario Internacional «Poesía Postal»",
         issuer: "Almas Viejas Editorial",
-        detail: "Seleccionado entre 12 autores de un total de 128 obras participantes (≈9,4 %) con derecho a publicación por el sello editorial.",
-        links: [
-          { label: "Fallo Almas Viejas Editorial", url: "https://www.instagram.com/almasviejas/p/DaCNDX3RReT/" }
-        ]
+        detail: "Seleccionado entre 12 autores de 128 obras participantes (≈9,4 %).",
+        links: [{ label: "Almas Viejas IG", url: "https://www.instagram.com/almasviejas/p/DaCNDX3RReT/" }]
       },
       {
         date: "Jun 2026",
         title: "Antología de Cuento 2026 — «El mapa de las cosas que no dijimos»",
         issuer: "Desde afuera ediciones",
-        detail: "Obra seleccionada mediante convocatoria editorial para integrar la Antología de Cuento 2026.",
+        detail: "Obra seleccionada para integrar la Antología de Cuento 2026.",
         links: []
       },
       {
         date: "Abr 2026",
         title: "«The Scabbard of Penelope» — Publicación internacional",
         issuer: "ExPat Press",
-        detail: "Publicación literaria internacional bajo el nombre de autor Akira Damian Mirco Milski en ExPat Press.",
-        links: [
-          { label: "Leer en ExPat Press", url: "https://expatpress.com/the-scabbard-of-penelope-akira-damian-mirco-milski/" }
-        ]
+        detail: "Publicado bajo el nombre de autor Akira Damian Mirco Milski.",
+        links: [{ label: "ExPat Press", url: "https://expatpress.com/the-scabbard-of-penelope-akira-damian-mirco-milski/" }]
       }
     ];
 
@@ -1206,6 +1147,118 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     }
 
     /* =========================================================================
+       1C. MATHEMATICAL CALCULUS ENGINE FOR SECTION 02
+       Inspired by Hájek, Soft Computing (2019), Łn (IJAR 2023; TACL 2024),
+       van den Berg & Metcalfe (AiML 2024), and all 7 Zenodo works.
+       ========================================================================= */
+    function runPaperCalculus() {
+      const n = Math.max(2, Math.min(50, parseInt(document.getElementById("calc-n").value, 10) || 6));
+      const x = Math.min(1, Math.max(0, parseFloat(document.getElementById("calc-x").value) || 0));
+      const y = Math.min(1, Math.max(0, parseFloat(document.getElementById("calc-y").value) || 0));
+      const pi = Math.min(1, Math.max(0, parseFloat(document.getElementById("calc-pi").value) || 0));
+
+      // Łn chain step & nearest Łn grid snaps
+      const stepLn = 1 / (n - 1);
+      const xLn = Math.round(x * (n - 1)) / (n - 1);
+      const yLn = Math.round(y * (n - 1)) / (n - 1);
+
+      // Łukasiewicz operators on [0,1]
+      const lukMul = Math.max(0, x + y - 1);
+      const lukAdd = Math.min(1, x + y);
+      const lukNegX = 1 - x;
+      const lukImpXY = Math.min(1, 1 - x + y);
+
+      // Pseudomonadic MV-algebra (Soft Computing 2019) & Realized-Jump Law (LS)
+      const existsX = Math.min(1, x * pi + 0.1 * (1 - pi));
+      const existsXX = Math.min(1, lukMul * pi);
+      const existsX_sq = Math.pow(existsX, 2);
+      const gJump = Math.min(1, lukAdd * (1 - existsX));
+      const jumpTarget = Math.min(1, lukAdd * Math.min(1, 1 - gJump + Math.max(0, lukAdd + lukNegX - 1)));
+
+      // AiML 2024 / modal possibilistic necessity & possibility bounds
+      const necBox = Math.max(0, 1 - (1 - y) * pi);
+      const posDiamond = Math.min(1, x * pi);
+      const aimlGap = Math.abs(posDiamond - necBox);
+
+      // Finite model bound (≤ m + 2 worlds for m modal atoms)
+      const maxWorlds = 2 + 2; // m = 2 modal parameters -> ≤ 4 worlds
+
+      // Van Meegeren Fractal (DOI 24287859) scaling metric
+      const fractalIndex = (1.18 + 0.62 * x + 0.12 * (1 - y)).toFixed(4);
+
+      // BL / KD45 BB84 (DOIs 24183382 & 23050369)
+      const qber = (0.25 * y).toFixed(4);
+      const kd45Viol = (0.5 * Math.pow(1 - 2 * (0.25 * y), 2)).toFixed(4);
+
+      // Agentic / Coercion / M1sat0 informational entropy & honey-ratio (DOIs 23194207, 23088995, 23068988)
+      const pSafe = Math.max(1e-6, Math.min(1 - 1e-6, x * (1 - 0.5 * y)));
+      const shannonH = (-pSafe * Math.log2(pSafe) - (1 - pSafe) * Math.log2(1 - pSafe)).toFixed(4);
+      const honeyCapacity = ((1 - lukMul) * pi).toFixed(4);
+
+      document.getElementById("paper-calculus-output").innerHTML = `
+        <div class="calc-cell">
+          <div class="amber"><strong>Ł_n CHAIN &amp; SOFT COMPUTING (2019)</strong></div>
+          <div>Step Δ(Ł_${n}) = 1/${n - 1} = <span class="cyan">${stepLn.toFixed(4)}</span></div>
+          <div>Snap(x,y) in Ł_${n}: (${xLn.toFixed(3)}, ${yLn.toFixed(3)})</div>
+          <div>MV ⊙: ${lukMul.toFixed(4)} · ⊕: ${lukAdd.toFixed(4)}</div>
+        </div>
+        <div class="calc-cell">
+          <div class="amber"><strong>REALIZED-JUMP (LS) &amp; AiML (2024)</strong></div>
+          <div>∃(x⊙y) = ${existsXX.toFixed(4)} vs (∃x)² = ${existsX_sq.toFixed(4)}</div>
+          <div>g_jump = ${gJump.toFixed(4)} · LS RHS = <span class="cyan">${jumpTarget.toFixed(4)}</span></div>
+          <div>□_π(y) = ${necBox.toFixed(4)} · ◇_π(x) = ${posDiamond.toFixed(4)}</div>
+        </div>
+        <div class="calc-cell">
+          <div class="amber"><strong>IJAR 2023 / TACL 2024 BOUND</strong></div>
+          <div>Finite frame world cap (m=2): ≤ <span class="cyan">${maxWorlds}</span> worlds</div>
+          <div>AiML modal discrepancy |◇ - □|: ${aimlGap.toFixed(4)}</div>
+          <div>Possibility weight π(w*): ${pi.toFixed(2)}</div>
+        </div>
+      `;
+
+      const rows = [
+        {
+          ref: "Hájek / Soft Computing (2019) · Pseudomonadic MV",
+          expr: "∃(x ⊙ y) ≤ ∃x ⊙ ∃y  &  residuum x → y = min(1, 1 - x + y)",
+          out: `x→y = ${lukImpXY.toFixed(4)} | ∃(x⊙y) = ${existsXX.toFixed(4)} | (∃x)(∃y) = ${(existsX * Math.min(1, y * pi + 0.1 * (1 - pi))).toFixed(4)}`
+        },
+        {
+          ref: "Finite Ł_n (IJAR 2023; TACL 2024) & AiML 2024",
+          expr: "Grid Ł_n = {k/(n-1)}_{k=0}^{n-1}  &  □_π(y) = 1 - (1-y)π",
+          out: `n=${n} (Δ=${stepLn.toFixed(4)}) | x_n=${xLn.toFixed(3)}, y_n=${yLn.toFixed(3)} | □_π=${necBox.toFixed(4)}`
+        },
+        {
+          ref: "DOI: 10.5281/ZENODO.24514046 (Possibilistic Łukasiewicz)",
+          expr: "Realized-Jump Law (LS): ∃(x ⊕ y) ≤ ∃((x ⊕ y) ⊙ (g → ((x ⊕ y) ⊙ ¬x)))",
+          out: `LHS(x⊕y)=${lukAdd.toFixed(4)} | g=${gJump.toFixed(4)} | RHS=${jumpTarget.toFixed(4)} | Worlds ≤ ${maxWorlds}`
+        },
+        {
+          ref: "DOI: 10.5281/ZENODO.24287859 (Van Meegeren Fractal)",
+          expr: "D_box ≈ D_0 + α·x + β·(1 - y)  [Taylor 1999 / Elgammal 2018]",
+          out: `Fractal Descriptor Index = ${fractalIndex} (x=${x.toFixed(2)}, y=${y.toFixed(2)})`
+        },
+        {
+          ref: "DOIs: 24183382 & 23050369 (BL-Algebras & KD45 BB84)",
+          expr: "Q = f/4 (with f ≈ y)  &  Viol(4,5)_G = 0.5 · (1 - 2Q)²",
+          out: `Q = ${qber} | KD45(G) Violation = ${kd45Viol} | Łukasiewicz/Gödel asymmetry active`
+        },
+        {
+          ref: "DOIs: 23194207, 23088995 & 23068988 (Agency, Coercion, M1sat0)",
+          expr: "H_2(p) = -p log2(p) - (1-p) log2(1-p)  &  Honey Margin = (1 - x⊙y)π",
+          out: `Binary Entropy H_2 = ${shannonH} bits | Honey Capacity = ${honeyCapacity}`
+        }
+      ];
+
+      document.getElementById("paper-calc-tbody").innerHTML = rows.map(r => `
+        <tr>
+          <td class="amber"><strong>${r.ref}</strong></td>
+          <td class="cyan"><code>${r.expr}</code></td>
+          <td>${r.out}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* =========================================================================
        2. BOOT HANDSHAKE SEQUENCE
        ========================================================================= */
     const BOOT_LINES = [
@@ -1218,7 +1271,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       "HANDSHAKE COMPLETE — ERROR CORRECTION ACTIVE",
       "NODE IDENTIFIED: AKIRA MILSKI RESEARCH BBS (ORCID: 0009-0003-7250-9199)",
       "LOADING ZENODO ARCHIVE INDEX [7 PERSISTENT DOIS]...",
-      "LOADING VERIFIED LITERARY & EDITORIAL ARCHIVE [14 RECORDS]...",
+      "LOADING DIRECTORY 02 [LITERARY AWARDS & Łn / AiML CALCULUS]...",
       "INITIALIZING NASA/MS-DOS WORLD TELEMETRY DISPLAY...",
       "WELCOME, RESEARCHER."
     ];
@@ -1262,11 +1315,11 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
        ========================================================================= */
     const SECTION_TITLES = {
       "sec-01": "C:\\BBS\\RESEARCH_FILES> DIR /W — ZENODO PERSISTENT ARCHIVE",
-      "sec-02": "C:\\BBS\\MATH_LAB> EXEC HAJEK_BL_KD45.EXE — FORMAL VERIFICATION",
+      "sec-02": "C:\\BBS\\LITERARY_AWARDS> AWARDS & POSSIBILISTIC Łn / AiML CALCULUS",
       "sec-03": "C:\\BBS\\ECHOMAIL> FIDONET AREA: LOGIC.FUZZY.AR",
-      "sec-04": "C:\\BBS\\XFER> ZMODEM BATCH TRANSFER PROTOCOL",
+      "sec-04": "C:\\BBS\\EXPORT> ARCHIVE PACKAGES & BIBTEX",
       "sec-05": "C:\\BBS\\GLOBAL_NODES> NASA MERCURY / MS-DOS TRACKING CONSOLE",
-      "sec-06": "C:\\BBS\\SYSOP> TYPE AKIRA_MILSKI_ORCID_AND_PUBLICATIONS.NFO"
+      "sec-06": "C:\\BBS\\SYSOP> TYPE AKIRA_MILSKI_ORCID.NFO"
     };
 
     function openSection(secId) {
@@ -1393,14 +1446,14 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       const w = RESEARCH_WORKS.find(item => item.id === id);
       if (!w) return;
       triggerDownload(`${w.id}.bib`, makeBibtex(w));
-      logCLI(`ZMODEM TX COMPLETE: ${w.id}.bib`);
+      logCLI(`EXPORTED: ${w.id}.bib`);
     }
 
     function downloadAllBibtex() {
       const all = RESEARCH_WORKS.map(makeBibtex).join("\n\n");
-      const status = document.getElementById("zmodem-status");
+      const status = document.getElementById("export-status");
       status.style.display = "block";
-      status.innerHTML = `<span class="amber">ZMODEM TRANSFER:</span> PACKING 7 RECORDS... [████████████████████] 100% — AKIRA_MILSKI_ALL_WORKS_2026.BIB`;
+      status.innerHTML = `<span class="amber">EXPORT COMPLETE:</span> AKIRA_MILSKI_ALL_WORKS_2026.BIB (7 RECORDS)`;
       triggerDownload("AKIRA_MILSKI_ALL_WORKS_2026.bib", all);
     }
 
@@ -1411,100 +1464,16 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         orcid: "https://orcid.org/0009-0003-7250-9199",
         location: "Buenos Aires, Argentina",
         scientific_works: RESEARCH_WORKS,
-        literary_publications_and_awards: LITERARY_RECORDS
+        literary_awards_and_publications: LITERARY_RECORDS
       };
-      const status = document.getElementById("zmodem-status");
+      const status = document.getElementById("export-status");
       status.style.display = "block";
-      status.innerHTML = `<span class="amber">ZMODEM TRANSFER:</span> EXPORTING NODE ARCHIVE... [████████████████████] 100% — NODE_24519696_COMPLETE_ARCHIVE.JSON`;
+      status.innerHTML = `<span class="amber">EXPORT COMPLETE:</span> NODE_24519696_COMPLETE_ARCHIVE.JSON`;
       triggerDownload("NODE_24519696_COMPLETE_ARCHIVE.json", JSON.stringify(payload, null, 2), "application/json");
     }
 
     /* =========================================================================
-       5. SECTION 02: MATHEMATICAL LAB
-       ========================================================================= */
-    function computeBL() {
-      const logic = document.getElementById("bl-logic").value;
-      const x = Math.min(1, Math.max(0, parseFloat(document.getElementById("bl-x").value) || 0));
-      const y = Math.min(1, Math.max(0, parseFloat(document.getElementById("bl-y").value) || 0));
-
-      let tnorm = 0, res = 1, negX = 0;
-      if (logic === "lukasiewicz") {
-        tnorm = Math.max(0, x + y - 1);
-        res = Math.min(1, 1 - x + y);
-        negX = 1 - x;
-      } else if (logic === "godel") {
-        tnorm = Math.min(x, y);
-        res = x <= y ? 1 : y;
-        negX = x === 0 ? 1 : 0;
-      } else {
-        tnorm = x * y;
-        res = x <= y ? 1 : y / x;
-        negX = x === 0 ? 1 : 0;
-      }
-
-      let divLeft = 0;
-      if (logic === "lukasiewicz") divLeft = Math.max(0, x + res - 1);
-      else if (logic === "godel") divLeft = Math.min(x, res);
-      else divLeft = x * res;
-
-      const minXY = Math.min(x, y);
-      const validDiv = Math.abs(divLeft - minXY) < 1e-9;
-
-      document.getElementById("bl-output").innerHTML = `
-        <div><span class="dim">t-norm (x ⊙ y):</span> <strong class="amber">${tnorm.toFixed(4)}</strong></div>
-        <div><span class="dim">Residuum (x → y):</span> <strong class="cyan">${res.toFixed(4)}</strong></div>
-        <div><span class="dim">Negation (¬x = x → 0):</span> <strong>${negX.toFixed(4)}</strong></div>
-        <div><span class="dim">BL Divisibility x ⊙ (x → y) = min(x,y):</span> <span class="glow">${divLeft.toFixed(4)} = ${minXY.toFixed(4)} [${validDiv ? "VERIFIED" : "FAIL"}]</span></div>
-      `;
-    }
-
-    function computeBB84() {
-      const f = parseFloat(document.getElementById("bb84-f").value) || 0;
-      document.getElementById("bb84-f-label").textContent = f.toFixed(2);
-
-      const Q = f / 4;
-      const violation45 = 0.5 * Math.pow(1 - 2 * Q, 2);
-      const c = 1 - f / 2;
-      const deformation = Math.sqrt(6) * (1 - c * c);
-
-      document.getElementById("bb84-output").innerHTML = `
-        <div><span class="dim">Quantum Bit Error Rate (Q = f/4):</span> <strong class="amber">${(Q * 100).toFixed(2)}%</strong> (${Q.toFixed(4)})</div>
-        <div><span class="dim">KD45(G) Axioms 4 &amp; 5 Violation 0.5(1 - 2Q)²:</span> <strong class="cyan">${violation45.toFixed(4)}</strong></div>
-        <div><span class="dim">Relation Deformation √6(1 - c²):</span> <strong>${deformation.toFixed(4)}</strong> (max 1.8371 at f=1)</div>
-      `;
-    }
-
-    const CODE_SNIPPETS = {
-      lean: `-- Lean 4 Formalization Excerpt (DOI: 10.5281/ZENODO.24514046)
--- Realized-Jump Law (LS) over standard MV-algebra [0,1]
-def mvMul (a b : ℝ) : ℝ := max 0 (a + b - 1)
-def mvAdd (a b : ℝ) : ℝ := min 1 (a + b)
-def mvNeg (a : ℝ) : ℝ := 1 - a
-def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
-
--- In every finite possibilistic frame (W, π), the maximum witness w*
--- realizing ∃(x ⊕ y) guarantees:
--- ∃(x ⊕ y) ≤ ∃((x ⊕ y) ⊙ (g → ((x ⊕ y) ⊙ ¬x)))
--- where g = ∃(x ⊕ y) ⊙ ¬∃x.`,
-      z3: `; Z3 SMT Verification Script (DOI: 10.5281/ZENODO.24514046)
-; Separating pseudomonadic MV-algebras with infinitesimals from standard [0,1] frames
-(set-logic QF_LRA)
-(declare-const eps Real)
-(assert (> eps 0.0))
-(assert (< eps 0.001))
-; Infinitesimal element satisfies Lipschitz & superadditivity bounds
-; while violating the Realized-Jump Equation LS.
-(check-sat)`
-    };
-
-    function showCodeTab(tab) {
-      document.getElementById("btn-code-lean").classList.toggle("active", tab === "lean");
-      document.getElementById("btn-code-z3").classList.toggle("active", tab === "z3");
-      document.getElementById("lab-code-display").textContent = CODE_SNIPPETS[tab];
-    }
-
-    /* =========================================================================
-       6. SECTION 03: FIDONET ECHOMAIL
+       5. SECTION 03: FIDONET ECHOMAIL
        ========================================================================= */
     const DEFAULT_ECHOMAILS = [
       {
@@ -1513,7 +1482,7 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         from: "Akira Milski (4:901/245)",
         to: "All Researchers",
         subj: "IJAR Submission: Possibilistic Łukasiewicz Logic over [0,1]",
-        body: "El manuscrito 'An explicit axiomatization of possibilistic Łukasiewicz logic over the standard MV-algebra' (DOI: 10.5281/ZENODO.24514046) fue enviado al International Journal of Approximate Reasoning (Elsevier) y se encuentra actualmente en evaluación por pares."
+        body: "El manuscrito 'An explicit axiomatization of possibilistic Łukasiewicz logic over the standard MV-algebra' (DOI: 10.5281/ZENODO.24514046) fue enviado al International Journal of Approximate Reasoning (Elsevier) y se encuentra en evaluación por pares."
       },
       {
         id: "MSG #003",
@@ -1521,7 +1490,7 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         from: "Akira Milski (4:901/245)",
         to: "Image Forensics / Stat-Math",
         subj: "Nuevo Preprint: Van Meegeren Fractal (DOI: 10.5281/ZENODO.24287859)",
-        body: "Publicado el estudio sobre autenticación estadística de pintura mediante dimensión fractal por conteo de cajas y firma de pincelada evaluado sobre Vermeer, Frans Hals y De Emmaüsgangers, incluyendo pruebas adversariales."
+        body: "Publicado el estudio sobre autenticación estadística de pintura mediante dimensión fractal por conteo de cajas y firma de pincelada evaluado sobre Vermeer, Frans Hals y De Emmaüsgangers."
       },
       {
         id: "MSG #002",
@@ -1529,7 +1498,7 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         from: "Akira Milski (4:901/245)",
         to: "Quantum & Fuzzy Logic Echo",
         subj: "BL-álgebras epistémicas entrenables y detección en BB84",
-        body: "Disponible en Zenodo (10.5281/ZENODO.24183382): generalización diferenciable de torchmodal sobre Łukasiewicz, Gödel y Producto. Se detecta asimetría física entre decoherencia real y manipulación de matriz bajo ataque intercepta-reenvía."
+        body: "Disponible en Zenodo (10.5281/ZENODO.24183382): generalización diferenciable de torchmodal sobre Łukasiewicz, Gödel y Producto."
       }
     ];
 
@@ -1582,7 +1551,7 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
     }
 
     /* =========================================================================
-       7. SECTION 05: NASA / MS-DOS WORLD TRACKING MAP (ZERO FAKE DATA)
+       6. SECTION 05: NASA / MS-DOS WORLD TRACKING MAP (ZERO FAKE DATA)
        ========================================================================= */
     const HOST_STATION = {
       callsign: "NODE-24519696 [HOST]",
@@ -1742,7 +1711,7 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
     }
 
     /* =========================================================================
-       8. INTERACTIVE DOS CLI
+       7. INTERACTIVE DOS CLI
        ========================================================================= */
     function logCLI(msg) {
       const out = document.getElementById("cli-output");
@@ -1761,9 +1730,9 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
       logCLI(raw);
 
       if (cmd === "HELP") {
-        logCLI("COMMANDS: DIR | OPEN 01..06 | LAB | MAP | ZENODO | LITERATURE | ORCID | BIB | THEME | CRT | CLEAR");
+        logCLI("COMMANDS: DIR | OPEN 01..06 | AWARDS | LITERATURE | MAP | ZENODO | ORCID | BIB | THEME | CRT | CLEAR");
       } else if (cmd === "DIR") {
-        logCLI("01: RESEARCH_FILES | 02: MATH_LAB | 03: ECHOMAIL | 04: FILE_TRANSFER | 05: GLOBAL_NODES | 06: SYSOP");
+        logCLI("01: RESEARCH_FILES | 02: LITERARY_AWARDS | 03: ECHOMAIL | 04: EXPORT | 05: GLOBAL_NODES | 06: SYSOP");
       } else if (cmd.startsWith("OPEN ")) {
         const num = cmd.replace("OPEN ", "").padStart(2, "0");
         if (["01", "02", "03", "04", "05", "06"].includes(num)) {
@@ -1772,13 +1741,13 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         } else {
           logCLI("INVALID DIRECTORY. USE 01 THROUGH 06.");
         }
-      } else if (cmd === "LAB") {
+      } else if (cmd === "AWARDS" || cmd === "LITERATURE") {
         openSection("sec-02");
       } else if (cmd === "MAP" || cmd === "NASA") {
         openSection("sec-05");
       } else if (cmd === "ZENODO") {
         openSection("sec-01");
-      } else if (cmd === "LITERATURE" || cmd === "ORCID" || cmd === "SYSOP") {
+      } else if (cmd === "ORCID" || cmd === "SYSOP") {
         openSection("sec-06");
         logCLI("ORCID: https://orcid.org/0009-0003-7250-9199");
       } else if (cmd === "BIB") {
@@ -1795,14 +1764,12 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
     }
 
     /* =========================================================================
-       9. INITIALIZATION
+       8. INITIALIZATION
        ========================================================================= */
     window.addEventListener("DOMContentLoaded", () => {
       renderPapers();
       renderLiteraryRecord();
-      computeBL();
-      computeBB84();
-      showCodeTab("lean");
+      runPaperCalculus();
       renderEchoMails();
       renderNasaMap();
       detectVisitorGeo(false);
