@@ -362,7 +362,7 @@
 
     .nasa-grid {
       display: grid;
-      grid-template-columns: 1.75fr 1.25fr;
+      grid-template-columns: 2fr 1fr;
       gap: 12px;
     }
 
@@ -392,25 +392,20 @@
     .telemetry-sidebar {
       border: 1px solid var(--phosphor-dim);
       background: var(--bg-panel);
-      padding: 8px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       font-size: 12px;
     }
 
-    .feed-json-box {
-      width: 100%;
-      min-height: 128px;
-      background: #010502;
-      border: 1px solid var(--phosphor-dim);
-      color: var(--phosphor);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 6px;
-      margin-top: 4px;
-      resize: vertical;
+    .awaiting-banner {
+      border: 1px dashed var(--amber);
+      background: #070d08;
+      padding: 10px;
+      color: var(--amber);
+      font-size: 12px;
     }
 
     /* DIRECTORY 02: LITERARY AWARDS & FORMAL CALCULUS */
@@ -579,7 +574,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div class="telemetry-row"><span class="dim">SYSOP:</span><span>AKIRA MILSKI (BUENOS AIRES, AR)</span></div>
           <div class="telemetry-row"><span class="dim">UTC CLOCK:</span><span id="utc-clock">--:--:-- UTC</span></div>
           <div class="telemetry-row"><span class="dim">ARCHIVE INDEX:</span><span>7 ZENODO DOIS · 14 LITERARY RECORDS</span></div>
-          <div class="telemetry-row"><span class="dim">ACTIVE CALLER:</span><span id="header-caller-loc" class="amber">ACQUIRING TELEMETRY...</span></div>
+          <div class="telemetry-row"><span class="dim">TELEMETRY STATE:</span><span id="header-caller-loc" class="amber">AWAITING VERIFIED TELEMETRY</span></div>
         </div>
       </div>
 
@@ -595,7 +590,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       </div>
     </header>
 
-    <!-- 6 DIRECTORY MODULES (02 = LITERARY AWARDS & FORMAL CALCULUS) -->
+    <!-- 6 DIRECTORY MODULES -->
     <nav class="dir-nav" aria-label="BBS Directories">
       <button class="dir-card active" data-target="sec-01" onclick="openSection('sec-01')">
         <span class="dir-num">01 / DIRECTORY</span>
@@ -781,12 +776,12 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div id="export-status" class="detail-box" style="display:none; border-color:var(--amber);"></div>
         </section>
 
-        <!-- 05 / GLOBAL NODES (NASA MERCURY / MS-DOS TELEMETRY MAP + EMBEDDED JSON FEED) -->
+        <!-- 05 / GLOBAL NODES (NASA MERCURY / MS-DOS TELEMETRY MAP) -->
         <section id="sec-05" class="section-view">
           <div class="nasa-console">
             <div class="nasa-header-strip">
-              <span class="glow"><strong>MERCURY / MS-DOS NETWORK TRACKING DISPLAY</strong> · STATION: BUENOS AIRES (NODE 24519696)</span>
-              <span class="amber" id="nasa-link-status">LINK: EMBEDDED JSON + LIVE CLIENT TELEMETRY</span>
+              <span class="glow"><strong>MERCURY / MS-DOS NETWORK TRACKING DISPLAY</strong> · AGGREGATED COUNTRY / REGION TELEMETRY</span>
+              <span class="amber" id="nasa-link-status">AWAITING VERIFIED TELEMETRY</span>
             </div>
 
             <div class="nasa-grid">
@@ -825,36 +820,27 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
 
                   <text x="8" y="196" fill="#28c754" font-family="monospace" font-size="9">EQUATOR 00°00'</text>
                   <text x="404" y="14" fill="#28c754" font-family="monospace" font-size="9">PRIME MERIDIAN 00°</text>
-                  <text x="8" y="392" fill="#ffb000" font-family="monospace" font-size="10">PROJECTION: EQUIRECTANGULAR · ZERO SYNTHETIC NODES POLICY</text>
+                  <text x="8" y="392" fill="#ffb000" font-family="monospace" font-size="10">PROJECTION: EQUIRECTANGULAR · AGGREGATED VERIFIED TELEMETRY ONLY</text>
                 </svg>
               </div>
 
               <div class="telemetry-sidebar">
-                <div>
-                  <strong class="amber">[TRACKING STATION TELEMETRY]</strong>
-                  <div style="margin-top:4px; border-top:1px dashed var(--phosphor-dim); padding-top:4px;">
-                    <div><span class="dim">HOST NODE:</span> BUENOS AIRES, AR</div>
-                    <div><span class="dim">COORDS:</span> 34.6037° S, 58.3816° W</div>
-                    <div><span class="dim">FIDONET ADDR:</span> 4:901/245.0</div>
-                  </div>
-
-                  <div style="margin-top:6px; border-top:1px dashed var(--phosphor-dim); padding-top:4px;">
-                    <strong class="cyan">[CURRENT INCOMING SESSION]</strong>
-                    <div id="visitor-telemetry-box" style="margin-top:3px;"></div>
+                <div class="awaiting-banner" id="telemetry-state-box">
+                  <strong>AWAITING VERIFIED TELEMETRY</strong>
+                  <div class="dim" style="margin-top:4px;">
+                    Mapa sin marcadores hasta recibir datos verificados desde la fuente configurada o detección confirmada.
                   </div>
                 </div>
 
-                <div style="border-top:1px solid var(--phosphor-dim); padding-top:6px;">
-                  <strong class="amber">[EXTERNAL ANALYTICS FEED · EMBEDDED JSON]</strong>
-                  <p class="dim" style="font-size:11px; margin:2px 0 4px;">
-                    Sin visitantes ficticios. JSON embebido o URL externa (Cloudflare / GoatCounter / Plausible):
+                <div>
+                  <strong class="amber">[ANALYTICS SOURCE ENDPOINT]</strong>
+                  <p class="dim" style="font-size:11px; margin:3px 0 6px;">
+                    Conecta un JSON agregado (Cloudflare / GoatCounter / Plausible):
                   </p>
-                  <input type="text" id="analytics-url" class="dos-input" style="width:100%; font-size:11px; margin-bottom:4px;" value="./analytics/nodes.json" />
-                  <textarea id="embedded-analytics-json" class="feed-json-box" spellcheck="false"></textarea>
-                  <div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
-                    <button class="dos-btn amber-btn" style="flex:1;" onclick="applyEmbeddedAnalyticsJSON()">APPLY JSON</button>
-                    <button class="dos-btn" style="flex:1;" onclick="loadExternalAnalytics()">FETCH URL</button>
-                    <button class="dos-btn" onclick="detectVisitorGeo(true)">REFRESH SELF</button>
+                  <input type="text" id="analytics-url" class="dos-input" style="width:100%; font-size:12px;" value="./analytics/nodes.json" />
+                  <div style="display:flex; gap:6px; margin-top:8px;">
+                    <button class="dos-btn amber-btn" style="flex:1;" onclick="loadExternalAnalytics()">FETCH URL</button>
+                    <button class="dos-btn" onclick="detectVisitorGeo(true)">VERIFY SELF</button>
                   </div>
                 </div>
               </div>
@@ -863,14 +849,17 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
             <table class="dos-table">
               <thead>
                 <tr>
-                  <th>STATION / CALLSIGN</th>
-                  <th>ORIGIN (CITY / COUNTRY)</th>
+                  <th>COUNTRY / REGION</th>
                   <th>COORDINATES</th>
                   <th>SOURCE</th>
-                  <th>SESSIONS / STATUS</th>
+                  <th>AGGREGATED VISITS</th>
                 </tr>
               </thead>
-              <tbody id="nodes-tbody"></tbody>
+              <tbody id="nodes-tbody">
+                <tr>
+                  <td colspan="4" class="amber">AWAITING VERIFIED TELEMETRY</td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </section>
@@ -936,24 +925,6 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       </div>
     </footer>
   </div>
-
-  <!-- EMBEDDED ANALYTICS JSON PAYLOAD (EDITABLE DIRECTLY IN THE UI OR FILE) -->
-  <script id="embedded-analytics-payload" type="application/json">
-{
-  "provider": "CLOUDFLARE / GOATCOUNTER / PLAUSIBLE READY",
-  "nodes": [
-    {
-      "callsign": "NODE-AR-01",
-      "city": "Córdoba",
-      "country": "Argentina",
-      "lat": -31.4201,
-      "lon": -64.1888,
-      "source": "EMBEDDED JSON",
-      "status": "CONFIGURED NODE"
-    }
-  ]
-}
-  </script>
 
   <script>
     /* =========================================================================
@@ -1289,8 +1260,8 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       "HANDSHAKE COMPLETE — ERROR CORRECTION ACTIVE",
       "NODE IDENTIFIED: AKIRA MILSKI RESEARCH BBS (ORCID: 0009-0003-7250-9199)",
       "LOADING ZENODO ARCHIVE INDEX [7 PERSISTENT DOIS]...",
-      "LOADING EMBEDDED ANALYTICS JSON PAYLOAD...",
       "INITIALIZING NASA/MS-DOS WORLD TELEMETRY DISPLAY...",
+      "AWAITING VERIFIED TELEMETRY.",
       "WELCOME, RESEARCHER."
     ];
 
@@ -1569,25 +1540,37 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     }
 
     /* =========================================================================
-       6. SECTION 05: NASA / MS-DOS WORLD TRACKING MAP (EMBEDDED JSON + LIVE)
+       6. SECTION 05: EMPTY MAP UNTIL VERIFIED AGGREGATED TELEMETRY ARRIVES
        ========================================================================= */
-    const HOST_STATION = {
-      callsign: "NODE-24519696 [HOST]",
-      city: "Buenos Aires",
-      country: "Argentina",
-      lat: -34.6037,
-      lon: -58.3816,
-      source: "FIXED ORIGIN",
-      status: "ONLINE · PRIMARY ARCHIVE"
-    };
+    let rawVerifiedRecords = [];
 
-    let embeddedNodes = [];
-    let liveCallerNode = null;
+    function aggregateByRegion(records) {
+      const grouped = new Map();
 
-    function rebuildTrackedNodes() {
-      const combined = [HOST_STATION, ...embeddedNodes];
-      if (liveCallerNode) combined.push(liveCallerNode);
-      return combined;
+      records.forEach(item => {
+        if (!item || typeof item.lat !== "number" || typeof item.lon !== "number") return;
+        const country = (item.country || "Unknown").trim();
+        const region = (item.region || item.city || "").trim();
+        const label = region ? `${region}, ${country}` : country;
+        const key = `${label.toLowerCase()}|${item.lat.toFixed(2)}|${item.lon.toFixed(2)}`;
+        const count = typeof item.visits === "number" && item.visits > 0 ? item.visits : 1;
+        const source = item.source || "VERIFIED FEED";
+
+        if (!grouped.has(key)) {
+          grouped.set(key, {
+            regionLabel: label,
+            lat: item.lat,
+            lon: item.lon,
+            source,
+            visits: count
+          });
+        } else {
+          const existing = grouped.get(key);
+          existing.visits += count;
+        }
+      });
+
+      return Array.from(grouped.values());
     }
 
     function latLonToSVG(lat, lon) {
@@ -1597,30 +1580,47 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     }
 
     function renderNasaMap() {
-      const trackedNodes = rebuildTrackedNodes();
+      const aggregated = aggregateByRegion(rawVerifiedRecords);
       const layer = document.getElementById("map-dynamic-layer");
       const tbody = document.getElementById("nodes-tbody");
+      const statusEl = document.getElementById("nasa-link-status");
+      const stateBox = document.getElementById("telemetry-state-box");
+      const headerLoc = document.getElementById("header-caller-loc");
+
       layer.innerHTML = "";
-      tbody.innerHTML = "";
 
-      const hostPt = latLonToSVG(HOST_STATION.lat, HOST_STATION.lon);
+      if (aggregated.length === 0) {
+        statusEl.textContent = "AWAITING VERIFIED TELEMETRY";
+        headerLoc.textContent = "AWAITING VERIFIED TELEMETRY";
+        stateBox.innerHTML = `
+          <strong>AWAITING VERIFIED TELEMETRY</strong>
+          <div class="dim" style="margin-top:4px;">
+            Sin visitas verificadas cargadas todavía. Usa FETCH URL o VERIFY SELF para incorporar datos agregados por país o región.
+          </div>
+        `;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="amber">AWAITING VERIFIED TELEMETRY</td>
+          </tr>
+        `;
+        return;
+      }
 
-      trackedNodes.forEach((node, index) => {
+      const totalRegions = aggregated.length;
+      const totalVisits = aggregated.reduce((acc, r) => acc + r.visits, 0);
+      statusEl.textContent = `VERIFIED: ${totalRegions} REGIONS · ${totalVisits} VISITS`;
+      headerLoc.textContent = `${totalRegions} REGIONS (${totalVisits} VISITS)`;
+      stateBox.innerHTML = `
+        <strong class="cyan">VERIFIED AGGREGATED TELEMETRY</strong>
+        <div class="dim" style="margin-top:4px;">
+          Regiones confirmadas: <strong class="amber">${totalRegions}</strong><br />
+          Visitas agregadas: <strong class="amber">${totalVisits}</strong>
+        </div>
+      `;
+
+      aggregated.forEach(node => {
         const pt = latLonToSVG(node.lat, node.lon);
-        const isHost = index === 0;
-        const color = isHost ? "#ffb000" : "#38f2ff";
-
-        if (!isHost && (Math.abs(pt.x - hostPt.x) > 2 || Math.abs(pt.y - hostPt.y) > 2)) {
-          const midX = (pt.x + hostPt.x) / 2;
-          const midY = Math.min(pt.y, hostPt.y) - 45;
-          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          path.setAttribute("d", `M ${pt.x} ${pt.y} Q ${midX} ${midY}, ${hostPt.x} ${hostPt.y}`);
-          path.setAttribute("fill", "none");
-          path.setAttribute("stroke", "#38f2ff");
-          path.setAttribute("stroke-width", "1.4");
-          path.setAttribute("stroke-dasharray", "4 3");
-          layer.appendChild(path);
-        }
+        const color = "#38f2ff";
 
         const pulse = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         pulse.setAttribute("cx", pt.x);
@@ -1635,128 +1635,100 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         dot.setAttribute("cx", pt.x);
         dot.setAttribute("cy", pt.y);
-        dot.setAttribute("r", isHost ? "4.5" : "3.8");
+        dot.setAttribute("r", "4");
         dot.setAttribute("fill", color);
         layer.appendChild(dot);
 
         const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        label.setAttribute("x", Math.min(710, pt.x + 7));
+        label.setAttribute("x", Math.min(680, pt.x + 7));
         label.setAttribute("y", Math.max(14, pt.y - 6));
         label.setAttribute("fill", color);
         label.setAttribute("font-family", "monospace");
         label.setAttribute("font-size", "10");
-        label.textContent = `${(node.city || "NODE").toUpperCase()} (${(node.country || "").toUpperCase()})`;
+        label.textContent = `${node.regionLabel.toUpperCase()} [${node.visits}]`;
         layer.appendChild(label);
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="${isHost ? 'amber' : 'cyan'}"><strong>${node.callsign || "NODE"}</strong></td>
-          <td>${node.city || "N/A"}, ${node.country || "N/A"}</td>
-          <td>${Number(node.lat).toFixed(2)}°, ${Number(node.lon).toFixed(2)}°</td>
-          <td>${node.source || "JSON FEED"}</td>
-          <td>${node.status || "ACTIVE"}</td>
-        `;
-        tbody.appendChild(tr);
       });
-    }
 
-    function initEmbeddedAnalyticsJSON() {
-      const scriptTag = document.getElementById("embedded-analytics-payload");
-      const editor = document.getElementById("embedded-analytics-json");
-      if (!scriptTag || !editor) return;
-      editor.value = scriptTag.textContent.trim();
-      applyEmbeddedAnalyticsJSON(true);
-    }
-
-    function applyEmbeddedAnalyticsJSON(silent = false) {
-      const editor = document.getElementById("embedded-analytics-json");
-      const statusEl = document.getElementById("nasa-link-status");
-      try {
-        const parsed = JSON.parse(editor.value);
-        const list = Array.isArray(parsed.nodes) ? parsed.nodes : [];
-        embeddedNodes = list.filter(n => typeof n.lat === "number" && typeof n.lon === "number");
-        renderNasaMap();
-        statusEl.textContent = `LINK: EMBEDDED JSON ACTIVE (${embeddedNodes.length} NODES)`;
-        if (!silent) logCLI(`APPLIED EMBEDDED ANALYTICS JSON (${embeddedNodes.length} NODES).`);
-      } catch (err) {
-        statusEl.textContent = "LINK: INVALID JSON IN EMBEDDED EDITOR";
-        if (!silent) logCLI(`JSON PARSE ERROR: ${err.message}`);
-      }
+      tbody.innerHTML = aggregated.map(node => `
+        <tr>
+          <td class="cyan"><strong>${node.regionLabel}</strong></td>
+          <td>${node.lat.toFixed(2)}°, ${node.lon.toFixed(2)}°</td>
+          <td>${node.source}</td>
+          <td class="amber"><strong>${node.visits}</strong></td>
+        </tr>
+      `).join("");
     }
 
     async function detectVisitorGeo(manual = false) {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-      const lang = navigator.language || "es-AR";
-      const screenRes = `${window.screen.width}x${window.screen.height}`;
-      const box = document.getElementById("visitor-telemetry-box");
-      const headerLoc = document.getElementById("header-caller-loc");
-
-      box.innerHTML = `
-        <div><span class="dim">TIMEZONE:</span> ${tz}</div>
-        <div><span class="dim">LOCALE / RES:</span> ${lang} · ${screenRes}</div>
-        <div><span class="dim">GEO PROBE:</span> QUERYING REAL ENDPOINT...</div>
-      `;
+      const stateBox = document.getElementById("telemetry-state-box");
+      if (manual) {
+        stateBox.innerHTML = `
+          <strong class="amber">VERIFYING CURRENT SESSION...</strong>
+          <div class="dim" style="margin-top:4px;">Consultando geolocalización de red verificada.</div>
+        `;
+      }
 
       try {
         const res = await fetch("https://ipapi.co/json/", { cache: "no-store" });
-        if (!res.ok) throw new Error("Geo endpoint blocked");
+        if (!res.ok) throw new Error("Geo probe unavailable");
         const data = await res.json();
         if (data && typeof data.latitude === "number" && typeof data.longitude === "number") {
-          liveCallerNode = {
-            callsign: "CALLER-ACTIVE [LIVE]",
-            city: data.city || "Detected Station",
+          const verifiedSession = {
             country: data.country_name || data.country || "Unknown",
+            region: data.region || data.city || "",
             lat: data.latitude,
             lon: data.longitude,
-            source: "REAL IP TELEMETRY",
-            status: `ACTIVE SESSION · ${tz}`
+            source: "VERIFIED SESSION GEO",
+            visits: 1
           };
-          headerLoc.textContent = `${liveCallerNode.city.toUpperCase()}, ${liveCallerNode.country.toUpperCase()}`;
-          box.innerHTML = `
-            <div><span class="dim">ORIGIN:</span> <strong class="cyan">${liveCallerNode.city}, ${liveCallerNode.country}</strong></div>
-            <div><span class="dim">COORDS:</span> ${liveCallerNode.lat.toFixed(2)}°, ${liveCallerNode.lon.toFixed(2)}°</div>
-            <div><span class="dim">TIMEZONE:</span> ${tz} (${lang})</div>
-          `;
+          rawVerifiedRecords = [...rawVerifiedRecords, verifiedSession];
           renderNasaMap();
-          if (manual) logCLI(`TELEMETRY LOCKED: ${liveCallerNode.city}, ${liveCallerNode.country}`);
+          if (manual) {
+            logCLI(`VERIFIED SESSION ADDED: ${verifiedSession.region || verifiedSession.country}`);
+          }
           return;
         }
-        throw new Error("Incomplete geo payload");
+        throw new Error("Invalid geo payload");
       } catch (err) {
-        liveCallerNode = null;
-        headerLoc.textContent = `LOCAL SESSION (${tz})`;
-        box.innerHTML = `
-          <div><span class="dim">TIMEZONE:</span> ${tz}</div>
-          <div><span class="dim">LOCALE / RES:</span> ${lang} · ${screenRes}</div>
-          <div class="amber">IP GEO BLOCKED BY CLIENT/PRIVACY SHIELD — NO FAKE COORDS GENERATED.</div>
-        `;
         renderNasaMap();
+        if (manual) {
+          logCLI("TELEMETRY NOTICE: AWAITING VERIFIED TELEMETRY (GEO UNAVAILABLE).");
+        }
       }
     }
 
     async function loadExternalAnalytics() {
       const url = document.getElementById("analytics-url").value.trim();
       const statusEl = document.getElementById("nasa-link-status");
-      const editor = document.getElementById("embedded-analytics-json");
       if (!url) return;
 
-      statusEl.textContent = "LINK: FETCHING EXTERNAL ANALYTICS JSON...";
+      statusEl.textContent = "FETCHING EXTERNAL TELEMETRY...";
       try {
         const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
-        if (Array.isArray(json.nodes)) {
-          editor.value = JSON.stringify(json, null, 2);
-          embeddedNodes = json.nodes.filter(n => typeof n.lat === "number" && typeof n.lon === "number");
+        const list = Array.isArray(json.nodes) ? json.nodes : (Array.isArray(json) ? json : []);
+        const valid = list.filter(n => typeof n.lat === "number" && typeof n.lon === "number");
+
+        if (valid.length > 0) {
+          rawVerifiedRecords = valid.map(n => ({
+            country: n.country || "Unknown",
+            region: n.region || n.city || "",
+            lat: n.lat,
+            lon: n.lon,
+            source: n.source || url,
+            visits: typeof n.visits === "number" && n.visits > 0 ? n.visits : 1
+          }));
           renderNasaMap();
-          statusEl.textContent = `LINK: SYNCED ${embeddedNodes.length} EXTERNAL ANALYTICS NODES`;
-          logCLI(`SYNCED ${embeddedNodes.length} EXTERNAL ANALYTICS NODES FROM ${url}`);
+          logCLI(`LOADED ${valid.length} VERIFIED TELEMETRY ENTRIES FROM ${url}`);
         } else {
-          throw new Error("Expected { nodes: [...] } schema");
+          rawVerifiedRecords = [];
+          renderNasaMap();
+          logCLI(`NO VERIFIED RECORDS IN ${url} — AWAITING VERIFIED TELEMETRY.`);
         }
       } catch (e) {
-        statusEl.textContent = "LINK: USING EMBEDDED JSON (NO EXTERNAL FILE AT URL)";
-        logCLI(`ANALYTICS FEED NOTICE: ${e.message}`);
+        renderNasaMap();
+        logCLI(`FETCH NOTICE (${url}): AWAITING VERIFIED TELEMETRY.`);
       }
     }
 
@@ -1821,8 +1793,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       renderLiteraryRecord();
       runPaperCalculus();
       renderEchoMails();
-      initEmbeddedAnalyticsJSON();
-      detectVisitorGeo(false);
+      renderNasaMap();
       runBootSequence();
     });
   </script>
