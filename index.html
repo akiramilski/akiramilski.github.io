@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AKIRA MILSKI BBS — RESEARCH NODE 0009-0003-7250-9199</title>
+  <title>AKIRA MILSKI BBS — RESEARCH NODE 24519696</title>
   <style>
     :root {
       --bg-void: #030704;
@@ -451,7 +451,7 @@
     /* SYSOP PROFILE GRID */
     .sysop-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.05fr 1.15fr;
       gap: 12px;
     }
 
@@ -462,6 +462,36 @@
       padding: 1px 6px;
       font-size: 11px;
       margin: 2px 4px 2px 0;
+    }
+
+    .literary-scroll {
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lit-item {
+      border: 1px dashed var(--phosphor-dim);
+      background: #020804;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .lit-item:hover {
+      border-color: var(--amber);
+      background: var(--bg-highlight);
+    }
+
+    .lit-links {
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
     }
 
     /* BOTTOM INTERACTIVE CLI TERMINAL */
@@ -522,7 +552,7 @@
     <div class="boot-log glow" id="boot-log-text"></div>
     <div class="boot-footer">
       <span class="dim">FidoNet Zone 4 · Net 901 · Node 24519696 (Buenos Aires, AR)</span>
-      <button class="dos-btn amber-btn" onclick="skipBoot()">[ESC] SKIP HANDSHAKE >></button>
+      <button class="dos-btn amber-btn" onclick="skipBoot()">[ESC] SKIP HANDSHAKE &gt;&gt;</button>
     </div>
   </div>
 
@@ -530,7 +560,7 @@
   <div class="bbs-wrapper">
     <!-- DISCLAIMER -->
     <div class="disclaimer-bar">
-      <span>[!] SIMULATED RETRO-AEROSPACE BBS CONCEPT · ARTISTIC INTERFACE INSPIRED BY FIDONET & MERCURY CONTROL · NOT AN OFFICIAL NASA SYSTEM</span>
+      <span>[!] SIMULATED RETRO-AEROSPACE BBS CONCEPT · ARTISTIC INTERFACE INSPIRED BY FIDONET &amp; MERCURY CONTROL · NOT AN OFFICIAL NASA SYSTEM</span>
       <span>ORCID: <a href="https://orcid.org/0009-0003-7250-9199" target="_blank" rel="noopener">0009-0003-7250-9199</a></span>
     </div>
 
@@ -544,7 +574,7 @@
 ███████║█████╔╝ ██║██████╔╝███████║    ██╔████╔██║██║██║     ███████╗█████╔╝ ██║
 ██╔══██║██╔═██╗ ██║██╔══██╗██╔══██║    ██║╚██╔╝██║██║██║     ╚════██║██╔═██╗ ██║
 ██║  ██║██║  ██╗██║██║  ██║██║  ██║    ██║ ╚═╝ ██║██║███████╗███████║██║  ██╗██║
-╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═╝  ╚═╝    ╚═╝     ╚═╝╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝
+╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝    ╚═╝     ╚═╝╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝
 RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIRES</pre>
         </div>
 
@@ -552,7 +582,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <div class="telemetry-row"><span class="dim">CARRIER STATUS:</span><span class="glow">ONLINE · 14400 BPS V.32bis</span></div>
           <div class="telemetry-row"><span class="dim">SYSOP:</span><span>AKIRA MILSKI (BUENOS AIRES, AR)</span></div>
           <div class="telemetry-row"><span class="dim">UTC CLOCK:</span><span id="utc-clock">--:--:-- UTC</span></div>
-          <div class="telemetry-row"><span class="dim">ARCHIVE INDEX:</span><span>7 ZENODO PREPRINTS · LEAN 4 · Z3</span></div>
+          <div class="telemetry-row"><span class="dim">ARCHIVE INDEX:</span><span>7 ZENODO DOIS · 13 LITERARY RECORDS</span></div>
           <div class="telemetry-row"><span class="dim">ACTIVE CALLER:</span><span id="header-caller-loc" class="amber">ACQUIRING TELEMETRY...</span></div>
         </div>
       </div>
@@ -564,7 +594,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <button class="dos-btn" onclick="toggleCRT()">CRT SCANLINES</button>
         </div>
         <div class="dim" style="font-size: 12px;">
-          TIP: USE DIRECTORY TABS OR TYPE COMMANDS BELOW (<span class="amber">HELP</span>, <span class="amber">DIR</span>, <span class="amber">MAP</span>, <span class="amber">ZENODO</span>)
+          TIP: USE DIRECTORY TABS OR TYPE COMMANDS BELOW (<span class="amber">HELP</span>, <span class="amber">DIR</span>, <span class="amber">MAP</span>, <span class="amber">LITERATURE</span>)
         </div>
       </div>
     </header>
@@ -599,14 +629,14 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       <button class="dir-card" data-target="sec-06" onclick="openSection('sec-06')">
         <span class="dir-num">06 / DIRECTORY</span>
         <span class="dir-name">SYSOP PROFILE</span>
-        <span class="dir-sub">ORCID · Projects · Honors</span>
+        <span class="dir-sub">ORCID · Literary Links · Awards</span>
       </button>
     </nav>
 
     <!-- MAIN VIEWPORT -->
     <main class="viewport-window">
       <div class="window-titlebar">
-        <span id="window-title">C:\BBS\RESEARCH_FILES> DIR /W — ZENODO PERSISTENT ARCHIVE</span>
+        <span id="window-title">C:\BBS\RESEARCH_FILES&gt; DIR /W — ZENODO PERSISTENT ARCHIVE</span>
         <span id="window-status">[READY]</span>
       </div>
 
@@ -634,7 +664,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
               <tr>
                 <th style="width:95px;">DATE</th>
                 <th style="width:115px;">FILE ID</th>
-                <th>TITLE & ZENODO DOI</th>
+                <th>TITLE &amp; ZENODO DOI</th>
                 <th style="width:90px;">LANG</th>
                 <th style="width:195px;">ACTIONS</th>
               </tr>
@@ -647,13 +677,13 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
 
         <!-- 02 / MATHEMATICAL LAB -->
         <section id="sec-02" class="section-view">
-          <strong class="amber">MATHEMATICAL LOGIC & QUANTUM ACCESSIBILITY WORKBENCH</strong>
+          <strong class="amber">MATHEMATICAL LOGIC &amp; QUANTUM ACCESSIBILITY WORKBENCH</strong>
           <p class="dim">Laboratorio interactivo basado en los modelos de Hájek BL, la Ley del Salto Realizado en MV-álgebras pseudomonádicas y ruptura de transitividad KD45 en BB84.</p>
 
           <div class="lab-grid">
             <!-- BL T-NORM & RESIDUUM EVALUATOR -->
             <div class="lab-card">
-              <strong class="cyan">[A] HÁJEK BL-ALGEBRA & REALIZED-JUMP EVALUATOR</strong>
+              <strong class="cyan">[A] HÁJEK BL-ALGEBRA &amp; REALIZED-JUMP EVALUATOR</strong>
               <p class="dim" style="font-size:12px; margin:4px 0 8px;">Evalúa t-norma continua $x \odot y$, residuo $x \to y$ y divisibilidad $x \odot (x \to y) = \min(x,y)$ en $[0,1]$.</p>
 
               <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:8px;">
@@ -695,7 +725,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           <!-- FORMAL VERIFICATION SNIPPETS -->
           <div class="lab-card" style="margin-top:12px;">
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
-              <strong class="amber">[C] FORMAL VERIFICATION ARTIFACTS (LEAN 4 & Z3 SMT)</strong>
+              <strong class="amber">[C] FORMAL VERIFICATION ARTIFACTS (LEAN 4 &amp; Z3 SMT)</strong>
               <div class="btn-group">
                 <button class="dos-btn active" id="btn-code-lean" onclick="showCodeTab('lean')">LEAN 4: REALIZED-JUMP LAW</button>
                 <button class="dos-btn" id="btn-code-z3" onclick="showCodeTab('z3')">Z3 SMT: INFINITESIMAL COUNTERMODEL</button>
@@ -709,7 +739,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         <section id="sec-03" class="section-view">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
             <div>
-              <strong class="amber">FIDONET ECHOMAIL AREA: LOGIC.FUZZY.AR & QUANTUM.CRYPTO</strong><br />
+              <strong class="amber">FIDONET ECHOMAIL AREA: LOGIC.FUZZY.AR &amp; QUANTUM.CRYPTO</strong><br />
               <span class="dim">Boletines de investigación, estado de envíos a revistas y notas del Sysop.</span>
             </div>
             <button class="dos-btn amber-btn" onclick="toggleEchoForm()">+ POST NEW ECHOMAIL</button>
@@ -733,8 +763,8 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
 
         <!-- 04 / FILE TRANSFER -->
         <section id="sec-04" class="section-view">
-          <strong class="amber">ZMODEM FILE TRANSFER PROTOCOL · BATCH BIBLIOGRAPHY & PACKAGES</strong>
-          <p class="dim">Descarga directa de bibliografía consolidada en BibTeX, ficha JSON del nodo o enlaces directos a los registros de Zenodo.</p>
+          <strong class="amber">ZMODEM FILE TRANSFER PROTOCOL · BATCH BIBLIOGRAPHY &amp; PACKAGES</strong>
+          <p class="dim">Descarga directa de bibliografía consolidada en BibTeX, ficha JSON del nodo (incluyendo publicaciones literarias y DOIs) o enlaces a Zenodo.</p>
 
           <div class="detail-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -746,8 +776,8 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
 
           <div class="detail-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
-              <strong class="cyan">NODE_24519696_METADATA.JSON</strong><br />
-              <span class="dim">Exportación estructurada de perfil académico, ORCID, proyectos y DOIs para archivado.</span>
+              <strong class="cyan">NODE_24519696_COMPLETE_ARCHIVE.JSON</strong><br />
+              <span class="dim">Exportación estructurada de perfil académico, ORCID, proyectos, DOIs y archivo literario con URLs reales.</span>
             </div>
             <button class="dos-btn" onclick="downloadNodeJSON()">DOWNLOAD .JSON</button>
           </div>
@@ -868,13 +898,14 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         <!-- 06 / SYSOP PROFILE -->
         <section id="sec-06" class="section-view">
           <div class="sysop-grid">
+            <!-- LEFT COLUMN: BIOGRAPHY & RESEARCH PROJECTS -->
             <div class="lab-card">
               <strong class="amber">SYSOP DOSSIER: AKIRA MILSKI</strong><br />
-              <span class="dim">Independent Researcher · Buenos Aires, Argentina</span>
+              <span class="dim">Independent Researcher &amp; Writer · Buenos Aires, Argentina</span>
 
               <div style="margin:8px 0; padding:6px; border:1px dashed var(--phosphor-dim); font-size:12px;">
                 <div><strong>ORCID:</strong> <a href="https://orcid.org/0009-0003-7250-9199" target="_blank" rel="noopener">https://orcid.org/0009-0003-7250-9199</a></div>
-                <div><strong>LINKS:</strong> <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://aqora.io" target="_blank" rel="noopener">Aqora</a> · <a href="https://zenodo.org/search?q=Akira%20Milski" target="_blank" rel="noopener">Zenodo Repository</a></div>
+                <div><strong>REPOSITORIES:</strong> <a href="https://zenodo.org/search?q=Akira%20Milski" target="_blank" rel="noopener">Zenodo (7 DOIs)</a> · <a href="https://aqora.io" target="_blank" rel="noopener">Aqora</a> · <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a></div>
               </div>
 
               <p style="font-size:13px; margin-bottom:8px;">
@@ -889,18 +920,15 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
 
               <div style="margin-top:10px;">
                 <span class="badge-tag">Mathematical Logic</span>
-                <span class="badge-tag">MV-Algebras & BL-Algebras</span>
+                <span class="badge-tag">MV-Algebras &amp; BL-Algebras</span>
                 <span class="badge-tag">KD45 Fuzzy Modal Logic</span>
                 <span class="badge-tag">BB84 Quantum Cryptography</span>
                 <span class="badge-tag">Lean 4</span>
                 <span class="badge-tag">Z3 SMT</span>
-                <span class="badge-tag">AI Interpretability & Provenance</span>
+                <span class="badge-tag">AI Interpretability &amp; Provenance</span>
               </div>
-            </div>
 
-            <div class="lab-card">
-              <strong class="cyan">ACTIVE RESEARCH PROJECTS & LITERARY RECORD</strong>
-              <div class="detail-box" style="font-size:12px; margin-top:8px;">
+              <div class="detail-box" style="font-size:12px; margin-top:10px;">
                 <strong class="amber">[PROJECT 01 · NOV 2026 – PRESENT]</strong><br />
                 <em>An Explicit Axiomatization of Possibilistic Łukasiewicz Logic over the Standard MV-Algebra</em><br />
                 <span class="dim">Submitted to International Journal of Approximate Reasoning (Elsevier) on Nov 25, 2026 (Under Review). Includes Lean 4 formalization of the Realized-Jump Law (LS).</span>
@@ -910,16 +938,17 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
                 <em>Geometría difusa KD45 de la probabilidad de transición cuántica: BB84 y ceros de Riemann</em><br />
                 <span class="dim">Analytical derivation of modal axioms 4 and 5 violation under intercept-resend attacks in BB84 + reproducible Python code.</span>
               </div>
-              <div class="detail-box" style="font-size:12px; margin-top:8px;">
-                <strong class="amber">[LITERARY & EDITORIAL ARCHIVE · 2020–2026]</strong><br />
-                <span class="dim">
-                  · Tercer Premio · XXIV Concurso Literario Viña Joven 2026 (Santiago de Cuba)<br />
-                  · Tercera Mención · Concurso "Un café, una historia" 2026 (PatrimonioBA · GCABA)<br />
-                  · Finalista · Concurso Literario "Relatos breves sobre Belgrano Campeón 2026"<br />
-                  · Honorable Mention · Allegory Ezine (Vol. 49/76) · Nov 2026<br />
-                  · Publicaciones internacionales en Feral Worlding (UK), Blood+Honey, ExPat Press, Fishnet Magazine, Apocalypse Confidential Press, Revista Chile del Terror #8, Editorial Inquietantes y Colección Trescientos (Orsai).
-                </span>
+            </div>
+
+            <!-- RIGHT COLUMN: LITERARY PUBLICATIONS & AWARDS WITH VERIFIED REAL URLS -->
+            <div class="lab-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <strong class="cyan">LITERARY PUBLICATIONS, ANTHOLOGIES &amp; AWARDS (2026)</strong>
+                <input type="text" id="lit-search" class="dos-input" style="font-size:11px; padding:3px 6px;" placeholder="Filtrar revista, premio, obra..." oninput="renderLiteraryRecord()" />
               </div>
+              <span class="dim" style="font-size:11px;">Enlaces oficiales verificados a publicaciones internacionales, fallos de jurados y catálogos editoriales.</span>
+
+              <div id="literary-list" class="literary-scroll"></div>
             </div>
           </div>
         </section>
@@ -931,8 +960,8 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     <footer class="cli-bar">
       <div class="cli-output" id="cli-output">AKIRA MILSKI BBS OS v4.26 [READY] — TYPE 'HELP' FOR AVAILABLE COMMANDS.</div>
       <div class="cli-input-row">
-        <span class="amber">NODE24519696></span>
-        <input type="text" id="cli-input" autocomplete="off" placeholder="HELP | DIR | OPEN 01..06 | LAB | MAP | ORCID | CLEAR" onkeydown="handleCLI(event)" />
+        <span class="amber">NODE24519696&gt;</span>
+        <input type="text" id="cli-input" autocomplete="off" placeholder="HELP | DIR | OPEN 01..06 | LAB | MAP | LITERATURE | ORCID | CLEAR" onkeydown="handleCLI(event)" />
       </div>
     </footer>
   </div>
@@ -1022,6 +1051,161 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
     ];
 
     /* =========================================================================
+       1B. VERIFIED LITERARY PUBLICATIONS, AWARDS & REAL LINKS
+       ========================================================================= */
+    const LITERARY_RECORDS = [
+      {
+        date: "Nov 2026",
+        title: "Finalista del Concurso Literario «Relatos breves sobre Belgrano Campeón 2026»",
+        issuer: "Club Atlético Belgrano – Belgrano Cultura",
+        detail: "Seleccionado como finalista del certamen organizado por el Club Atlético Belgrano (jurado: Ángel Sebastián Ramia, Elizabeth Martín y Juan Cruz Taborda Varela).",
+        links: [
+          { label: "Premiación Belgrano Cultura", url: "https://belgrano.com.ar/2026/11/12/premiacion2026/" }
+        ]
+      },
+      {
+        date: "Nov 2026",
+        title: "Honorable Mention · Allegory Ezine (Vol. 49/76)",
+        issuer: "Allegory Ezine",
+        detail: "Relato breve seleccionado en la lista final de Honorable Mentions de la revista internacional de ciencia ficción, fantasía y terror Allegory Ezine.",
+        links: [
+          { label: "Allegory Ezine", url: "https://www.allegoryezine.com/" }
+        ]
+      },
+      {
+        date: "Nov 2026",
+        title: "Obra seleccionada · Concurso Literario AASAP 2026",
+        issuer: "Asociación Argentina de Salud Pública",
+        detail: "Obra seleccionada en el Concurso Literario 2026 convocado por la Asociación Argentina de Salud Pública (AASAP).",
+        links: []
+      },
+      {
+        date: "Oct 2026",
+        title: "Tercer Premio · XXIV Concurso Literario Viña Joven 2026",
+        issuer: "Centro Cultural y de Animación Misionera San Antonio María Claret (Santiago de Cuba)",
+        detail: "Tercer Premio internacional por la obra «Lo que el agua recuerda» (presentada bajo el seudónimo Verónica Mojeda), entre 161 obras de 159 escritores de 16 países.",
+        links: [
+          { label: "Carta Circular Oficial (Centro Claret)", url: "https://centroclaret.com/2026/11/02/carta-circular-con-los-resultados-del-xxiv-concurso-literario-vina-joven/" }
+        ]
+      },
+      {
+        date: "Oct 2026",
+        title: "Tercera Mención · Concurso de Cuento «Un café, una historia» 2026",
+        issuer: "Gobierno de la Ciudad de Buenos Aires · PatrimonioBA",
+        detail: "Tercera Mención en la categoría Cuento por obras inspiradas en los Bares y Cafés Notables de Buenos Aires.",
+        links: [
+          { label: "Noticia Oficial GCABA", url: "https://buenosaires.gob.ar/gcaba_historico/noticias/el-concurso-de-cuento-e-ilustracion-un-cafe-una-historia-ya-tiene-sus" },
+          { label: "Publicación PatrimonioBA", url: "https://www.instagram.com/p/DeH6gD8obIy/" }
+        ]
+      },
+      {
+        date: "Oct 2026",
+        title: "Essay Selected: «Immortality, My Grandma, and the Relativity of Ferments»",
+        issuer: "Feral Worlding · Issue 2 “Time is Fake” (London, UK)",
+        detail: "Ensayo seleccionado sobre fermentación, conocimiento doméstico, temporalidad multiespecie y crítica al tiempo convencional del reloj.",
+        links: []
+      },
+      {
+        date: "Jul 2026",
+        title: "«inventory of a clean girl» — Publicación internacional de poesía",
+        issuer: "Blood+Honey",
+        detail: "Publicado el 24 de julio de 2026 bajo el nombre de autor Akira Damian en la revista literaria independiente Blood+Honey.",
+        links: [
+          { label: "Leer en Blood+Honey", url: "https://www.bloodhoneylit.com/poetry/inventory-of-a-clean-girl" }
+        ]
+      },
+      {
+        date: "Jun 2026",
+        title: "«Three Entries from Mayes County, Oklahoma» — Publicación internacional",
+        issuer: "Apocalypse Confidential Press",
+        detail: "Ficción/texto experimental publicado bajo el nombre de autor Akira Milski en Apocalypse Confidential.",
+        links: [
+          { label: "Leer en Apocalypse Confidential", url: "https://www.apocalypse-confidential.com/three-entries-from-mayes-county-oklahoma/" }
+        ]
+      },
+      {
+        date: "Jun 2026",
+        title: "Poema seleccionado · Fishnet Magazine: Fantasy vs. Realism (FM007)",
+        issuer: "Fishnet Magazine",
+        detail: "Poema seleccionado para integrar el séptimo número internacional (Edición FM007, publicada el 27 de junio de 2026).",
+        links: [
+          { label: "Fishnet Magazine FM007", url: "https://fishnetmagazine.metalabel.com/fantasyvsrealism?variantId=3" }
+        ]
+      },
+      {
+        date: "Jun 2026",
+        title: "Loser I — Publicación colectiva",
+        issuer: "Ed. Mai Bell & Conor Hultman (Uneditor)",
+        detail: "Participación literaria incluida bajo el nombre de Akira Damian Mirco.",
+        links: [
+          { label: "Ficha en Goodreads", url: "https://www.goodreads.com/book/show/254539045-loser-i" },
+          { label: "Anuncio Editorial (X)", url: "https://x.com/conorhultman/status/2065975884171935896" }
+        ]
+      },
+      {
+        date: "Jun 2026",
+        title: "Escritor seleccionado · Convocatoria «La palabra del cuerpo» (N.º 4)",
+        issuer: "Revista La palabra del cuerpo / Cuerpescritura (UNSJ)",
+        detail: "Seleccionado por comité del Departamento de Letras (FFHA-UNSJ), con patrocinio de Fundación Banco San Juan y Mecenazgo Cultural.",
+        links: [
+          { label: "Anuncio Cuerpescritura", url: "https://www.instagram.com/cuerpescritura/p/DZsQxGqkYfM/?img_index=3" }
+        ]
+      },
+      {
+        date: "Jun 2026",
+        title: "VII Certamen Literario Internacional «Poesía Postal»",
+        issuer: "Almas Viejas Editorial",
+        detail: "Seleccionado entre 12 autores de un total de 128 obras participantes (≈9,4 %) con derecho a publicación por el sello editorial.",
+        links: [
+          { label: "Fallo Almas Viejas Editorial", url: "https://www.instagram.com/almasviejas/p/DaCNDX3RReT/" }
+        ]
+      },
+      {
+        date: "Jun 2026",
+        title: "Antología de Cuento 2026 — «El mapa de las cosas que no dijimos»",
+        issuer: "Desde afuera ediciones",
+        detail: "Obra seleccionada mediante convocatoria editorial para integrar la Antología de Cuento 2026.",
+        links: []
+      },
+      {
+        date: "Abr 2026",
+        title: "«The Scabbard of Penelope» — Publicación internacional",
+        issuer: "ExPat Press",
+        detail: "Publicación literaria internacional bajo el nombre de autor Akira Damian Mirco Milski en ExPat Press.",
+        links: [
+          { label: "Leer en ExPat Press", url: "https://expatpress.com/the-scabbard-of-penelope-akira-damian-mirco-milski/" }
+        ]
+      }
+    ];
+
+    function renderLiteraryRecord() {
+      const container = document.getElementById("literary-list");
+      const query = (document.getElementById("lit-search")?.value || "").toLowerCase();
+      const filtered = LITERARY_RECORDS.filter(item =>
+        item.title.toLowerCase().includes(query) ||
+        item.issuer.toLowerCase().includes(query) ||
+        item.detail.toLowerCase().includes(query) ||
+        item.date.toLowerCase().includes(query)
+      );
+
+      container.innerHTML = filtered.map(item => `
+        <div class="lit-item">
+          <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+            <strong class="amber">${item.title}</strong>
+            <span class="dim">[${item.date}]</span>
+          </div>
+          <div class="cyan" style="font-size:11px; margin:2px 0;">${item.issuer}</div>
+          <div style="color:var(--phosphor); opacity:0.92;">${item.detail}</div>
+          ${item.links.length ? `
+            <div class="lit-links">
+              ${item.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">[↗ ${l.label}]</a>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
        2. BOOT HANDSHAKE SEQUENCE
        ========================================================================= */
     const BOOT_LINES = [
@@ -1034,6 +1218,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       "HANDSHAKE COMPLETE — ERROR CORRECTION ACTIVE",
       "NODE IDENTIFIED: AKIRA MILSKI RESEARCH BBS (ORCID: 0009-0003-7250-9199)",
       "LOADING ZENODO ARCHIVE INDEX [7 PERSISTENT DOIS]...",
+      "LOADING VERIFIED LITERARY & EDITORIAL ARCHIVE [14 RECORDS]...",
       "INITIALIZING NASA/MS-DOS WORLD TELEMETRY DISPLAY...",
       "WELCOME, RESEARCHER."
     ];
@@ -1056,7 +1241,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
           clearInterval(bootTimer);
           setTimeout(skipBoot, 450);
         }
-      }, 210);
+      }, 200);
     }
 
     function skipBoot() {
@@ -1081,7 +1266,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       "sec-03": "C:\\BBS\\ECHOMAIL> FIDONET AREA: LOGIC.FUZZY.AR",
       "sec-04": "C:\\BBS\\XFER> ZMODEM BATCH TRANSFER PROTOCOL",
       "sec-05": "C:\\BBS\\GLOBAL_NODES> NASA MERCURY / MS-DOS TRACKING CONSOLE",
-      "sec-06": "C:\\BBS\\SYSOP> TYPE AKIRA_MILSKI_ORCID.NFO"
+      "sec-06": "C:\\BBS\\SYSOP> TYPE AKIRA_MILSKI_ORCID_AND_PUBLICATIONS.NFO"
     };
 
     function openSection(secId) {
@@ -1142,7 +1327,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         return matchLang && matchText;
       });
 
-      filtered.forEach((w, idx) => {
+      filtered.forEach((w) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${w.date}</td>
@@ -1179,7 +1364,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         </div>
         <p style="margin:8px 0; font-size:13px;">${w.description}</p>
         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="${w.url}" target="_blank" rel="noopener" class="dos-btn" style="padding:4px 10px;">OPEN ON ZENODO >></a>
+          <a href="${w.url}" target="_blank" rel="noopener" class="dos-btn" style="padding:4px 10px;">OPEN ON ZENODO &gt;&gt;</a>
           <button class="dos-btn amber-btn" onclick="downloadSingleBib('${w.id}')">DOWNLOAD BIBTEX</button>
         </div>
         <pre class="code-block">${makeBibtex(w)}</pre>
@@ -1225,12 +1410,13 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         sysop: "Akira Milski",
         orcid: "https://orcid.org/0009-0003-7250-9199",
         location: "Buenos Aires, Argentina",
-        works: RESEARCH_WORKS
+        scientific_works: RESEARCH_WORKS,
+        literary_publications_and_awards: LITERARY_RECORDS
       };
       const status = document.getElementById("zmodem-status");
       status.style.display = "block";
-      status.innerHTML = `<span class="amber">ZMODEM TRANSFER:</span> EXPORTING NODE METADATA... [████████████████████] 100% — NODE_24519696_METADATA.JSON`;
-      triggerDownload("NODE_24519696_METADATA.json", JSON.stringify(payload, null, 2), "application/json");
+      status.innerHTML = `<span class="amber">ZMODEM TRANSFER:</span> EXPORTING NODE ARCHIVE... [████████████████████] 100% — NODE_24519696_COMPLETE_ARCHIVE.JSON`;
+      triggerDownload("NODE_24519696_COMPLETE_ARCHIVE.json", JSON.stringify(payload, null, 2), "application/json");
     }
 
     /* =========================================================================
@@ -1256,7 +1442,6 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
         negX = x === 0 ? 1 : 0;
       }
 
-      // Divisibility check: x * (x -> y) == min(x, y)
       let divLeft = 0;
       if (logic === "lukasiewicz") divLeft = Math.max(0, x + res - 1);
       else if (logic === "godel") divLeft = Math.min(x, res);
@@ -1277,7 +1462,6 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
       const f = parseFloat(document.getElementById("bb84-f").value) || 0;
       document.getElementById("bb84-f-label").textContent = f.toFixed(2);
 
-      // Analytical formulas from DOI 10.5281/zenodo.23050369
       const Q = f / 4;
       const violation45 = 0.5 * Math.pow(1 - 2 * Q, 2);
       const c = 1 - f / 2;
@@ -1285,7 +1469,7 @@ RESEARCH BBS / NODE 24519696 · FIDO NETWORK · SCIENTIFIC ARCHIVE · BUENOS AIR
 
       document.getElementById("bb84-output").innerHTML = `
         <div><span class="dim">Quantum Bit Error Rate (Q = f/4):</span> <strong class="amber">${(Q * 100).toFixed(2)}%</strong> (${Q.toFixed(4)})</div>
-        <div><span class="dim">KD45(G) Axioms 4 & 5 Violation 0.5(1 - 2Q)²:</span> <strong class="cyan">${violation45.toFixed(4)}</strong></div>
+        <div><span class="dim">KD45(G) Axioms 4 &amp; 5 Violation 0.5(1 - 2Q)²:</span> <strong class="cyan">${violation45.toFixed(4)}</strong></div>
         <div><span class="dim">Relation Deformation √6(1 - c²):</span> <strong>${deformation.toFixed(4)}</strong> (max 1.8371 at f=1)</div>
       `;
     }
@@ -1431,7 +1615,6 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         const isHost = index === 0;
         const color = isHost ? "#ffb000" : "#38f2ff";
 
-        // Draw arc trajectory from visitor to Buenos Aires host
         if (!isHost && (Math.abs(pt.x - hostPt.x) > 2 || Math.abs(pt.y - hostPt.y) > 2)) {
           const midX = (pt.x + hostPt.x) / 2;
           const midY = Math.min(pt.y, hostPt.y) - 45;
@@ -1444,7 +1627,6 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
           layer.appendChild(path);
         }
 
-        // Radar pulse ring
         const pulse = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         pulse.setAttribute("cx", pt.x);
         pulse.setAttribute("cy", pt.y);
@@ -1455,7 +1637,6 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         pulse.setAttribute("class", "radar-pulse");
         layer.appendChild(pulse);
 
-        // Station crosshair marker
         const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         dot.setAttribute("cx", pt.x);
         dot.setAttribute("cy", pt.y);
@@ -1463,7 +1644,6 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         dot.setAttribute("fill", color);
         layer.appendChild(dot);
 
-        // Label
         const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
         label.setAttribute("x", Math.min(710, pt.x + 7));
         label.setAttribute("y", Math.max(14, pt.y - 6));
@@ -1473,7 +1653,6 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         label.textContent = `${node.city.toUpperCase()} (${node.country.toUpperCase()})`;
         layer.appendChild(label);
 
-        // Table row
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td class="${isHost ? 'amber' : 'cyan'}"><strong>${node.callsign}</strong></td>
@@ -1526,7 +1705,6 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         }
         throw new Error("Incomplete geo payload");
       } catch (err) {
-        // Fallback: no fake coordinates invented, only honest browser telemetry
         headerLoc.textContent = `LOCAL SESSION (${tz})`;
         box.innerHTML = `
           <div><span class="dim">TIMEZONE:</span> ${tz}</div>
@@ -1583,7 +1761,7 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
       logCLI(raw);
 
       if (cmd === "HELP") {
-        logCLI("COMMANDS: DIR | OPEN 01..06 | LAB | MAP | ZENODO | ORCID | BIB | THEME | CRT | CLEAR");
+        logCLI("COMMANDS: DIR | OPEN 01..06 | LAB | MAP | ZENODO | LITERATURE | ORCID | BIB | THEME | CRT | CLEAR");
       } else if (cmd === "DIR") {
         logCLI("01: RESEARCH_FILES | 02: MATH_LAB | 03: ECHOMAIL | 04: FILE_TRANSFER | 05: GLOBAL_NODES | 06: SYSOP");
       } else if (cmd.startsWith("OPEN ")) {
@@ -1600,7 +1778,7 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
         openSection("sec-05");
       } else if (cmd === "ZENODO") {
         openSection("sec-01");
-      } else if (cmd === "ORCID") {
+      } else if (cmd === "LITERATURE" || cmd === "ORCID" || cmd === "SYSOP") {
         openSection("sec-06");
         logCLI("ORCID: https://orcid.org/0009-0003-7250-9199");
       } else if (cmd === "BIB") {
@@ -1621,6 +1799,7 @@ def mvImp (a b : ℝ) : ℝ := min 1 (1 - a + b)
        ========================================================================= */
     window.addEventListener("DOMContentLoaded", () => {
       renderPapers();
+      renderLiteraryRecord();
       computeBL();
       computeBB84();
       showCodeTab("lean");
